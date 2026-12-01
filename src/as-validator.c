@@ -4806,7 +4806,7 @@ as_validator_get_report_yaml (AsValidator *validator, GError **error)
  *
  * Get the explanatory text for a given issue tag.
  *
- * Returns: Explanation text.
+ * Returns: (nullable): Explanation text, or %NULL if the tag is unknown.
  */
 const gchar *
 as_validator_get_tag_explanation (AsValidator *validator, const gchar *tag)

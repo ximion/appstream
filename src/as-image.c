@@ -103,7 +103,7 @@ as_image_kind_from_string (const gchar *kind)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @kind
+ * Returns: (nullable): string version of @kind, or %NULL if it is unknown
  *
  **/
 const gchar *
@@ -292,7 +292,7 @@ as_image_get_locale (AsImage *image)
 /**
  * as_image_set_locale:
  * @image: an #AsImage instance.
- * @locale: the BCP47 locale string.
+ * @locale: (nullable): the BCP47 locale string, or %NULL
  *
  * Sets the locale for this image.
  *

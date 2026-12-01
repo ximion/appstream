@@ -2253,7 +2253,7 @@ as_user_search_term_valid (const gchar *term)
  * run it explicitly when you need to check which search tokens the pool will actually
  * use internally for a given phrase.
  *
- * Returns: (transfer full): (array zero-terminated=1): Valid tokens to search for, or %NULL for error
+ * Returns: (transfer full) (array zero-terminated=1) (nullable): Valid tokens to search for, or %NULL for error
  */
 gchar **
 as_pool_build_search_tokens (AsPool *pool, const gchar *search)

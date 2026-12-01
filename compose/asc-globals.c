@@ -680,7 +680,7 @@ asc_globals_hint_tag_severity (const gchar *tag)
  *
  * Retrieve the explanation template of the given hint tag.
  *
- * Returns: An explanation template, or %NULL if the tag was not found.
+ * Returns: (nullable): An explanation template, or %NULL if the tag was not found.
  *
  * Since: 0.14.0
  */

@@ -126,7 +126,7 @@ as_color_kind_from_string (const gchar *str)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @kind
+ * Returns: (nullable): string version of @kind, or %NULL if it is unknown
  *
  * Since: 0.15.2
  **/

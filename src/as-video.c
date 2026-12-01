@@ -97,7 +97,7 @@ as_video_codec_kind_from_string (const gchar *str)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @codec
+ * Returns: (nullable): string version of @codec, or %NULL if it is unknown
  *
  **/
 const gchar *
@@ -137,7 +137,7 @@ as_video_container_kind_from_string (const gchar *str)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @kind
+ * Returns: (nullable): string version of @kind, or %NULL if it is unknown
  *
  **/
 const gchar *
@@ -323,7 +323,7 @@ as_video_get_locale (AsVideo *video)
 /**
  * as_video_set_locale:
  * @video: a #AsVideo instance.
- * @locale: the BCP47 locale string.
+ * @locale: (nullable): the BCP47 locale string, or %NULL
  *
  * Sets the locale for this video.
  **/

@@ -102,7 +102,7 @@ as_get_resource_safe (void)
  * Splits up a long line into an array of smaller strings, each being no longer
  * than @line_len. Words are not split.
  *
- * Returns: (transfer full): lines, or %NULL in event of an error.
+ * Returns: (transfer full) (nullable): lines, or %NULL in event of an error.
  * If @text holds no words at all, the result is a zero-length vector that
  * contains nothing but its %NULL terminator, so callers must not assume
  * that a non-%NULL result has a first element.
@@ -1371,7 +1371,7 @@ as_utils_is_desktop_environment (const gchar *de_id)
  * Get a human-readable, translated name of the desktop environment
  * represented by the given ID.
  *
- * Returns: A localized name of the DE, or %NULL if none available.
+ * Returns: (nullable): A localized name of the DE, or %NULL if none available.
  *
  * Since: 1.0.0
  **/
@@ -1422,7 +1422,7 @@ as_utils_is_gui_environment_style (const gchar *env_style)
  * Get a human-readable, translated name of the combination
  * of GUI environment and style. E.g. "plasma:dark" becomes "Plasma (Dark)".
  *
- * Returns: A localized name of the environment style, or %NULL if none available.
+ * Returns: (nullable): A localized name of the environment style, or %NULL if none available.
  *
  * Since: 1.0.0
  **/
@@ -1772,6 +1772,8 @@ as_utils_data_id_valid (const gchar *data_id)
  * @data_id: The data-id.
  *
  * Get the component-id part of the data-id.
+ *
+ * Returns: (transfer full) (nullable): the component-ID, or %NULL if @data_id is malformed.
  */
 gchar *
 as_utils_data_id_get_cid (const gchar *data_id)

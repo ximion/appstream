@@ -877,7 +877,7 @@ asc_result_add_hint_by_cid_v (AscResult *result,
 /**
  * asc_result_add_hint: (skip)
  * @result: an #AscResult instance.
- * @cpt: The affected #AsComponent
+ * @cpt: (nullable): The affected #AsComponent, or %NULL for a general hint
  * @tag: AppStream Compose Issue hint tag
  * @key1: First key to add a value for, or %NULL
  * @...: replacement keys and values for the issue explanation, terminated by %NULL
@@ -912,7 +912,7 @@ asc_result_add_hint (AscResult *result, AsComponent *cpt, const gchar *tag, cons
 /**
  * asc_result_add_hint_simple:
  * @result: an #AscResult instance.
- * @cpt: The affected #AsComponent
+ * @cpt: (nullable): The affected #AsComponent, or %NULL for a general hint
  * @tag: AppStream Compose Issue hint tag
  *
  * Add an issue hint which does not have any variables to replace in its
@@ -937,9 +937,9 @@ asc_result_add_hint_simple (AscResult *result, AsComponent *cpt, const gchar *ta
 /**
  * asc_result_add_hint_v: (rename-to asc_result_add_hint)
  * @result: an #AscResult instance.
- * @cpt: The affected #AsComponent
+ * @cpt: (nullable): The affected #AsComponent, or %NULL for a general hint
  * @tag: AppStream Compose Issue hint tag
- * @kv: List of key-value pairs for replacement variables.
+ * @kv: (nullable): List of key-value pairs for replacement variables.
  *
  * Add an issue hint for a component.
  *

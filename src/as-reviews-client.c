@@ -260,7 +260,7 @@ as_reviews_client_set_user_agent (AsReviewsClient *rrc, const gchar *user_agent)
  * and so their own reviews can be identified. It can not easily be traced
  * back to an individual user.
  *
- * Returns: the user hash, or %NULL if none could be generated.
+ * Returns: (nullable): the user hash, or %NULL if none could be generated.
  **/
 const gchar *
 as_reviews_client_get_user_hash (AsReviewsClient *rrc)

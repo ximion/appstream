@@ -773,7 +773,7 @@ as_review_get_date (AsReview *review)
 /**
  * as_review_set_date:
  * @review: a #AsReview
- * @date: a #GDateTime, or %NULL
+ * @date: (nullable): a #GDateTime, or %NULL
  *
  * Sets the date the review was originally submitted.
  *

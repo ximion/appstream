@@ -585,7 +585,7 @@ static guint content_rating_csm_ages[AS_CONTENT_RATING_SYSTEM_LAST][7] = {
  * Get the CSM ages corresponding to the entries returned by
  * as_content_rating_system_get_formatted_ages() for this @system.
  *
- * Returns: (transfer container) (array length=length_out): an array of CSM ages
+ * Returns: (transfer none) (array length=length_out): an array of CSM ages
  * Since: 0.12.12
  */
 const guint *
@@ -1268,7 +1268,7 @@ static const struct {
  * For %AS_CONTENT_RATING_VALUE_UNKNOWN, a description stating that no
  * information about the attribute is available is returned (since 1.2.2).
  *
- * Returns: a human-readable description of @id and @value
+ * Returns: (nullable): a human-readable description of @id and @value, or %NULL if @id is unknown
  * Since: 0.12.12
  */
 const gchar *

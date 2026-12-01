@@ -135,7 +135,7 @@ as_screenshot_kind_from_string (const gchar *kind)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @kind
+ * Returns: (nullable): string version of @kind, or %NULL if it is unknown
  **/
 const gchar *
 as_screenshot_kind_to_string (AsScreenshotKind kind)
@@ -414,7 +414,7 @@ as_screenshot_add_video (AsScreenshot *screenshot, AsVideo *video)
  *
  * Gets the image caption
  *
- * Returns: the caption
+ * Returns: (nullable): the caption, or %NULL if none is set
  **/
 const gchar *
 as_screenshot_get_caption (AsScreenshot *screenshot)
@@ -429,6 +429,7 @@ as_screenshot_get_caption (AsScreenshot *screenshot)
  * as_screenshot_set_caption:
  * @screenshot: a #AsScreenshot instance.
  * @caption: the caption text.
+ * @locale: (nullable): The BCP47 locale for this value, or %NULL to use the current active one.
  *
  * Sets a caption on the screenshot
  **/
@@ -555,7 +556,7 @@ as_screenshot_get_context (AsScreenshot *screenshot)
 /**
  * as_screenshot_set_context:
  * @screenshot: an #AsScreenshot instance.
- * @context: the #AsContext.
+ * @context: (nullable): the #AsContext.
  *
  * Sets the document context this screenshot is associated
  * with.

@@ -271,7 +271,7 @@ as_component_box_is_empty (AsComponentBox *cbox)
  * Retrieve a component at the respective index from the internal
  * component array.
  *
- * Returns: (transfer none): An #AsComponent or %NULL
+ * Returns: (transfer none) (nullable): An #AsComponent or %NULL
  */
 AsComponent *
 as_component_box_index_safe (AsComponentBox *cbox, guint index)

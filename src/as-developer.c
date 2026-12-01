@@ -188,7 +188,7 @@ as_developer_set_id (AsDeveloper *devp, const gchar *id)
  *
  * Get a localized developer, or development team name.
  *
- * Returns: the developer name.
+ * Returns: (nullable): the developer name, or %NULL if none is set.
  */
 const gchar *
 as_developer_get_name (AsDeveloper *devp)

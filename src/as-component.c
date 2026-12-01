@@ -1134,9 +1134,9 @@ as_component_get_pkgnames (AsComponent *cpt)
  * getting all packages that need to be installed, and use this method only to
  * e.g. get the main package to perform a quick "is it installed?" check.
  *
- * Returns: (transfer none): String array of package names
+ * Returns: (transfer none) (nullable): the first package name, or %NULL if none is set
  */
-gchar *
+const gchar *
 as_component_get_pkgname (AsComponent *cpt)
 {
 	AsComponentPrivate *priv = GET_PRIVATE (cpt);
@@ -1453,7 +1453,7 @@ as_component_get_active_locale (AsComponent *cpt)
  *
  * A human-readable name for this component.
  *
- * Returns: the name.
+ * Returns: (nullable): the name, or %NULL if none is set.
  */
 const gchar *
 as_component_get_name (AsComponent *cpt)
@@ -1487,7 +1487,7 @@ as_component_set_name (AsComponent *cpt, const gchar *value, const gchar *locale
  *
  * Get a short description of this component.
  *
- * Returns: the summary.
+ * Returns: (nullable): the summary, or %NULL if none is set.
  */
 const gchar *
 as_component_get_summary (AsComponent *cpt)
@@ -1522,7 +1522,7 @@ as_component_set_summary (AsComponent *cpt, const gchar *value, const gchar *loc
  * Get the localized long description of this component, as AppStream
  * description markup.
  *
- * Returns: the description.
+ * Returns: (nullable): the description, or %NULL if none is set.
  */
 const gchar *
 as_component_get_description (AsComponent *cpt)
@@ -1584,7 +1584,7 @@ as_component_get_keywords (AsComponent *cpt)
  * Retrieve the internal hash table mapping languages to
  * keword arrays.
  *
- * Returns: (transfer none): Hash table locale->keyword arrays
+ * Returns: (transfer none) (element-type utf8 GPtrArray(utf8)): Hash table locale->keyword arrays
  */
 GHashTable *
 as_component_get_keywords_table (AsComponent *cpt)
@@ -2168,7 +2168,7 @@ as_component_add_reference (AsComponent *cpt, AsReference *reference)
  * Get variant suffix for the component name
  * (only to be displayed if two components have the same name).
  *
- * Returns: the variant suffix
+ * Returns: (nullable): the variant suffix, or %NULL if none is set
  *
  * Since: 0.12.10
  */
@@ -2715,7 +2715,7 @@ as_component_get_languages_table (AsComponent *cpt)
  * Get the internal locale to component name
  * mapping table.
  *
- * Returns: (transfer none): locale->names map
+ * Returns: (transfer none) (element-type utf8 utf8): locale->names map
  **/
 GHashTable *
 as_component_get_name_table (AsComponent *cpt)
@@ -2731,7 +2731,7 @@ as_component_get_name_table (AsComponent *cpt)
  * Get the internal locale to component summary
  * mapping table.
  *
- * Returns: (transfer none): locale->summary map
+ * Returns: (transfer none) (element-type utf8 utf8): locale->summary map
  **/
 GHashTable *
 as_component_get_summary_table (AsComponent *cpt)
@@ -3644,7 +3644,7 @@ as_component_is_ignored (AsComponent *cpt)
  * as_component_get_custom:
  * @cpt: An #AsComponent.
  *
- * Returns: (transfer none): Hash table of custom user defined data fields.
+ * Returns: (transfer none) (element-type utf8 utf8): Hash table of custom user defined data fields.
  *
  * Since: 0.10.5
  */
@@ -3661,6 +3661,8 @@ as_component_get_custom (AsComponent *cpt)
  * @key: Field name.
  *
  * Retrieve value for a custom data entry with the given key.
+ *
+ * Returns: (nullable): the value, or %NULL if @key was not found.
  *
  * Since: 0.10.5
  */
@@ -4271,7 +4273,7 @@ as_component_get_context (AsComponent *cpt)
 /**
  * as_component_set_context:
  * @cpt: a #AsComponent instance.
- * @context: the #AsContext.
+ * @context: (nullable): the #AsContext.
  *
  * Sets the document context this component is associated
  * with.
@@ -7076,7 +7078,7 @@ as_component_class_init (AsComponentClass *klass)
 				G_PARAM_STATIC_NAME | G_PARAM_STATIC_NICK | G_PARAM_STATIC_BLURB |
 				    G_PARAM_READABLE));
 	/**
-	 * AsComponent:categories:
+	 * AsComponent:categories: (type GPtrArray(utf8))
 	 *
 	 * string array of categories
 	 */

@@ -238,7 +238,7 @@ as_relation_compare_from_string (const gchar *compare_str)
  * The enum is converted into a two-letter identifier ("eq", "ge", etc.)
  * for use in the XML representation.
  *
- * Returns: string version of @compare
+ * Returns: (nullable): string version of @compare, or %NULL if it is unknown
  *
  * Since: 0.12.0
  **/
@@ -269,7 +269,7 @@ as_relation_compare_to_string (AsRelationCompare compare)
  * mathematical comparison operators ("==", ">=", etc.)
  * for use in the YAML representation and user interfaces.
  *
- * Returns: string version of @compare
+ * Returns: (nullable): string version of @compare, or %NULL if it is unknown
  *
  * Since: 0.12.0
  **/
@@ -652,7 +652,7 @@ as_relation_set_value_var (AsRelation *relation, GVariant *value)
  * as_relation_get_value_str:
  * @relation: an #AsRelation instance.
  *
- * Returns: The value of the item this #AsRelation is about, as a string.
+ * Returns: (nullable): The value of the item this #AsRelation is about, as a string, or %NULL if no value is set.
  *
  * Since: 0.12.12
  **/

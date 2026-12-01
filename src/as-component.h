@@ -223,7 +223,7 @@ AsComponentScope as_component_get_scope (AsComponent *cpt);
 void		 as_component_set_scope (AsComponent	 *cpt,
 					 AsComponentScope scope);
 
-gchar		*as_component_get_pkgname (AsComponent *cpt);
+const gchar	*as_component_get_pkgname (AsComponent *cpt);
 void		 as_component_set_pkgname (AsComponent *cpt,
 					   const gchar *pkgname);
 gchar	       **as_component_get_pkgnames (AsComponent *cpt);

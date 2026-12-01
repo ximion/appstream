@@ -255,7 +255,7 @@ as_issue_get_json_url (AsIssue *issue)
 /**
  * as_issue_set_url:
  * @issue: a #AsIssue instance.
- * @url: the new URL.
+ * @url: (nullable): the new URL, or %NULL to unset it.
  *
  * Sets an URL describing this issue.
  **/

@@ -134,7 +134,7 @@ asc_media_error_is_worker_failure (const GError *error)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @format
+ * Returns: (nullable): string version of @format, or %NULL if it is unknown
  *
  * Since: 0.13.0
  **/

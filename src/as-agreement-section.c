@@ -126,7 +126,7 @@ as_agreement_section_set_kind (AsAgreementSection *agreement_section, const gcha
  *
  * Gets the agreement section name.
  *
- * Returns: a string, e.g. "GDPR", or NULL
+ * Returns: (nullable): a string, e.g. "GDPR", or %NULL
  *
  * Since: 0.12.1
  **/
@@ -164,7 +164,7 @@ as_agreement_section_set_name (AsAgreementSection *agreement_section,
  *
  * Gets the agreement section desc.
  *
- * Returns: a string, e.g. "GDPR", or NULL
+ * Returns: (nullable): a string, e.g. "GDPR", or %NULL
  *
  * Since: 0.12.1
  **/
@@ -217,7 +217,7 @@ as_agreement_section_get_context (AsAgreementSection *agreement_section)
 /**
  * as_agreement_section_set_context:
  * @agreement_section: An instance of #AsAgreementSection.
- * @context: the #AsContext.
+ * @context: (nullable): the #AsContext.
  *
  * Sets the document context this release is associated
  * with.

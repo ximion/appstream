@@ -1206,7 +1206,7 @@ as_metadata_save_catalog (AsMetadata *metad,
  * The first #AsComponent added to the internal list will be transformed.
  * In case no component is present, %NULL is returned.
  *
- * Returns: (transfer full): A string containing the XML metadata. Free with g_free()
+ * Returns: (transfer full) (nullable): A string containing the XML metadata, or %NULL if there is no component. Free with g_free()
  */
 gchar *
 as_metadata_component_to_metainfo (AsMetadata *metad, AsFormatKind format, GError **error)

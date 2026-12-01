@@ -77,7 +77,7 @@ as_issue_severity_from_string (const gchar *str)
  *
  * Converts the enumerated value to an text representation.
  *
- * Returns: string version of @severity
+ * Returns: (nullable): string version of @severity, or %NULL if it is unknown
  *
  **/
 const gchar *

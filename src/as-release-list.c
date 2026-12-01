@@ -215,7 +215,7 @@ as_release_list_is_empty (AsReleaseList *rels)
  * Retrieve a release entry at the respective index from the
  * release entry list.
  *
- * Returns: (transfer none): An #AsRelease or %NULL
+ * Returns: (transfer none) (nullable): An #AsRelease or %NULL
  */
 AsRelease *
 as_release_list_index_safe (AsReleaseList *rels, guint index)
@@ -256,7 +256,7 @@ as_release_list_get_context (AsReleaseList *rels)
 /**
  * as_release_list_set_context:
  * @rels: a #AsReleaseList instance.
- * @context: the #AsContext.
+ * @context: (nullable): the #AsContext.
  *
  * Sets the document context these releases are associated with.
  */
