@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-11-10 20:12+0100\n"
-"PO-Revision-Date: 2026-11-28 22:51+0000\n"
+"PO-Revision-Date: 2026-12-07 10:51+0000\n"
 "Last-Translator: Сергей <ser82@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/appstream/translations/ru/>\n"
 "Language: ru\n"
@@ -54,7 +54,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/org.freedesktop.appstream.cli.metainfo.xml:8
 msgid "AppStream CLI"
@@ -875,19 +875,17 @@ msgstr "Азартные игры с использованием реальны
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1056
 msgid "Purchasing"
-msgstr ""
+msgstr "Платное"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1058
-#, fuzzy
-#| msgid "No ability to spend money"
 msgid "No information regarding the ability to spend money"
-msgstr "Отсутствует возможность тратить деньги"
+msgstr "Информация о возможности потратить деньги отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1060
 msgid "No ability to spend money"
-msgstr "Отсутствует возможность тратить деньги"
+msgstr "Покупки недоступны"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1062
@@ -902,19 +900,17 @@ msgstr "Присутствует возможность тратить реал�
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1070
 msgid "Chat Between Users"
-msgstr ""
+msgstr "Чат между пользователями"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1072
-#, fuzzy
-#| msgid "No way to chat with other users"
 msgid "No information regarding ways to chat with other users"
-msgstr "Отсутствует возможность общаться с другими игроками"
+msgstr "Информация о возможности текстового общения между пользователями отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1074
 msgid "No way to chat with other users"
-msgstr "Отсутствует возможность общаться с другими игроками"
+msgstr "Отсутствует возможность текстового общения с другими игроками"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1076
@@ -959,14 +955,12 @@ msgstr "Неконтролируемые функции аудио или вид
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1099
 msgid "Contact Details"
-msgstr ""
+msgstr "Контактные данные"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1101
-#, fuzzy
-#| msgid "No sharing of social network usernames or email addresses"
 msgid "No information regarding sharing of social network usernames or email addresses"
-msgstr "Не распространяет имена пользователей или адреса электронной почты"
+msgstr "Информация о возможности распространения имён пользователей или адресов электронной почты отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1103
@@ -981,19 +975,17 @@ msgstr "Распространяет имена пользователей ил�
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1112
 msgid "Identifying Information"
-msgstr ""
+msgstr "Идентификационная информация"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1114
-#, fuzzy
-#| msgid "No sharing of user information with third parties"
 msgid "No information regarding sharing of user information with third parties"
-msgstr "Не передает информацию о пользователе третьим лицам"
+msgstr "Информация о передаче данных пользователей третьим лицам отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1116
 msgid "No sharing of user information with third parties"
-msgstr "Не передает информацию о пользователе третьим лицам"
+msgstr "Передача пользовательской информации третьим лицам не осуществляется"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1118
@@ -1013,19 +1005,17 @@ msgstr "Обмен информацией, позволяющей другим �
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1127
 msgid "Location Sharing"
-msgstr ""
+msgstr "Совместное использование местоположения"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1129
-#, fuzzy
-#| msgid "No sharing of physical location with other users"
 msgid "No information regarding sharing of physical location with other users"
-msgstr "Нет общего физического местоположения с другими пользователями"
+msgstr "Информация о передаче данных о местоположении другим пользователям отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1131
 msgid "No sharing of physical location with other users"
-msgstr "Нет общего физического местоположения с другими пользователями"
+msgstr "Нет передачи данных о местоположении другим пользователям"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1135
@@ -1035,24 +1025,22 @@ msgstr "Совместное использование физического �
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1156
 msgid "Homosexuality"
-msgstr ""
+msgstr "Гомосексуализм"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1158
-#, fuzzy
-#| msgid "No references to homosexuality"
 msgid "No information regarding references to homosexuality"
-msgstr "Нет ссылок на гомосексуализм"
+msgstr "Информация об упоминании гомосексуализма отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1160
 msgid "No references to homosexuality"
-msgstr "Нет ссылок на гомосексуализм"
+msgstr "Нет упоминания гомосексуализма"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1162
 msgid "Indirect references to homosexuality"
-msgstr "Косвенные ссылки на гомосексуализм"
+msgstr "Косвенные упоминания гомосексуализма"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1164
@@ -1067,29 +1055,27 @@ msgstr "Графическое сексуальное поведение меж�
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1171
 msgid "Prostitution"
-msgstr ""
+msgstr "Проституция"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1173
-#, fuzzy
-#| msgid "No references to prostitution"
 msgid "No information regarding references to prostitution"
-msgstr "Нет ссылок на проституцию"
+msgstr "Информация об упоминании проституции отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1175
 msgid "No references to prostitution"
-msgstr "Нет ссылок на проституцию"
+msgstr "Нет упоминания проституции"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1177
 msgid "Indirect references to prostitution"
-msgstr "Косвенные ссылки на проституцию"
+msgstr "Косвенные упоминания проституции"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1179
 msgid "Direct references to prostitution"
-msgstr "Прямые ссылки на проституцию"
+msgstr "Прямые упоминания проституции"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1181
@@ -1098,51 +1084,43 @@ msgstr "Графические изображения акта проститу�
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1186
-#, fuzzy
-#| msgid "Adults Only"
 msgid "Adultery"
-msgstr "Для взрослых (18+)"
+msgstr "Супружеская измена"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1188
-#, fuzzy
-#| msgid "No references to adultery"
 msgid "No information regarding references to adultery"
-msgstr "Нет ссылок на прелюбодеяние"
+msgstr "Информация об упоминании супружеской измены отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1190
 msgid "No references to adultery"
-msgstr "Нет ссылок на прелюбодеяние"
+msgstr "Нет упоминания супружеской измены"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1192
 msgid "Indirect references to adultery"
-msgstr "Косвенные ссылки на прелюбодеяние"
+msgstr "Косвенные упоминания супружеской измены"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1194
 msgid "Direct references to adultery"
-msgstr "Прямые ссылки на прелюбодеяние"
+msgstr "Прямые упоминания супружеской измены"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1196
 msgid "Graphic depictions of the act of adultery"
-msgstr "Графические изображения акта прелюбодеяния"
+msgstr "Графические изображения акта супружеской измены"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1201
-#, fuzzy
-#| msgid "No sexualized characters"
 msgid "Sexualized Characters"
-msgstr "Нет сексуализированных персонажей"
+msgstr "Сексуализированные персонажи"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1203
-#, fuzzy
-#| msgid "No sexualized characters"
 msgid "No information regarding sexualized characters"
-msgstr "Нет сексуализированных персонажей"
+msgstr "Информация о персонажах, содержащих элементы сексуализации, отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1205
@@ -1161,17 +1139,13 @@ msgstr "Чрезмерно сексуализированные человече
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1215
-#, fuzzy
-#| msgid "Description"
 msgid "Desecration"
-msgstr "Описание"
+msgstr "Осквернение"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1217
-#, fuzzy
-#| msgid "No references to desecration"
 msgid "No information regarding references to desecration"
-msgstr "Нет упоминания осквернения"
+msgstr "Информация об упоминании актов осквернения отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1219
@@ -1196,14 +1170,12 @@ msgstr "Графические изображения современного �
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1230
 msgid "Human Remains"
-msgstr ""
+msgstr "Человеческие останки"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1232
-#, fuzzy
-#| msgid "No visible dead human remains"
 msgid "No information regarding visible dead human remains"
-msgstr "Нет видимых мертвых человеческих останков"
+msgstr "Информация о наличии видимых останков погибших людей отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1234
@@ -1218,7 +1190,7 @@ msgstr "Видимые мертвые человеческие останки"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1238
 msgid "Dead human remains that are exposed to the elements"
-msgstr "Мёртвые человеческие останки, которые имеют неприкрытые части"
+msgstr "Останки погибших людей, подвергнутые воздействию природных факторов"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1240
@@ -1228,14 +1200,12 @@ msgstr "Графические изображения осквернения ч�
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1245
 msgid "Slavery"
-msgstr ""
+msgstr "Рабство"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1247
-#, fuzzy
-#| msgid "No references to slavery"
 msgid "No information regarding references to slavery"
-msgstr "Отсутствуют упоминания рабства"
+msgstr "Информация об упоминании рабства отсутствует"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1249
@@ -1259,33 +1229,28 @@ msgstr "Графические изображения современного �
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1379
-#, fuzzy
-#| msgid "Science"
 msgid "Violence"
-msgstr "Наука"
+msgstr "Насилие"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1382
 msgid "Drugs"
-msgstr ""
+msgstr "Препараты"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1385
 msgid "Sex & Nudity"
-msgstr ""
+msgstr "Секс & Обнаженность"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1388
-#, fuzzy
-#| msgctxt "Category of Education"
-#| msgid "Languages"
 msgid "Strong Language"
-msgstr "Языки"
+msgstr "Грубая лексика"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1391
 msgid "Money"
-msgstr ""
+msgstr "Деньги"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1394
