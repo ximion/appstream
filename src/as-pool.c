@@ -1902,10 +1902,25 @@ as_pool_section_reload_thread (GTask *task,
 			   lgroup->cache_key,
 			   error->message);
 
-	g_debug ("Emitting Pool::changed() [%s]", ret ? "success" : "failure");
-	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
+	/* release the lock before we return, so the ::changed handlers can query the pool */
+	g_clear_pointer (&locker, g_rw_lock_writer_locker_free);
 
+	g_debug ("Auto-reload of %s done [%s]", lgroup->cache_key, ret ? "success" : "failure");
 	g_task_return_boolean (task, TRUE);
+}
+
+/**
+ * as_pool_section_reload_done_cb:
+ *
+ * Called in the main context once a section reload has completed.
+ */
+static void
+as_pool_section_reload_done_cb (GObject *source_object, GAsyncResult *result, gpointer user_data)
+{
+	/* we emit the signal here and not in the reload thread, so handlers run in the
+	 * context that scheduled the reload, and not in a random worker thread */
+	g_debug ("Emitting Pool::changed()");
+	g_signal_emit (AS_POOL (source_object), signals[SIGNAL_CHANGED], 0);
 }
 
 /**
@@ -1923,7 +1938,7 @@ as_pool_process_pending_reload_cb (gpointer user_data)
 	priv->pending_id = 0;
 	g_debug ("Auto-reload of cache for %s due to source data changes.", lgroup->cache_key);
 
-	task = g_task_new (lgroup->owner, NULL, NULL, NULL);
+	task = g_task_new (lgroup->owner, NULL, as_pool_section_reload_done_cb, NULL);
 	g_task_set_task_data (task,
 			      as_location_group_ref (lgroup),
 			      (GDestroyNotify) as_location_group_unref);

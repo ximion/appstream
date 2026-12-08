@@ -1291,6 +1291,15 @@ test_filemonitor_file (void)
 static void
 pool_changed_cb (AsPool *pool, gboolean *data_changed)
 {
+	g_autoptr(AsComponentBox) cbox = NULL;
+
+	/* the signal must reach us in the main context, not in the reload thread */
+	g_assert_true (g_main_context_is_owner (g_main_context_default ()));
+
+	/* we must be able to query the pool from the handler */
+	cbox = as_pool_get_components (pool);
+	g_assert_nonnull (cbox);
+
 	as_test_loop_quit ();
 	*data_changed = TRUE;
 }
