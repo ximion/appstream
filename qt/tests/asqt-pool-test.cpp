@@ -97,10 +97,18 @@ void PoolReadTest::testLoadAsync()
     QSignalSpy loadedSpy(pool.get(), &Pool::loadFinished);
     QVERIFY(loadedSpy.isValid());
 
+    // changed() must be emitted once, before loadFinished()
+    int changedCount = 0;
+    connect(pool.get(), &Pool::changed, this, [&]() {
+        QCOMPARE(loadedSpy.count(), 0);
+        changedCount++;
+    });
+
     pool->loadAsync();
 
     QVERIFY(loadedSpy.wait());
     QCOMPARE(loadedSpy.count(), 1);
+    QCOMPARE(changedCount, 1);
     const QList<QVariant> arguments = loadedSpy.takeFirst();
     QCOMPARE(arguments.first().toBool(), true);
 

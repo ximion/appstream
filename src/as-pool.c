@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2012-2024 Matthias Klumpp <matthias@tenstral.net>
+ * Copyright (C) 2012-2026 Matthias Klumpp <matthias@tenstral.net>
  *
  * Licensed under the GNU Lesser General Public License Version 2.1
  *
@@ -480,8 +480,15 @@ as_pool_class_init (AsPoolClass *klass)
 	 * AsPool::changed:
 	 * @pool: the #AsPool instance that emitted the signal
 	 *
-	 * The ::changed signal is emitted when components have been added
+	 * The ::changed signal is emitted when components may have been added to
 	 * or removed from the metadata pool.
+	 * If %AS_POOL_FLAG_MONITOR is set, it is also emitted after the pool has
+	 * reloaded data automatically because metadata in a monitored location changed.
+	 *
+	 * The signal is emitted on the thread that called the respective function,
+	 * and for as_pool_load_async() in the main context it was called from, right
+	 * before its callback runs. Automatic reloads emit it in the main context that
+	 * the file monitors are attached to, which usually is the global default context.
 	 *
 	 * Since: 0.15.0
 	 **/
@@ -1042,9 +1049,37 @@ gboolean
 as_pool_add_components (AsPool *pool, AsComponentBox *cbox, GError **error)
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	return as_cache_add_masking_components (priv->cache,
-						as_component_box_as_array (cbox),
-						error);
+	gboolean ret;
+
+	ret = as_cache_add_masking_components (priv->cache,
+					       as_component_box_as_array (cbox),
+					       error);
+
+	/* even on failure, previously added components may have been dropped */
+	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
+
+	return ret;
+}
+
+/**
+ * as_pool_clear_internal:
+ *
+ * Remove all metadata from the pool, without emitting ::changed.
+ *
+ * Returns: %TRUE if the pool contained any data before.
+ */
+static gboolean
+as_pool_clear_internal (AsPool *pool)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	gboolean was_empty;
+	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
+
+	was_empty = as_cache_is_empty (priv->cache);
+	as_cache_clear (priv->cache);
+	as_cache_set_locale (priv->cache, priv->locale_bcp47);
+
+	return !was_empty;
 }
 
 /**
@@ -1057,11 +1092,8 @@ as_pool_add_components (AsPool *pool, AsComponentBox *cbox, GError **error)
 void
 as_pool_clear (AsPool *pool)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
-
-	as_cache_clear (priv->cache);
-	as_cache_set_locale (priv->cache, priv->locale_bcp47);
+	if (as_pool_clear_internal (pool))
+		g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
 }
 
 /**
@@ -1729,7 +1761,7 @@ as_pool_load_internal (AsPool *pool,
 	ptask = as_profile_start_literal (priv->profile, "AsPool:load");
 
 	/* load as AsPool also means to reload, so we clear any potential old data */
-	as_pool_clear (pool);
+	as_pool_clear_internal (pool);
 
 	/* lock for writing */
 	locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
@@ -1802,12 +1834,19 @@ as_pool_load_internal (AsPool *pool,
 gboolean
 as_pool_load (AsPool *pool, GCancellable *cancellable, GError **error)
 {
-	return as_pool_load_internal (pool,
-				      TRUE,  /* also load user-specific data */
-				      FALSE, /* do not force cache refresh */
-				      NULL,  /* we don't care whether caches were used or not */
-				      cancellable,
-				      error);
+	gboolean ret;
+
+	ret = as_pool_load_internal (pool,
+				     TRUE,  /* also load user-specific data */
+				     FALSE, /* do not force cache refresh */
+				     NULL,  /* we don't care whether caches were used or not */
+				     cancellable,
+				     error);
+
+	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
+	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
+
+	return ret;
 }
 
 /**
@@ -1822,7 +1861,8 @@ as_pool_load_thread (GTask *task,
 	AsPool *pool = AS_POOL (source_object);
 	g_autoptr(GError) error = NULL;
 
-	if (!as_pool_load (pool, cancellable, &error)) {
+	/* we must not emit ::changed from this thread, so we don't call as_pool_load() here */
+	if (!as_pool_load_internal (pool, TRUE, FALSE, NULL, cancellable, &error)) {
 		/* additional safety check, this function should never fail without setting an error */
 		if (G_UNLIKELY (error == NULL))
 			g_critical ("Function 'as_pool_load' in async thread returned false, but "
@@ -1831,6 +1871,26 @@ as_pool_load_thread (GTask *task,
 	} else {
 		g_task_return_boolean (task, TRUE);
 	}
+}
+
+/**
+ * as_pool_load_async_done_cb:
+ *
+ * Called in the caller's main context once the background load has completed.
+ */
+static void
+as_pool_load_async_done_cb (GObject *source_object, GAsyncResult *result, gpointer user_data)
+{
+	g_autoptr(GTask) task = G_TASK (user_data);
+	g_autoptr(GError) error = NULL;
+
+	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
+	g_signal_emit (AS_POOL (source_object), signals[SIGNAL_CHANGED], 0);
+
+	if (g_task_propagate_boolean (G_TASK (result), &error))
+		g_task_return_boolean (task, TRUE);
+	else
+		g_task_return_error (task, g_steal_pointer (&error));
 }
 
 /**
@@ -1843,6 +1903,8 @@ as_pool_load_thread (GTask *task,
  * Asynchronously loads data from all registered locations.
  * Equivalent to as_pool_load() (but asynchronous)
  *
+ * #AsPool::changed is emitted right before @callback is invoked.
+ *
  * Since: 0.12.10
  **/
 void
@@ -1851,8 +1913,13 @@ as_pool_load_async (AsPool *pool,
 		    GAsyncReadyCallback callback,
 		    gpointer user_data)
 {
-	g_autoptr(GTask) task = g_task_new (pool, cancellable, callback, user_data);
-	g_task_run_in_thread (task, as_pool_load_thread);
+	g_autoptr(GTask) load_task = NULL;
+	GTask *task = g_task_new (pool, cancellable, callback, user_data);
+
+	/* the load runs in a separate task, so we get a chance to emit ::changed
+	 * in the caller's context before the caller's callback is invoked */
+	load_task = g_task_new (pool, cancellable, as_pool_load_async_done_cb, task);
+	g_task_run_in_thread (load_task, as_pool_load_thread);
 }
 
 /**
@@ -2416,7 +2483,7 @@ as_pool_refresh_system_cache (AsPool *pool,
 
 	/* Ensure the pool is empty and cache is initialized before refreshing data
 	 * We need an initialized cache so the APT support can test for cache age correctly. */
-	as_pool_clear (pool);
+	as_pool_clear_internal (pool);
 
 	/* collect metadata */
 #ifdef HAVE_APT_SUPPORT
@@ -2438,6 +2505,10 @@ as_pool_refresh_system_cache (AsPool *pool,
 				     caches_updated,
 				     NULL,
 				     &tmp_error);
+
+	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
+	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
+
 	if (!ret) {
 		g_propagate_prefixed_error (error,
 					    tmp_error,

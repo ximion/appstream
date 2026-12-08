@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2024 Matthias Klumpp <matthias@tenstral.net>
+ * Copyright (C) 2016-2026 Matthias Klumpp <matthias@tenstral.net>
  *
  * Licensed under the GNU Lesser General Public License Version 2.1
  *
@@ -149,6 +149,11 @@ public:
     bool isEmpty() const;
 
 Q_SIGNALS:
+    /**
+     * Emitted when components may have been added to or removed from the pool
+     * (may happen automatically if FlagMonitor is set).
+     * Do not reload the pool from a slot connected to this signal.
+     */
     void changed();
 
     /**

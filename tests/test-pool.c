@@ -721,6 +721,87 @@ test_pool_read_async (void)
 	g_clear_pointer (&result, g_object_unref);
 }
 
+static void
+test_pool_count_changed_cb (AsPool *pool, guint *count)
+{
+	(*count)++;
+}
+
+static void
+test_pool_changed_async_ready_cb (AsPool *pool, GAsyncResult *result, guint *count)
+{
+	g_autoptr(GError) error = NULL;
+
+	/* ::changed must have been emitted before we are called */
+	g_assert_cmpint (*count, ==, 1);
+
+	g_assert_true (as_pool_load_finish (pool, result, &error));
+	g_assert_no_error (error);
+
+	as_test_loop_quit ();
+}
+
+/**
+ * test_pool_changed_signal:
+ *
+ * Test that the pool emits ::changed whenever its contents were modified.
+ */
+static void
+test_pool_changed_signal (void)
+{
+	g_autoptr(AsPool) pool = NULL;
+	g_autoptr(AsComponent) cpt = NULL;
+	g_autoptr(AsComponentBox) cbox = NULL;
+	g_autoptr(GError) error = NULL;
+	guint count = 0;
+	gboolean ret;
+
+	pool = test_get_sampledata_pool (FALSE);
+	g_signal_connect (pool, "changed", G_CALLBACK (test_pool_count_changed_cb), &count);
+
+	/* clearing an empty pool changes nothing */
+	as_pool_clear (pool);
+	g_assert_cmpint (count, ==, 0);
+
+	/* loading emits exactly once, the internal clear does not emit */
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_assert_cmpint (count, ==, 1);
+
+	/* clearing a filled pool emits */
+	count = 0;
+	as_pool_clear (pool);
+	g_assert_cmpint (count, ==, 1);
+	g_assert_true (as_pool_is_empty (pool));
+
+	/* adding components emits */
+	count = 0;
+	cpt = as_component_new ();
+	as_component_set_kind (cpt, AS_COMPONENT_KIND_DESKTOP_APP);
+	as_component_set_id (cpt, "org.freedesktop.FooBar");
+	as_component_set_name (cpt, "A fooish bar", "C");
+	as_component_set_summary (cpt, "Foo the bar.", "C");
+	cbox = as_component_box_new_simple ();
+	g_assert_true (as_component_box_add (cbox, cpt, NULL));
+	ret = as_pool_add_components (pool, cbox, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_assert_cmpint (count, ==, 1);
+
+	/* async loading emits once in our context, before our callback runs */
+	count = 0;
+	_test_loop = g_main_loop_new (NULL, FALSE);
+	as_pool_load_async (pool,
+			    NULL, /* cancellable */
+			    (GAsyncReadyCallback) test_pool_changed_async_ready_cb,
+			    &count);
+	g_assert_cmpint (count, ==, 0);
+	if (_test_loop != NULL)
+		g_main_loop_run (_test_loop);
+	g_assert_cmpint (count, ==, 1);
+}
+
 /**
  * test_merge_components:
  *
@@ -1448,6 +1529,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/FileMonitorDir", test_filemonitor_dir);
 	g_test_add_func ("/AppStream/FileMonitorFile", test_filemonitor_file);
 	g_test_add_func ("/AppStream/PoolAutoReload", test_pool_autoreload);
+	g_test_add_func ("/AppStream/PoolChangedSignal", test_pool_changed_signal);
 
 	ret = g_test_run ();
 
