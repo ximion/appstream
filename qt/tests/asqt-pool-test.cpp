@@ -21,6 +21,7 @@
 #include <QtTest>
 #include <QObject>
 #include <QTemporaryFile>
+#include <glib-object.h>
 #include "pool.h"
 #include "testpaths.h"
 
@@ -30,6 +31,7 @@ class PoolReadTest : public QObject
 private Q_SLOTS:
     void testRead01();
     void testLoadAsync();
+    void testLoadAsyncDestroy();
 };
 
 using namespace AppStream;
@@ -112,6 +114,28 @@ void PoolReadTest::testLoadAsync()
     QVERIFY(!cpt.id().isEmpty());
 
     QCOMPARE(cpt.name(), QLatin1String("Neverball"));
+}
+
+void PoolReadTest::testLoadAsyncDestroy()
+{
+    auto pool = createPool();
+
+    QTemporaryDir cacheDir;
+    QVERIFY(cacheDir.isValid());
+
+    pool->overrideCacheLocations(cacheDir.path(), nullptr);
+
+    // the async task keeps the C pool alive, so we can watch it to
+    // find out when the orphaned load has been completed
+    gpointer cpool = pool->cPtr();
+    g_object_add_weak_pointer(G_OBJECT(cpool), &cpool);
+
+    // delete the pool while the load is still in progress,
+    // its completion must not touch the deleted Pool
+    pool->loadAsync();
+    pool.reset();
+
+    QTRY_VERIFY_WITH_TIMEOUT(cpool == nullptr, 20000);
 }
 
 QTEST_MAIN(PoolReadTest)

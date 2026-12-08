@@ -22,6 +22,8 @@
 #include "as-pool-private.h"
 #include "pool.h"
 
+#include <memory>
+#include <QPointer>
 #include <QStringList>
 #include <QUrl>
 #include <QLoggingCategory>
@@ -37,18 +39,32 @@ class AppStream::PoolPrivate
 public:
     Pool *q;
     AsPool *pool;
+    GCancellable *cancellable;
     QString lastError;
 
     PoolPrivate(Pool *q)
         : q(q)
     {
         pool = as_pool_new();
+        cancellable = g_cancellable_new();
     }
 
     ~PoolPrivate()
     {
+        // abort any pending async load, nobody is left to receive its result
+        g_cancellable_cancel(cancellable);
+        g_object_unref(cancellable);
         g_object_unref(pool);
     }
+};
+
+/**
+ * Passed to an async load, so its callback can tell whether
+ * the Pool it was started for still exists.
+ */
+struct PoolLoadAsyncData {
+    QPointer<Pool> q;
+    PoolPrivate *d; // only valid as long as q is non-null
 };
 
 static inline ComponentBox absorbResultToCBox(AsComponentBox *cbox)
@@ -65,15 +81,24 @@ static void pool_changed_cb(AsPool *cpool, AppStream::Pool *qpool)
 
 static void pool_ready_async_cb(AsPool *cpool, GAsyncResult *result, gpointer user_data)
 {
-    auto *d = static_cast<PoolPrivate *>(user_data);
+    std::unique_ptr<PoolLoadAsyncData> data(static_cast<PoolLoadAsyncData *>(user_data));
     g_autoptr(GError) error = NULL;
+    bool ret;
 
-    if (as_pool_load_finish(cpool, result, &error)) {
-        Q_EMIT d->q->loadFinished(true);
+    // always finish the task, even if we have nobody to report to anymore
+    ret = as_pool_load_finish(cpool, result, &error);
+
+    // the Pool may have been deleted while we were loading in the background.
+    // (this callback runs in the thread that called loadAsync(), the QPointer check is reliable)
+    if (data->q.isNull())
+        return;
+
+    if (ret) {
+        Q_EMIT data->q->loadFinished(true);
     } else {
         const QString errorMessage = QString::fromUtf8(error->message);
-        d->lastError = errorMessage;
-        Q_EMIT d->q->loadFinished(false);
+        data->d->lastError = errorMessage;
+        Q_EMIT data->q->loadFinished(false);
     }
 }
 
@@ -106,9 +131,9 @@ bool AppStream::Pool::load()
 void AppStream::Pool::loadAsync()
 {
     as_pool_load_async(d->pool,
-                       NULL, // cancellable
+                       d->cancellable,
                        (GAsyncReadyCallback) pool_ready_async_cb,
-                       d.get());
+                       new PoolLoadAsyncData{this, d.get()});
 }
 
 void Pool::clear()

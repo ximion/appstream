@@ -25,7 +25,7 @@ asqt_test_pool_src += qt.preprocess (moc_sources: asqt_test_pool_src)
 
 as_test_qt_pool_exe = executable('as-test_qt-pool',
     [asqt_test_pool_src],
-    dependencies: [qt_test_dep],
+    dependencies: [qt_test_dep, gobject_dep],
     include_directories: [include_directories('..')],
     link_with: [appstreamqt_lib],
     cpp_args: asqt_cpp_args,
