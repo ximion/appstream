@@ -51,6 +51,10 @@ public:
 
     ~PoolPrivate()
     {
+        // pending async tasks may keep the C pool alive for longer than us,
+        // so make sure it can't call into the deleted Pool anymore
+        g_signal_handlers_disconnect_by_data(pool, q);
+
         // abort any pending async load, nobody is left to receive its result
         g_cancellable_cancel(cancellable);
         g_object_unref(cancellable);
