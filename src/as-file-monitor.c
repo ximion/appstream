@@ -38,7 +38,8 @@ typedef struct {
 	GPtrArray *queue_add;	  /* of gchar* */
 	GPtrArray *queue_changed; /* of gchar* */
 	GPtrArray *queue_temp;	  /* of gchar* */
-	guint pending_id;
+	GMainContext *context;	  /* thread-default context we were created in */
+	GSource *pending_source;
 } AsFileMonitorPrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE (AsFileMonitor, as_file_monitor, G_TYPE_OBJECT)
@@ -69,13 +70,20 @@ as_file_monitor_finalize (GObject *object)
 	AsFileMonitor *monitor = AS_FILE_MONITOR (object);
 	AsFileMonitorPrivate *priv = GET_PRIVATE (monitor);
 
-	if (priv->pending_id)
-		g_source_remove (priv->pending_id);
+	if (priv->pending_source != NULL) {
+		g_source_destroy (priv->pending_source);
+		g_source_unref (priv->pending_source);
+	}
+	g_main_context_unref (priv->context);
 
 	/* explicitly cancel file monitors before destroying them due to
-	 * https://gitlab.gnome.org/GNOME/glib/-/issues/1941 */
-	for (guint i = 0; i < priv->monitors->len; i++)
-		g_file_monitor_cancel (G_FILE_MONITOR (g_ptr_array_index (priv->monitors, i)));
+	 * https://gitlab.gnome.org/GNOME/glib/-/issues/1941
+	 * Also disconnect from them, in case anything else still holds a reference. */
+	for (guint i = 0; i < priv->monitors->len; i++) {
+		GFileMonitor *mon = G_FILE_MONITOR (g_ptr_array_index (priv->monitors, i));
+		g_signal_handlers_disconnect_by_data (mon, monitor);
+		g_file_monitor_cancel (mon);
+	}
 	g_ptr_array_unref (priv->monitors);
 
 	g_ptr_array_unref (priv->files);
@@ -90,6 +98,10 @@ static void
 as_file_monitor_init (AsFileMonitor *monitor)
 {
 	AsFileMonitorPrivate *priv = GET_PRIVATE (monitor);
+
+	/* file monitors deliver their events in this context, so our timers run there too */
+	priv->context = g_main_context_ref_thread_default ();
+
 	priv->monitors = g_ptr_array_new_with_free_func ((GDestroyNotify) g_object_unref);
 	priv->files = g_ptr_array_new_with_free_func (g_free);
 	priv->queue_add = g_ptr_array_new_with_free_func (g_free);
@@ -263,9 +275,9 @@ as_file_monitor_process_pending (AsFileMonitor *monitor)
 	const gchar *tmp;
 
 	/* stop the timer */
-	if (priv->pending_id) {
-		g_source_remove (priv->pending_id);
-		priv->pending_id = 0;
+	if (priv->pending_source != NULL) {
+		g_source_destroy (priv->pending_source);
+		g_clear_pointer (&priv->pending_source, g_source_unref);
 	}
 
 	/* emit all the pending changed signals */
@@ -293,23 +305,27 @@ static gboolean
 as_file_monitor_process_pending_trigger_cb (gpointer user_data)
 {
 	AsFileMonitor *monitor = AS_FILE_MONITOR (user_data);
-	AsFileMonitorPrivate *priv = GET_PRIVATE (monitor);
 
 	g_debug ("No CHANGES_DONE_HINT, catching in timeout");
 	as_file_monitor_process_pending (monitor);
-	priv->pending_id = 0;
-	return FALSE;
+	return G_SOURCE_REMOVE;
 }
 
 static void
 as_file_monitor_process_pending_trigger (AsFileMonitor *monitor, guint timeout_ms)
 {
 	AsFileMonitorPrivate *priv = GET_PRIVATE (monitor);
-	if (priv->pending_id)
-		g_source_remove (priv->pending_id);
-	priv->pending_id = g_timeout_add (timeout_ms,
-					  as_file_monitor_process_pending_trigger_cb,
-					  monitor);
+
+	if (priv->pending_source != NULL) {
+		g_source_destroy (priv->pending_source);
+		g_source_unref (priv->pending_source);
+	}
+	priv->pending_source = g_timeout_source_new (timeout_ms);
+	g_source_set_callback (priv->pending_source,
+			       as_file_monitor_process_pending_trigger_cb,
+			       monitor,
+			       NULL);
+	g_source_attach (priv->pending_source, priv->context);
 }
 
 /**

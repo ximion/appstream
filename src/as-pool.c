@@ -75,7 +75,9 @@ typedef struct {
 	GHashTable *extra_data_locations;
 
 	AsCache *cache;
-	guint pending_id; /* source ID for pending auto-reload */
+	GSource *pending_source; /* pending auto-reload */
+	GRefString *pending_key; /* cache key of the location to reload */
+	GHashTable *monitors;	 /* cache key -> AsPoolMonitor */
 
 	gchar **term_greylist;
 	AsPoolFlags flags;
@@ -138,8 +140,21 @@ typedef struct {
 	GRefString *cache_key;
 	/* overrides the origin of loaded components, e.g. with a Flatpak remote name */
 	GRefString *origin;
-	AsFileMonitor *monitor;
 } AsLocationGroup;
+
+/* Watches the directories of one location group. Monitors are owned by the pool
+ * and not by the location groups, as they must be created and destroyed in the
+ * context that dispatches their events, while location groups are created and
+ * released on worker threads during async loads. */
+typedef struct {
+	AsPool *owner;
+	GRefString *cache_key;
+	GMainContext *context; /* thread-default context the monitor was created in */
+	AsFileMonitor *monitor;
+} AsPoolMonitor;
+
+static void as_pool_monitor_free (AsPoolMonitor *pmon);
+static void as_pool_monitor_location_group (AsPool *pool, AsLocationGroup *lgroup);
 
 static AsLocationEntry *
 as_location_entry_new (AsFormatKind format_kind, const gchar *location)
@@ -162,9 +177,6 @@ as_location_entry_free (AsLocationEntry *entry)
 
 static void
 as_pool_cache_refine_component_cb (AsComponent *cpt, gboolean is_serialization, gpointer user_data);
-static void as_pool_location_group_monitor_changed_cb (AsFileMonitor *monitor,
-						       const gchar *filename,
-						       AsLocationGroup *lgroup);
 
 static AsLocationGroup *
 as_location_group_new (AsPool *owner,
@@ -187,20 +199,6 @@ as_location_group_new (AsPool *owner,
 	lgroup->icon_dirs = g_ptr_array_new_with_free_func ((GDestroyNotify) as_ref_string_release);
 	as_ref_string_assign_safe (&lgroup->cache_key, cache_key);
 
-	lgroup->monitor = as_file_monitor_new ();
-	g_signal_connect (lgroup->monitor,
-			  "changed",
-			  G_CALLBACK (as_pool_location_group_monitor_changed_cb),
-			  lgroup);
-	g_signal_connect (lgroup->monitor,
-			  "added",
-			  G_CALLBACK (as_pool_location_group_monitor_changed_cb),
-			  lgroup);
-	g_signal_connect (lgroup->monitor,
-			  "removed",
-			  G_CALLBACK (as_pool_location_group_monitor_changed_cb),
-			  lgroup);
-
 	return lgroup;
 }
 
@@ -217,7 +215,6 @@ as_location_group_unref (AsLocationGroup *lgroup)
 	if (!g_atomic_ref_count_dec (&lgroup->ref_count))
 		return;
 
-	g_object_unref (lgroup->monitor);
 	g_ptr_array_unref (lgroup->locations);
 	g_ptr_array_unref (lgroup->icon_dirs);
 	as_ref_string_release (lgroup->cache_key);
@@ -232,23 +229,14 @@ as_location_group_add_dir (AsLocationGroup *lgroup,
 			   const gchar *icon_dir,
 			   AsFormatKind format_kind)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (lgroup->owner);
 	AsLocationEntry *entry;
 	g_return_val_if_fail (dir != NULL, NULL);
 
+	/* NOTE: The directory is monitored later, if needed, by as_pool_monitor_location_group() */
 	entry = as_location_entry_new (format_kind, dir);
 	g_ptr_array_add (lgroup->locations, entry);
 	if (icon_dir != NULL)
 		g_ptr_array_add (lgroup->icon_dirs, g_ref_string_new_intern (icon_dir));
-
-	/* monitor directory for changes if needed */
-	if (as_flags_contains (priv->flags, AS_POOL_FLAG_MONITOR)) {
-		g_autoptr(GError) error = NULL;
-		if (!as_file_monitor_add_directory (lgroup->monitor, dir, NULL, &error))
-			g_warning ("Unable to register directory '%s' for monitoring: %s",
-				   dir,
-				   error->message);
-	}
 
 	return entry;
 }
@@ -417,6 +405,12 @@ as_pool_init (AsPool *pool)
 	    g_free,
 	    (GDestroyNotify) as_location_group_unref);
 
+	/* file monitors of location groups, keyed by the group's cache key */
+	priv->monitors = g_hash_table_new_full (g_str_hash,
+						g_str_equal,
+						NULL,
+						(GDestroyNotify) as_pool_monitor_free);
+
 	/* set the current architecture */
 	priv->current_arch = as_get_current_arch ();
 
@@ -447,9 +441,13 @@ as_pool_finalize (GObject *object)
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_rw_lock_writer_lock (&priv->rw_lock);
 
-	if (priv->pending_id)
-		g_source_remove (priv->pending_id);
+	if (priv->pending_source != NULL) {
+		g_source_destroy (priv->pending_source);
+		g_source_unref (priv->pending_source);
+	}
+	as_ref_string_release (priv->pending_key);
 
+	g_hash_table_unref (priv->monitors);
 	g_hash_table_unref (priv->std_data_locations);
 	g_hash_table_unref (priv->extra_data_locations);
 
@@ -487,8 +485,10 @@ as_pool_class_init (AsPoolClass *klass)
 	 *
 	 * The signal is emitted on the thread that called the respective function,
 	 * and for as_pool_load_async() in the main context it was called from, right
-	 * before its callback runs. Automatic reloads emit it in the main context that
-	 * the file monitors are attached to, which usually is the global default context.
+	 * before its callback runs. Automatic reloads emit it in the thread-default
+	 * main context of the thread that set up monitoring by calling as_pool_load(),
+	 * as_pool_load_async() or as_pool_add_extra_data_location(), so a monitored
+	 * pool should always be used from the same main context.
 	 *
 	 * Since: 0.15.0
 	 **/
@@ -1751,18 +1751,17 @@ as_pool_loader_process_group (AsPool *pool,
 }
 
 /**
- * as_pool_load_internal:
+ * as_pool_reload_internal:
  *
  * Load metadata, either by reading the source files or loading
  * an up-to-date cache of them.
  */
 static gboolean
-as_pool_load_internal (AsPool *pool,
-		       gboolean include_user_data,
-		       gboolean force_cache_refresh,
-		       gboolean *caches_updated,
-		       GCancellable *cancellable,
-		       GError **error)
+as_pool_reload_internal (AsPool *pool,
+			 gboolean force_cache_refresh,
+			 gboolean *caches_updated,
+			 GCancellable *cancellable,
+			 GError **error)
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(AsProfileTask) ptask = NULL;
@@ -1785,9 +1784,6 @@ as_pool_load_internal (AsPool *pool,
 
 	/* prune any ancient data from the cache that has not been used for a long time */
 	as_cache_prune_data (priv->cache);
-
-	/* find common locations that have metadata */
-	as_pool_detect_std_metadata_dirs (pool, include_user_data);
 
 	if (caches_updated != NULL)
 		*caches_updated = FALSE;
@@ -1829,6 +1825,47 @@ as_pool_load_internal (AsPool *pool,
 }
 
 /**
+ * as_pool_prepare_load:
+ *
+ * Find the standard metadata locations and start watching them for changes, if needed.
+ * This must run in the caller's context and before any data is read, so we will not
+ * miss changes made while we are loading.
+ */
+static void
+as_pool_prepare_load (AsPool *pool, gboolean include_user_data)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	gboolean monitor;
+	GHashTableIter iter;
+	gpointer key, value;
+	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
+
+	as_pool_detect_std_metadata_dirs (pool, include_user_data);
+
+	/* Standard locations are detected anew on every load, so we recreate their monitors.
+	 * Monitors of extra locations stay for as long as the location is registered. */
+	monitor = as_flags_contains (priv->flags, AS_POOL_FLAG_MONITOR);
+	g_hash_table_iter_init (&iter, priv->monitors);
+	while (g_hash_table_iter_next (&iter, &key, NULL)) {
+		if (!monitor || !g_hash_table_contains (priv->extra_data_locations, key))
+			g_hash_table_iter_remove (&iter);
+	}
+	if (!monitor)
+		return;
+
+	g_hash_table_iter_init (&iter, priv->std_data_locations);
+	while (g_hash_table_iter_next (&iter, NULL, &value))
+		as_pool_monitor_location_group (pool, value);
+
+	/* the monitor flag may have been set after extra locations were added */
+	g_hash_table_iter_init (&iter, priv->extra_data_locations);
+	while (g_hash_table_iter_next (&iter, &key, &value)) {
+		if (!g_hash_table_contains (priv->monitors, key))
+			as_pool_monitor_location_group (pool, value);
+	}
+}
+
+/**
  * as_pool_load:
  * @pool: An instance of #AsPool.
  * @cancellable: a #GCancellable.
@@ -1848,12 +1885,12 @@ as_pool_load (AsPool *pool, GCancellable *cancellable, GError **error)
 {
 	gboolean ret;
 
-	ret = as_pool_load_internal (pool,
-				     TRUE,  /* also load user-specific data */
-				     FALSE, /* do not force cache refresh */
-				     NULL,  /* we don't care whether caches were used or not */
-				     cancellable,
-				     error);
+	as_pool_prepare_load (pool, TRUE /* also load user-specific data */);
+	ret = as_pool_reload_internal (pool,
+				       FALSE, /* do not force cache refresh */
+				       NULL,  /* we don't care whether caches were used or not */
+				       cancellable,
+				       error);
 
 	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
 	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
@@ -1874,7 +1911,7 @@ as_pool_load_thread (GTask *task,
 	g_autoptr(GError) error = NULL;
 
 	/* we must not emit ::changed from this thread, so we don't call as_pool_load() here */
-	if (!as_pool_load_internal (pool, TRUE, FALSE, NULL, cancellable, &error)) {
+	if (!as_pool_reload_internal (pool, FALSE, NULL, cancellable, &error)) {
 		/* additional safety check, this function should never fail without setting an error */
 		if (G_UNLIKELY (error == NULL))
 			g_critical ("Function 'as_pool_load' in async thread returned false, but "
@@ -1930,6 +1967,7 @@ as_pool_load_async (AsPool *pool,
 
 	/* the load runs in a separate task, so we get a chance to emit ::changed
 	 * in the caller's context before the caller's callback is invoked */
+	as_pool_prepare_load (pool, TRUE /* also load user-specific data */);
 	load_task = g_task_new (pool, cancellable, as_pool_load_async_done_cb, task);
 	g_task_run_in_thread (load_task, as_pool_load_thread);
 }
@@ -1964,10 +2002,21 @@ as_pool_section_reload_thread (GTask *task,
 {
 	AsPool *pool = AS_POOL (source_object);
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	AsLocationGroup *lgroup = task_data;
+	const gchar *cache_key = task_data;
+	AsLocationGroup *lgroup;
 	g_autoptr(GError) error = NULL;
 	gboolean ret;
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
+
+	/* the location may have been replaced by a load in the meantime, or it may be gone */
+	lgroup = g_hash_table_lookup (priv->std_data_locations, cache_key);
+	if (lgroup == NULL)
+		lgroup = g_hash_table_lookup (priv->extra_data_locations, cache_key);
+	if (lgroup == NULL) {
+		g_debug ("Not reloading %s, the location is no longer registered.", cache_key);
+		g_task_return_boolean (task, FALSE);
+		return;
+	}
 
 	ret = as_pool_loader_process_group (
 	    pool,
@@ -1984,7 +2033,7 @@ as_pool_section_reload_thread (GTask *task,
 	/* release the lock before we return, so the ::changed handlers can query the pool */
 	g_clear_pointer (&locker, g_rw_lock_writer_locker_free);
 
-	g_debug ("Auto-reload of %s done [%s]", lgroup->cache_key, ret ? "success" : "failure");
+	g_debug ("Auto-reload of %s done [%s]", cache_key, ret ? "success" : "failure");
 	g_task_return_boolean (task, TRUE);
 }
 
@@ -1996,6 +2045,10 @@ as_pool_section_reload_thread (GTask *task,
 static void
 as_pool_section_reload_done_cb (GObject *source_object, GAsyncResult *result, gpointer user_data)
 {
+	/* the task returns FALSE if there was nothing to reload */
+	if (!g_task_propagate_boolean (G_TASK (result), NULL))
+		return;
+
 	/* we emit the signal here and not in the reload thread, so handlers run in the
 	 * context that scheduled the reload, and not in a random worker thread */
 	g_debug ("Emitting Pool::changed()");
@@ -2010,20 +2063,22 @@ as_pool_section_reload_done_cb (GObject *source_object, GAsyncResult *result, gp
 static gboolean
 as_pool_process_pending_reload_cb (gpointer user_data)
 {
-	AsLocationGroup *lgroup = user_data;
-	AsPoolPrivate *priv = GET_PRIVATE (AS_POOL (lgroup->owner));
+	AsPool *pool = AS_POOL (user_data);
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GTask) task = NULL;
 
-	priv->pending_id = 0;
-	g_debug ("Auto-reload of cache for %s due to source data changes.", lgroup->cache_key);
+	g_clear_pointer (&priv->pending_source, g_source_unref);
+	g_debug ("Auto-reload of cache for %s due to source data changes.", priv->pending_key);
 
-	task = g_task_new (lgroup->owner, NULL, as_pool_section_reload_done_cb, NULL);
+	/* we don't take the pool lock here, as that would block this context while a load is
+	 * in progress. The reload thread looks up the current location group for the key. */
+	task = g_task_new (pool, NULL, as_pool_section_reload_done_cb, NULL);
 	g_task_set_task_data (task,
-			      as_location_group_ref (lgroup),
-			      (GDestroyNotify) as_location_group_unref);
+			      g_steal_pointer (&priv->pending_key),
+			      (GDestroyNotify) g_ref_string_release);
 	g_task_run_in_thread (task, as_pool_section_reload_thread);
 
-	return FALSE;
+	return G_SOURCE_REMOVE;
 }
 
 /**
@@ -2032,32 +2087,90 @@ as_pool_process_pending_reload_cb (gpointer user_data)
  * Schedule a cache section reload.
  */
 static void
-as_pool_trigger_reload_pending (AsPool *pool, AsLocationGroup *lgroup, guint timeout_ms)
+as_pool_trigger_reload_pending (AsPool *pool, AsPoolMonitor *pmon, guint timeout_ms)
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	if (priv->pending_id)
-		g_source_remove (priv->pending_id);
-	else
-		g_debug ("Reload for %s pending in ~%i ms", lgroup->cache_key, timeout_ms);
-	priv->pending_id = g_timeout_add_full (G_PRIORITY_DEFAULT,
-					       timeout_ms,
-					       as_pool_process_pending_reload_cb,
-					       as_location_group_ref (lgroup),
-					       (GDestroyNotify) as_location_group_unref);
+
+	if (priv->pending_source != NULL) {
+		g_source_destroy (priv->pending_source);
+		g_source_unref (priv->pending_source);
+	} else {
+		g_debug ("Reload for %s pending in ~%i ms", pmon->cache_key, timeout_ms);
+	}
+	as_ref_string_assign_safe (&priv->pending_key, pmon->cache_key);
+
+	/* run the reload from the context the monitor delivers its events in */
+	priv->pending_source = g_timeout_source_new (timeout_ms);
+	g_source_set_callback (priv->pending_source, as_pool_process_pending_reload_cb, pool, NULL);
+	g_source_attach (priv->pending_source, pmon->context);
 }
 
 /**
- * as_pool_location_group_monitor_changed_cb:
+ * as_pool_monitor_changed_cb:
  *
- * Called when any interesting file in the watched group is added, removed
+ * Called when any interesting file in a watched location group is added, removed
  * or changed.
  */
 static void
-as_pool_location_group_monitor_changed_cb (AsFileMonitor *monitor,
-					   const gchar *filename,
-					   AsLocationGroup *lgroup)
+as_pool_monitor_changed_cb (AsFileMonitor *monitor, const gchar *filename, AsPoolMonitor *pmon)
 {
-	as_pool_trigger_reload_pending (lgroup->owner, lgroup, 800);
+	as_pool_trigger_reload_pending (pmon->owner, pmon, 800);
+}
+
+static void
+as_pool_monitor_free (AsPoolMonitor *pmon)
+{
+	g_signal_handlers_disconnect_by_data (pmon->monitor, pmon);
+	g_object_unref (pmon->monitor);
+	g_main_context_unref (pmon->context);
+	as_ref_string_release (pmon->cache_key);
+	g_free (pmon);
+}
+
+/**
+ * as_pool_monitor_location_group:
+ *
+ * Start watching the directories of a location group.
+ *
+ * File monitors deliver their events in the thread-default main context they were
+ * created in, and must not be destroyed while that context may dispatch them.
+ * So monitors must only be created and dropped in the context the pool is used from,
+ * never in a worker thread. Their debounce timers and the resulting reloads run in
+ * that context as well. The pool must be write-locked.
+ */
+static void
+as_pool_monitor_location_group (AsPool *pool, AsLocationGroup *lgroup)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolMonitor *pmon;
+	g_autoptr(GHashTable) seen = g_hash_table_new (g_str_hash, g_str_equal);
+
+	pmon = g_new0 (AsPoolMonitor, 1);
+	pmon->owner = pool;
+	as_ref_string_assign_safe (&pmon->cache_key, lgroup->cache_key);
+	pmon->context = g_main_context_ref_thread_default ();
+	pmon->monitor = as_file_monitor_new ();
+
+	for (guint i = 0; i < lgroup->locations->len; i++) {
+		AsLocationEntry *entry = g_ptr_array_index (lgroup->locations, i);
+		g_autoptr(GError) error = NULL;
+
+		/* the same directory may be registered for multiple formats, watch it only once */
+		if (!g_hash_table_add (seen, entry->location))
+			continue;
+
+		if (!as_file_monitor_add_directory (pmon->monitor, entry->location, NULL, &error))
+			g_warning ("Unable to register directory '%s' for monitoring: %s",
+				   entry->location,
+				   error->message);
+	}
+
+	g_signal_connect (pmon->monitor, "changed", G_CALLBACK (as_pool_monitor_changed_cb), pmon);
+	g_signal_connect (pmon->monitor, "added", G_CALLBACK (as_pool_monitor_changed_cb), pmon);
+	g_signal_connect (pmon->monitor, "removed", G_CALLBACK (as_pool_monitor_changed_cb), pmon);
+
+	/* replace, not insert: the key belongs to the value, so the old key must not stay */
+	g_hash_table_replace (priv->monitors, pmon->cache_key, pmon);
 }
 
 /**
@@ -2509,12 +2622,8 @@ as_pool_refresh_system_cache (AsPool *pool,
 #endif
 
 	/* load AppStream system metadata only and refine it */
-	ret = as_pool_load_internal (pool,
-				     FALSE, /* no user data, only load system data */
-				     force,
-				     caches_updated,
-				     NULL,
-				     &tmp_error);
+	as_pool_prepare_load (pool, FALSE /* no user data, only system data */);
+	ret = as_pool_reload_internal (pool, force, caches_updated, NULL, &tmp_error);
 
 	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
 	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
@@ -2629,6 +2738,12 @@ as_pool_add_extra_data_location_full (AsPool *pool,
 						   directory,
 						   TRUE /* add root */,
 						   FALSE /* no legacy support */);
+
+	/* start watching the new location right away, if needed */
+	if (as_flags_contains (priv->flags, AS_POOL_FLAG_MONITOR))
+		as_pool_monitor_location_group (pool, extra_group);
+	else
+		g_hash_table_remove (priv->monitors, extra_group->cache_key);
 }
 
 /**
@@ -2643,7 +2758,14 @@ void
 as_pool_reset_extra_data_locations (AsPool *pool)
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	GHashTableIter iter;
+	gpointer key;
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
+
+	/* stop watching the locations */
+	g_hash_table_iter_init (&iter, priv->extra_data_locations);
+	while (g_hash_table_iter_next (&iter, &key, NULL))
+		g_hash_table_remove (priv->monitors, key);
 
 	/* clear arrays */
 	g_hash_table_remove_all (priv->extra_data_locations);

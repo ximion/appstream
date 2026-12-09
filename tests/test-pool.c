@@ -1477,6 +1477,123 @@ test_pool_autoreload (void)
 	g_clear_pointer (&result, g_object_unref);
 }
 
+static void
+test_pool_monitor_async_ready_cb (AsPool *pool, GAsyncResult *result, gpointer user_data)
+{
+	g_autoptr(GError) error = NULL;
+
+	g_assert_true (as_pool_load_finish (pool, result, &error));
+	g_assert_no_error (error);
+	as_test_loop_quit ();
+}
+
+static void
+test_pool_count_changes_cb (AsPool *pool, guint *count)
+{
+	(*count)++;
+}
+
+/**
+ * test_pool_monitor_async_reload:
+ *
+ * Test that async loads of a monitored pool don't create or destroy file monitors
+ * in a worker thread, and that auto-reloads keep working across async loads.
+ */
+static void
+test_pool_monitor_async_reload (void)
+{
+	g_autoptr(AsPool) pool = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autofree gchar *tmpdir = NULL;
+	g_autofree gchar *src_datafile = NULL;
+	g_autofree gchar *dst_datafile = NULL;
+	g_autofree gchar *src_datafile2 = NULL;
+	g_autofree gchar *dst_datafile2 = NULL;
+	g_autoptr(AsComponentBox) result = NULL;
+	guint changed_count = 0;
+	guint changed_count_loaded;
+	gint64 deadline;
+	gboolean ret;
+
+	tmpdir = g_dir_make_tmp ("as-pool-monitor-XXXXXX", &error);
+	g_assert_no_error (error);
+	src_datafile = g_build_filename (datadir, "catalog", "xml", "foobar-1.xml", NULL);
+	dst_datafile = g_build_filename (tmpdir, "foobar-1.xml", NULL);
+	ret = as_copy_file (src_datafile, dst_datafile, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+
+	pool = as_pool_new ();
+	as_pool_set_load_std_data_locations (pool, FALSE);
+	as_pool_override_cache_locations (pool, cache_dummy_dir, NULL);
+	as_pool_set_locale (pool, "C");
+	as_pool_add_flags (pool, AS_POOL_FLAG_MONITOR);
+
+	for (guint i = 0; i < 50; i++) {
+		/* load a monitored location, so the cache holds on to its location group */
+		as_pool_add_extra_data_location (pool, tmpdir, AS_FORMAT_STYLE_CATALOG);
+		ret = as_pool_load (pool, NULL, &error);
+		g_assert_no_error (error);
+		g_assert_true (ret);
+
+		/* create some file events for the location's monitor */
+		for (guint j = 0; j < 20; j++) {
+			g_autofree gchar *fname = g_strdup_printf ("%s/churn-%u.txt", tmpdir, j);
+			g_file_set_contents (fname, "churn", -1, NULL);
+			g_unlink (fname);
+		}
+
+		/* remove the location again and reload in the background. The cache still holds the
+		 * removed location's group, so the worker drops the last reference to it. That must
+		 * not tear down a file monitor the main context may still deliver events for. */
+		as_pool_reset_extra_data_locations (pool);
+		_test_loop = g_main_loop_new (NULL, FALSE);
+		as_pool_load_async (pool,
+				    NULL,
+				    (GAsyncReadyCallback) test_pool_monitor_async_ready_cb,
+				    NULL);
+		if (_test_loop != NULL)
+			g_main_loop_run (_test_loop);
+	}
+
+	/* now keep the monitored location registered across an async load, and check that its
+	 * monitor still works afterwards */
+	as_pool_add_extra_data_location (pool, tmpdir, AS_FORMAT_STYLE_CATALOG);
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_signal_connect (pool, "changed", G_CALLBACK (test_pool_count_changes_cb), &changed_count);
+
+	src_datafile2 = g_build_filename (datadir, "catalog", "xml", "lvfs-gdpr.xml", NULL);
+	dst_datafile2 = g_build_filename (tmpdir, "lvfs-gdpr.xml", NULL);
+
+	_test_loop = g_main_loop_new (NULL, FALSE);
+	as_pool_load_async (pool,
+			    NULL,
+			    (GAsyncReadyCallback) test_pool_monitor_async_ready_cb,
+			    NULL);
+	if (_test_loop != NULL)
+		g_main_loop_run (_test_loop);
+	changed_count_loaded = changed_count;
+	g_assert_cmpint (changed_count_loaded, ==, 1);
+
+	/* add new data, we must get an auto-reload for it */
+	ret = as_copy_file (src_datafile2, dst_datafile2, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	deadline = g_get_monotonic_time () + 10 * G_USEC_PER_SEC;
+	while (changed_count == changed_count_loaded && g_get_monotonic_time () < deadline) {
+		if (!g_main_context_iteration (NULL, FALSE))
+			g_usleep (10 * 1000);
+	}
+	g_assert_cmpint (changed_count, >, changed_count_loaded);
+
+	result = as_pool_get_components_by_id (pool, "org.fwupd.lvfs");
+	g_assert_cmpint (as_component_box_len (result), ==, 1);
+
+	g_assert_true (as_utils_delete_dir_recursive (tmpdir));
+}
+
 /**
  * main:
  */
@@ -1530,6 +1647,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/FileMonitorFile", test_filemonitor_file);
 	g_test_add_func ("/AppStream/PoolAutoReload", test_pool_autoreload);
 	g_test_add_func ("/AppStream/PoolChangedSignal", test_pool_changed_signal);
+	g_test_add_func ("/AppStream/PoolMonitorAsyncReload", test_pool_monitor_async_reload);
 
 	ret = g_test_run ();
 
