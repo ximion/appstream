@@ -1033,6 +1033,20 @@ as_pool_add_component_internal (AsPool *pool,
 }
 
 /**
+ * as_pool_ref_cache:
+ *
+ * Get a reference to the current cache, so it can be queried without
+ * holding the pool lock for the duration of the query.
+ */
+static AsCache *
+as_pool_ref_cache (AsPool *pool)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	return g_object_ref (priv->cache);
+}
+
+/**
  * as_pool_add_components:
  * @pool: An instance of #AsPool
  * @cbox: Components to add to the pool.
@@ -1048,12 +1062,10 @@ as_pool_add_component_internal (AsPool *pool,
 gboolean
 as_pool_add_components (AsPool *pool, AsComponentBox *cbox, GError **error)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 	gboolean ret;
 
-	ret = as_cache_add_masking_components (priv->cache,
-					       as_component_box_as_array (cbox),
-					       error);
+	ret = as_cache_add_masking_components (cache, as_component_box_as_array (cbox), error);
 
 	/* even on failure, previously added components may have been dropped */
 	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
@@ -1107,8 +1119,8 @@ as_pool_clear (AsPool *pool)
 gboolean
 as_pool_is_empty (AsPool *pool)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	return as_cache_is_empty (priv->cache);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
+	return as_cache_is_empty (cache);
 }
 
 /**
@@ -2063,11 +2075,11 @@ as_pool_get_components (AsPool *pool)
 	g_autoptr(AsProfileTask) ptask = NULL;
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
 	ptask = as_profile_start_literal (priv->profile, "AsPool:get_components");
 
-	result = as_cache_get_components_all (priv->cache, &tmp_error);
+	result = as_cache_get_components_all (cache, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Unable to retrieve all components from session cache: %s",
 			   tmp_error->message);
@@ -2095,10 +2107,10 @@ as_pool_get_components_by_id (AsPool *pool, const gchar *cid)
 	AsComponentBox *result;
 	g_autoptr(GError) tmp_error = NULL;
 	g_autoptr(AsProfileTask) ptask = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
 	ptask = as_profile_start_literal (priv->profile, "AsPool:get_components_by_id");
-	result = as_cache_get_components_by_id (priv->cache, cid, &tmp_error);
+	result = as_cache_get_components_by_id (cache, cid, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Error while trying to get components by ID: %s", tmp_error->message);
 		return as_component_box_new_simple ();
@@ -2121,12 +2133,11 @@ as_pool_get_components_by_id (AsPool *pool, const gchar *cid)
 AsComponentBox *
 as_pool_get_components_by_provided_item (AsPool *pool, AsProvidedKind kind, const gchar *item)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
-	result = as_cache_get_components_by_provided_item (priv->cache, kind, item, &tmp_error);
+	result = as_cache_get_components_by_provided_item (cache, kind, item, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Unable find components by provided item in session cache: %s",
 			   tmp_error->message);
@@ -2148,12 +2159,11 @@ as_pool_get_components_by_provided_item (AsPool *pool, AsProvidedKind kind, cons
 AsComponentBox *
 as_pool_get_components_by_kind (AsPool *pool, AsComponentKind kind)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
-	result = as_cache_get_components_by_kind (priv->cache, kind, &tmp_error);
+	result = as_cache_get_components_by_kind (cache, kind, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Unable find components by kind in session cache: %s",
 			   tmp_error->message);
@@ -2175,10 +2185,9 @@ as_pool_get_components_by_kind (AsPool *pool, AsComponentKind kind)
 AsComponentBox *
 as_pool_get_components_by_categories (AsPool *pool, gchar **categories)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
 	/* sanity check */
 	for (guint i = 0; categories[i] != NULL; i++) {
@@ -2189,7 +2198,7 @@ as_pool_get_components_by_categories (AsPool *pool, gchar **categories)
 		}
 	}
 
-	result = as_cache_get_components_by_categories (priv->cache, categories, &tmp_error);
+	result = as_cache_get_components_by_categories (cache, categories, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Unable find components by categories in session cache: %s",
 			   tmp_error->message);
@@ -2215,12 +2224,11 @@ as_pool_get_components_by_categories (AsPool *pool, gchar **categories)
 AsComponentBox *
 as_pool_get_components_by_launchable (AsPool *pool, AsLaunchableKind kind, const gchar *id)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
-	result = as_cache_get_components_by_launchable (priv->cache, kind, id, &tmp_error);
+	result = as_cache_get_components_by_launchable (cache, kind, id, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Unable find components by launchable in session cache: %s",
 			   tmp_error->message);
@@ -2248,12 +2256,11 @@ as_pool_get_components_by_launchable (AsPool *pool, AsLaunchableKind kind, const
 AsComponentBox *
 as_pool_get_components_by_extends (AsPool *pool, const gchar *extended_id)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
-	result = as_cache_get_components_by_extends (priv->cache, extended_id, &tmp_error);
+	result = as_cache_get_components_by_extends (cache, extended_id, &tmp_error);
 	if (result == NULL) {
 		g_warning ("Unable find addon components in session cache: %s", tmp_error->message);
 		return as_component_box_new_simple ();
@@ -2284,12 +2291,11 @@ as_pool_get_components_by_bundle_id (AsPool *pool,
 				     const gchar *bundle_id,
 				     gboolean match_prefix)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
 
-	result = as_cache_get_components_by_bundle_id (priv->cache,
+	result = as_cache_get_components_by_bundle_id (cache,
 						       kind,
 						       bundle_id,
 						       match_prefix,
@@ -2420,12 +2426,16 @@ as_pool_search (AsPool *pool, const gchar *search)
 	g_autoptr(GError) tmp_error = NULL;
 	AsComponentBox *result = NULL;
 	g_auto(GStrv) tokens = NULL;
-	g_autoptr(GRWLockReaderLocker) locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
+	g_autoptr(AsCache) cache = NULL;
+	g_autoptr(GRWLockReaderLocker) locker = NULL;
 
 	ptask = as_profile_start_literal (priv->profile, "AsPool:search");
 
-	/* sanitize user's search term */
+	/* sanitize user's search term (this reads the pool's locale, so we must lock) */
+	locker = g_rw_lock_reader_locker_new (&priv->rw_lock);
 	tokens = as_pool_build_search_tokens (pool, search);
+	cache = g_object_ref (priv->cache);
+	g_clear_pointer (&locker, g_rw_lock_reader_locker_free);
 
 	if (tokens == NULL) {
 		/* the query was invalid */
@@ -2449,7 +2459,7 @@ as_pool_search (AsPool *pool, const gchar *search)
 		g_debug ("Searching for: %s", tmp_str);
 	}
 
-	result = as_cache_search (priv->cache,
+	result = as_cache_search (cache,
 				  (const gchar *const *) tokens,
 				  TRUE, /* sort */
 				  &tmp_error);
