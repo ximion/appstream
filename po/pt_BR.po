@@ -40,7 +40,7 @@ msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-11-10 20:12+0100\n"
-"PO-Revision-Date: 2026-12-13 09:29+0000\n"
+"PO-Revision-Date: 2026-12-13 10:17+0000\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/appstream/translations/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -869,14 +869,12 @@ msgstr "Aposta usando dinheiro de verdade"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1056
 msgid "Purchasing"
-msgstr ""
+msgstr "Compras"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1058
-#, fuzzy
-#| msgid "No ability to spend money"
 msgid "No information regarding the ability to spend money"
-msgstr "Sem habilidade de gastar dinheiro"
+msgstr "Sem informação sobre habilidade de gastar dinheiro"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1060
@@ -896,14 +894,12 @@ msgstr "Habilidade de gastar dinheiro real no aplicativo"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1070
 msgid "Chat Between Users"
-msgstr ""
+msgstr "Conversa entre usuários"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1072
-#, fuzzy
-#| msgid "No way to chat with other users"
 msgid "No information regarding ways to chat with other users"
-msgstr "Impossível conversar com outros usuários"
+msgstr "Sem infomação sobre conversas entre usuários"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1074
@@ -928,14 +924,12 @@ msgstr "Funcionalidade de bate-papo sem controle entre usuários"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1085
 msgid "Audio Chat Between Users"
-msgstr ""
+msgstr "Conversas de áudio entre usuários"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1087
-#, fuzzy
-#| msgid "No way to talk with other users"
 msgid "No information regarding ways to talk with other users"
-msgstr "Impossível falar com outros usuários"
+msgstr "Sem informação sobre conversas de áudio entre usuários"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1089
@@ -955,14 +949,12 @@ msgstr "Funcionalidade de chamada de vídeo ou de áudio sem controle entre usu�
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1099
 msgid "Contact Details"
-msgstr ""
+msgstr "Detalhes do contato"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1101
-#, fuzzy
-#| msgid "No sharing of social network usernames or email addresses"
 msgid "No information regarding sharing of social network usernames or email addresses"
-msgstr "Sem compartilhamento de nomes de usuários ou endereços de e-mail de rede social"
+msgstr "Sem informação sobre compartilhamento de nomes de usuários ou endereços de e-mail de rede social"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1103
@@ -977,14 +969,12 @@ msgstr "Compartilhamento de nomes de usuários ou endereços de e-mail de rede s
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1112
 msgid "Identifying Information"
-msgstr ""
+msgstr "Informação de identificação"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1114
-#, fuzzy
-#| msgid "No sharing of user information with third parties"
 msgid "No information regarding sharing of user information with third parties"
-msgstr "Sem compartilhamento de informações de usuário com terceiros"
+msgstr "Sem informação sobre compartilhamento de informações de usuário com terceiros"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1116
@@ -1009,14 +999,12 @@ msgstr "Compartilhamento de informações que permitem que identifiquem o usuár
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1127
 msgid "Location Sharing"
-msgstr ""
+msgstr "Compartilhamento de localização"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1129
-#, fuzzy
-#| msgid "No sharing of physical location with other users"
 msgid "No information regarding sharing of physical location with other users"
-msgstr "Sem compartilhamento de localização física com outros usuários"
+msgstr "Sem informação sobre compartilhamento de localização física com outros usuários"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1131
@@ -1031,14 +1019,12 @@ msgstr "Compartilhamento de localização física com outros usuários"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1156
 msgid "Homosexuality"
-msgstr ""
+msgstr "Homossexualidade"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1158
-#, fuzzy
-#| msgid "No references to homosexuality"
 msgid "No information regarding references to homosexuality"
-msgstr "Sem referência a homossexualidade"
+msgstr "Sem informação sobre referência à homossexualidade"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1160
@@ -1063,14 +1049,12 @@ msgstr "Comportamento sexual gráfico entre pessoas do mesmo gênero"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1171
 msgid "Prostitution"
-msgstr ""
+msgstr "Prostituição"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1173
-#, fuzzy
-#| msgid "No references to prostitution"
 msgid "No information regarding references to prostitution"
-msgstr "Sem referência a prostituição"
+msgstr "Sem informação sobre referência à prostituição"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1175
@@ -1094,17 +1078,13 @@ msgstr "Representações gráficas do ato de prostituição"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1186
-#, fuzzy
-#| msgid "Adults Only"
 msgid "Adultery"
-msgstr "Adultos apenas"
+msgstr "Adultério"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1188
-#, fuzzy
-#| msgid "No references to adultery"
 msgid "No information regarding references to adultery"
-msgstr "Sem referência a adultério"
+msgstr "Sem informação sobre referência a adultério"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1190
@@ -1128,17 +1108,13 @@ msgstr "Representações gráficas do ato de adultério"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1201
-#, fuzzy
-#| msgid "No sexualized characters"
 msgid "Sexualized Characters"
-msgstr "Sem caracteres sexualizados"
+msgstr "Caracteres sexualizados"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1203
-#, fuzzy
-#| msgid "No sexualized characters"
 msgid "No information regarding sexualized characters"
-msgstr "Sem caracteres sexualizados"
+msgstr "Sem informação sobre caracteres sexualizados"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1205
@@ -1157,17 +1133,13 @@ msgstr "Personagens humanos notoriamente sexualizado"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1215
-#, fuzzy
-#| msgid "Description"
 msgid "Desecration"
-msgstr "Descrição"
+msgstr "Profanação"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1217
-#, fuzzy
-#| msgid "No references to desecration"
 msgid "No information regarding references to desecration"
-msgstr "Sem referência a profanação"
+msgstr "Sem informação sobre referência à profanação"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1219
@@ -1192,14 +1164,12 @@ msgstr "Representações gráficas de profanação em dias modernos"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1230
 msgid "Human Remains"
-msgstr ""
+msgstr "Restos humanos"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1232
-#, fuzzy
-#| msgid "No visible dead human remains"
 msgid "No information regarding visible dead human remains"
-msgstr "Sem restos de humanos mortos visíveis"
+msgstr "Sem informação sobres restos de humanos mortos visíveis"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1234
@@ -1224,14 +1194,12 @@ msgstr "Representações gráficas de profanação de corpos humanos"
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1245
 msgid "Slavery"
-msgstr ""
+msgstr "Escravidão"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1247
-#, fuzzy
-#| msgid "No references to slavery"
 msgid "No information regarding references to slavery"
-msgstr "Sem referência a escravidão"
+msgstr "Sem informação sobre referência à escravidão"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1249
@@ -1255,38 +1223,33 @@ msgstr "Representações gráficas de escravidão em dias modernos"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1379
-#, fuzzy
-#| msgid "Science"
 msgid "Violence"
-msgstr "Ciência"
+msgstr "Violência"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1382
 msgid "Drugs"
-msgstr ""
+msgstr "Drogas"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1385
 msgid "Sex & Nudity"
-msgstr ""
+msgstr "Sexo e nudez"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1388
-#, fuzzy
-#| msgctxt "Category of Education"
-#| msgid "Languages"
 msgid "Strong Language"
-msgstr "Idiomas"
+msgstr "Linguagem obscena"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1391
 msgid "Money"
-msgstr ""
+msgstr "Dinheiro"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1394
 msgid "Social"
-msgstr ""
+msgstr "Social"
 
 #. TRANSLATORS: We got a 429 error while trying to download data
 #: src/as-curl.c:199
@@ -2705,7 +2668,7 @@ msgstr "O valor deste campo de entrada de desktop contém caracteres UTF-8 invá
 
 #: src/as-validator-issue-tag.h:933
 msgid "The locale of this localized desktop-entry key is not a valid POSIX locale name, so the key was ignored. Locales should look like `de`, `pt_BR` or `sr@latin`, as described in the Desktop Entry Specification."
-msgstr ""
+msgstr "O local desta chave de início de sessão não é um nome de local POSIXl, então esta chave foi ignorada. Locais deviam aparecer como `de`, `pt_BR` ou `sr@latin`, como descrito na especificação de início de sessão do desktop."
 
 #: src/as-validator-issue-tag.h:939
 msgid "This desktop-entry field value is quoted, which is likely unintentional."
@@ -3998,24 +3961,22 @@ msgstr "Resumo"
 
 #: tools/ascli-actions-misc.c:717
 msgid "Release Kind"
-msgstr ""
+msgstr "Tipo de lançamentos"
 
 #. TRANSLATORS: Release date of the running OS release
 #: tools/ascli-actions-misc.c:722
 msgid "Released"
-msgstr ""
+msgstr "Lançada"
 
 #. TRANSLATORS: End-of-life date of the running OS release
 #: tools/ascli-actions-misc.c:728
-#, fuzzy
-#| msgid "Supported:"
 msgid "Supported Until"
-msgstr "Compatível:"
+msgstr "Suportada até"
 
 #. TRANSLATORS: OS releases newer than the running one, with their kind
 #: tools/ascli-actions-misc.c:743
 msgid "Newer Releases"
-msgstr ""
+msgstr "Novas funcionalidades"
 
 #: tools/ascli-actions-misc.c:747 tools/ascli-utils.c:309
 msgid "Homepage"
@@ -4405,7 +4366,7 @@ msgstr "Itens fornecidos"
 #: tools/ascli-utils.c:485
 #, c-format
 msgid "Data path '%s' does not exist or is not a directory."
-msgstr ""
+msgstr "Caminho de dados '%s' não existe ou não é um diretório."
 
 #: tools/ascli-utils.c:561
 #, c-format
