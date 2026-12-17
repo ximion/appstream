@@ -1126,6 +1126,9 @@ as_pool_ref_cache (AsPool *pool)
  * Register a set of components with the pool temporarily.
  * Data from components added like this will not be cached.
  *
+ * This function can be called multiple times. Adding a component with the same data-ID
+ * again replaces the one that was added before.
+ *
  * The components stay in the pool when it reloads changed metadata automatically, but
  * are dropped by an explicit %as_pool_clear() and whenever an explicit load completes.
  * So if you use %as_pool_load_async(), wait for it to finish before adding any components.

@@ -970,6 +970,87 @@ test_pool_empty (void)
 }
 
 /**
+ * test_pool_add_cpt_simple:
+ *
+ * Add a simple component to the pool.
+ */
+static void
+test_pool_add_cpt_simple (AsPool *pool, const gchar *cid, const gchar *name, const gchar *extends)
+{
+	g_autoptr(AsComponent) cpt = NULL;
+	g_autoptr(AsComponentBox) cbox = NULL;
+	g_autoptr(GError) error = NULL;
+	gboolean ret;
+
+	cpt = as_component_new ();
+	as_component_set_kind (cpt,
+			       extends == NULL ? AS_COMPONENT_KIND_DESKTOP_APP
+					       : AS_COMPONENT_KIND_ADDON);
+	as_component_set_id (cpt, cid);
+	as_component_set_name (cpt, name, "C");
+	as_component_set_summary (cpt, "Added by the API user.", "C");
+	if (extends != NULL)
+		as_component_add_extends (cpt, extends);
+
+	cbox = as_component_box_new_simple ();
+	g_assert_true (as_component_box_add (cbox, cpt, NULL));
+	ret = as_pool_add_components (pool, cbox, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+}
+
+/**
+ * test_pool_add_components_repeated:
+ *
+ * Test adding components to the pool multiple times, without clearing it in between.
+ */
+static void
+test_pool_add_components_repeated (void)
+{
+	g_autoptr(AsPool) pool = NULL;
+	g_autoptr(AsComponentBox) cbox = NULL;
+	AsComponent *cpt;
+
+	pool = as_pool_new ();
+	as_pool_set_load_std_data_locations (pool, FALSE);
+	as_pool_override_cache_locations (pool, cache_dummy_dir, NULL);
+	as_pool_reset_extra_data_locations (pool);
+	as_pool_set_locale (pool, "C");
+	as_pool_add_flags (pool, AS_POOL_FLAG_RESOLVE_ADDONS);
+
+	/* components that were added earlier are kept */
+	test_pool_add_cpt_simple (pool, "org.example.First", "Wombat", NULL);
+	test_pool_add_cpt_simple (pool, "org.example.Second", "Second", NULL);
+	test_pool_add_cpt_simple (pool, "org.example.First.addon", "Addon", "org.example.First");
+
+	cbox = as_pool_get_components (pool);
+	g_assert_cmpint (as_component_box_len (cbox), ==, 3);
+	g_clear_object (&cbox);
+
+	cbox = as_pool_get_components_by_id (pool, "org.example.First");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 1);
+	cpt = as_component_box_index (cbox, 0);
+	g_assert_cmpstr (as_component_get_name (cpt), ==, "Wombat");
+	g_assert_cmpint (as_component_get_addons (cpt)->len, ==, 1);
+	g_clear_object (&cbox);
+
+	/* adding a component again replaces the previous one, no trace of it must be left */
+	test_pool_add_cpt_simple (pool, "org.example.First", "Quokka", NULL);
+
+	cbox = as_pool_get_components (pool);
+	g_assert_cmpint (as_component_box_len (cbox), ==, 3);
+	g_clear_object (&cbox);
+	cbox = as_pool_search (pool, "wombat");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 0);
+	g_clear_object (&cbox);
+	cbox = as_pool_search (pool, "quokka");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 1);
+	cpt = as_component_box_index (cbox, 0);
+	g_assert_cmpstr (as_component_get_name (cpt), ==, "Quokka");
+	g_assert_cmpint (as_component_get_addons (cpt)->len, ==, 1);
+}
+
+/**
  * test_pool_search_non_ascii:
  *
  * Test searching for keyword and description text with non-ASCII characters.
@@ -1890,6 +1971,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/PoolRead", test_pool_read);
 	g_test_add_func ("/AppStream/PoolReadAsync", test_pool_read_async);
 	g_test_add_func ("/AppStream/PoolEmpty", test_pool_empty);
+	g_test_add_func ("/AppStream/PoolAddComponentsRepeated", test_pool_add_components_repeated);
 	g_test_add_func ("/AppStream/PoolSearchNonAscii", test_pool_search_non_ascii);
 	g_test_add_func ("/AppStream/PoolSearchDescriptionWords",
 			 test_pool_search_description_words);

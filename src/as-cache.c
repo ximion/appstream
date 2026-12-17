@@ -904,12 +904,13 @@ as_transmogrify_xbnode_to_xmlnode (XbNode *xbn, xmlNode *lxn)
 }
 
 /**
- * as_cache_component_from_node:
+ * as_cache_component_from_node_raw:
  *
- * Get component from an xmlb node.
+ * Get component from an xmlb node exactly as it was stored, without resolving
+ * its addons or refining it.
  */
 static AsComponent *
-as_cache_component_from_node (AsCache *cache, AsCacheSection *csec, XbNode *node, GError **error)
+as_cache_component_from_node_raw (AsCache *cache, XbNode *node, GError **error)
 {
 	AsCachePrivate *priv = GET_PRIVATE (cache);
 	g_autoptr(AsComponent) cpt = NULL;
@@ -924,6 +925,24 @@ as_cache_component_from_node (AsCache *cache, AsCacheSection *csec, XbNode *node
 		return NULL;
 	}
 	xmlFreeNode (root);
+
+	return g_steal_pointer (&cpt);
+}
+
+/**
+ * as_cache_component_from_node:
+ *
+ * Get component from an xmlb node.
+ */
+static AsComponent *
+as_cache_component_from_node (AsCache *cache, AsCacheSection *csec, XbNode *node, GError **error)
+{
+	AsCachePrivate *priv = GET_PRIVATE (cache);
+	g_autoptr(AsComponent) cpt = NULL;
+
+	cpt = as_cache_component_from_node_raw (cache, node, error);
+	if (cpt == NULL)
+		return NULL;
 
 	/* Find addons, if there are any. Components which are extensions themselves never get
 	 * addons resolved: addons must not have addons, and refusing to descend into anything
@@ -1447,12 +1466,14 @@ as_cache_mask_by_data_id (AsCache *cache, const gchar *cdid)
 }
 
 /**
- * as_cache_add_masking_component:
+ * as_cache_add_masking_components:
  * @cache: an #AsCache instance.
  * @cpts: An array of #AsComponent to add as override
  *
- * Add a masking component to the cache that is returned in place of
+ * Add masking components to the cache that are returned in place of
  * existing components in the cache.
+ * Masking components that were added earlier are kept, unless one of the new
+ * components has the same data-ID and replaces them.
  */
 gboolean
 as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error)
@@ -1461,6 +1482,7 @@ as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error
 	g_autoptr(AsCacheSection) old_mcsec = NULL;
 	g_autoptr(AsCacheSection) mcsec = NULL;
 	g_autoptr(GPtrArray) cpts_final = NULL;
+	g_autoptr(GHashTable) new_cdids = NULL;
 	g_autoptr(GFile) file = NULL;
 	g_autoptr(GError) tmp_error = NULL;
 	g_autofree gchar *volatile_fname = NULL;
@@ -1480,28 +1502,33 @@ as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error
 	if (old_mcsec != NULL) {
 		g_autoptr(GPtrArray) array = NULL;
 
+		new_cdids = g_hash_table_new (g_str_hash, g_str_equal);
+		for (guint i = 0; i < cpts->len; i++)
+			g_hash_table_add (
+			    new_cdids,
+			    (gpointer) as_component_get_data_id (g_ptr_array_index (cpts, i)));
+
 		/* retrieve the old data */
 		array = xb_silo_query (old_mcsec->silo, "components/component", 0, NULL);
 		if (array != NULL) {
 			for (guint j = 0; j < array->len; j++) {
 				g_autoptr (AsComponent) cpt = NULL;
-				gpointer iptr;
+				const gchar *cdid;
 				XbNode *node = g_ptr_array_index (array, j);
 
-				cpt = as_cache_component_from_node (cache, old_mcsec, node, NULL);
+				/* we must not resolve addons here, as that would query the cache
+				 * while we are already holding its lock */
+				cpt = as_cache_component_from_node_raw (cache, node, NULL);
 				if (cpt == NULL)
 					continue;
+				cdid = as_component_get_data_id (cpt);
 
-				/* just delete masked components */
-				iptr = g_hash_table_lookup (priv->masked,
-							    as_component_get_data_id (cpt));
-				if (iptr != NULL && GPOINTER_TO_INT (iptr) == TRUE)
+				/* drop components that were deleted, or that are replaced now */
+				if (GPOINTER_TO_INT (g_hash_table_lookup (priv->masked, cdid)) ||
+				    g_hash_table_contains (new_cdids, cdid))
 					continue;
 
 				g_ptr_array_add (cpts_final, g_steal_pointer (&cpt));
-				g_hash_table_insert (priv->masked,
-						     g_strdup (as_component_get_data_id (cpt)),
-						     GINT_TO_POINTER (FALSE));
 			}
 		}
 
