@@ -83,7 +83,9 @@ public:
      * \return true on success. False on failure
      *
      * Loads all available metadata and opens the cache. In case of an error,
-     * \sa lastError() will contain the error message.
+     * \sa lastError() will contain the error message, and the pool keeps its previous data
+     * (so it stays empty if the first load fails).
+     * Waits for a running asynchronous load to finish first.
      */
     bool load();
 
@@ -91,6 +93,7 @@ public:
      * Loads all available metadata and opens the cache asynchronously.
      * Once finished, the \sa loaded() signal will be emitted, with
      * its bool argument indicating whether it was successful.
+     * The pool keeps its previous data while loading, and if loading fails.
      */
     void loadAsync();
 
@@ -105,7 +108,10 @@ public:
     QString lastError() const;
 
     /**
-     * Add a component to the pool.
+     * Add components to the pool.
+     *
+     * Components are dropped by \sa clear() and whenever an explicit load completes, so wait for
+     * \sa loadAsync() to finish before adding any.
      */
     bool addComponents(const ComponentBox &cbox);
 

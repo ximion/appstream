@@ -265,6 +265,61 @@ as_cache_new (void)
 }
 
 /**
+ * as_cache_inherit_data:
+ * @cache: an #AsCache instance.
+ * @source: the #AsCache to take data from.
+ *
+ * Take over everything from @source that @cache does not have yet. This includes
+ * components that were added with as_cache_add_masking_components().
+ *
+ * Both caches share the actual data afterwards, so this is cheap.
+ */
+void
+as_cache_inherit_data (AsCache *cache, AsCache *source)
+{
+	AsCachePrivate *priv = GET_PRIVATE (cache);
+	AsCachePrivate *spriv = GET_PRIVATE (source);
+	GHashTableIter iter;
+	gpointer key, value;
+	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
+	g_autoptr(GRWLockReaderLocker) slocker = g_rw_lock_reader_locker_new (&spriv->rw_lock);
+	guint n_own = priv->sections->len;
+
+	for (guint i = 0; i < spriv->sections->len; i++) {
+		AsCacheSection *src = g_ptr_array_index (spriv->sections, i);
+		AsCacheSection *csec;
+		gboolean known = FALSE;
+
+		for (guint j = 0; j < n_own; j++) {
+			AsCacheSection *own = g_ptr_array_index (priv->sections, j);
+			if (g_strcmp0 (own->key, src->key) == 0) {
+				known = TRUE;
+				break;
+			}
+		}
+		if (known)
+			continue;
+
+		csec = as_cache_section_new (src->key);
+		csec->is_os_data = src->is_os_data;
+		csec->is_mask = src->is_mask;
+		csec->scope = src->scope;
+		csec->format_style = src->format_style;
+		csec->silo = g_object_ref (src->silo);
+		csec->fname = g_strdup (src->fname);
+		as_cache_section_set_refine_udata (cache, csec, src->refine_func_udata);
+		g_ptr_array_add (priv->sections, csec);
+	}
+	g_ptr_array_sort (priv->sections, as_cache_section_cmp);
+
+	g_hash_table_iter_init (&iter, spriv->masked);
+	while (g_hash_table_iter_next (&iter, &key, &value)) {
+		if (!g_hash_table_contains (priv->masked, key))
+			g_hash_table_insert (priv->masked, g_strdup (key), value);
+	}
+}
+
+/**
  * as_cache_get_locale:
  * @cache: an #AsCache instance.
  *
@@ -988,6 +1043,7 @@ as_cache_set_contents_internal (AsCache *cache,
 	g_autoptr(GError) tmp_error = NULL;
 	g_autoptr(GRWLockWriterLocker) locker = NULL;
 	gboolean ret = TRUE;
+	GStatBuf sbuf;
 
 	section_key = as_cache_build_section_key (cache, cache_key);
 	internal_section_key = g_strconcat (as_component_scope_to_string (scope),
@@ -1015,7 +1071,6 @@ as_cache_set_contents_internal (AsCache *cache,
 	for (guint i = 0; i < priv->sections->len; i++) {
 		AsCacheSection *csec_entry = g_ptr_array_index (priv->sections, i);
 		if (g_strcmp0 (csec_entry->key, internal_section_key) == 0) {
-			as_cache_remove_section_file (cache, csec_entry);
 			g_ptr_array_remove_index_fast (priv->sections, i);
 			break;
 		}
@@ -1040,7 +1095,13 @@ as_cache_set_contents_internal (AsCache *cache,
 	if (csec->silo == NULL)
 		return FALSE;
 
-	/* write data to cache directory - XbSilo will do an atomic write, so this is safe */
+	/* Saving replaces an existing file atomically, so other caches and processes can keep using
+	 * the old one. Links are the exception, as the file they refer to would be overwritten
+	 * in place, so we have to remove those first. */
+	if (g_lstat (csec->fname, &sbuf) == 0 && (S_ISLNK (sbuf.st_mode) || sbuf.st_nlink > 1))
+		as_cache_remove_section_file (cache, csec);
+
+	/* write data to cache directory */
 	g_debug ("Writing cache file: %s", csec->fname);
 	file = g_file_new_for_path (csec->fname);
 	if (!xb_silo_save_to_file (csec->silo, file, NULL, &tmp_error)) {

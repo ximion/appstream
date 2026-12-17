@@ -92,6 +92,8 @@ typedef enum {
 GQuark		as_cache_error_quark (void);
 
 AsCache	       *as_cache_new (void);
+void		as_cache_inherit_data (AsCache *cache,
+				       AsCache *source);
 
 const gchar    *as_cache_get_locale (AsCache *cache);
 void		as_cache_set_locale (AsCache	 *cache,

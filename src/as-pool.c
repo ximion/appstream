@@ -75,14 +75,23 @@ typedef struct {
 	GHashTable *extra_data_locations;
 
 	AsCache *cache;
-	GSource *pending_source; /* pending auto-reload */
-	GRefString *pending_key; /* cache key of the location to reload */
-	GHashTable *monitors;	 /* cache key -> AsPoolMonitor */
+	gchar *cache_dir_sys; /* overridden cache locations, or %NULL */
+	gchar *cache_dir_user;
+	GHashTable *monitors; /* cache key -> AsPoolMonitor */
 
 	gchar **term_greylist;
 	AsPoolFlags flags;
 
 	GRWLock rw_lock;
+
+	/* Only one refresh runs at a time. Requests that arrive while it is running are
+	 * collected, and one follow-up refresh then takes care of all of them. */
+	GMutex refresh_lock;		   /* protects the fields below */
+	GCond refresh_cond;		   /* signalled when a refresh has finished */
+	GCancellable *refresh_cancellable; /* set while a refresh is running */
+	GPtrArray *pending_tasks;	   /* tasks waiting for the next refresh */
+	GHashTable *pending_keys;	   /* cache keys of locations that need to be rebuilt */
+	GSource *pending_source;	   /* timer for the next automatic reload */
 } AsPoolPrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE (AsPool, as_pool, G_TYPE_OBJECT)
@@ -152,6 +161,19 @@ typedef struct {
 	GMainContext *context; /* thread-default context the monitor was created in */
 	AsFileMonitor *monitor;
 } AsPoolMonitor;
+
+/**
+ * AsPoolLoader:
+ *
+ * Helper to build a new cache during refresh().
+ * We copy this from the pool when the refresh starts, so we don't
+ * have to hold the pool lock while loading data.
+ */
+typedef struct {
+	AsPool *pool;
+	AsCache *cache; /* the new cache */
+	AsPoolFlags flags;
+} AsPoolLoader;
 
 static void as_pool_monitor_free (AsPoolMonitor *pmon);
 static void as_pool_monitor_location_group (AsPool *pool, AsLocationGroup *lgroup);
@@ -375,6 +397,47 @@ as_component_registry_get_contents (AsComponentRegistry *registry)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (AsComponentRegistry, as_component_registry_free)
 
 /**
+ * as_pool_apply_cache_settings:
+ *
+ * Apply the current pool settings to a cache. The pool lock must be held.
+ */
+static void
+as_pool_apply_cache_settings (AsPool *pool, AsCache *cache)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+
+	as_cache_set_locale (cache, priv->locale_bcp47);
+	as_cache_set_resolve_addons (cache,
+				     as_flags_contains (priv->flags, AS_POOL_FLAG_RESOLVE_ADDONS));
+	if (priv->cache_dir_sys != NULL)
+		as_cache_set_locations (cache, priv->cache_dir_sys, priv->cache_dir_user);
+}
+
+/**
+ * as_pool_create_cache:
+ *
+ * Create a new, empty cache that is set up for this pool. The pool lock must be held.
+ */
+static AsCache *
+as_pool_create_cache (AsPool *pool)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsCache *cache = as_cache_new ();
+
+	/* set callback to refine components after deserialization */
+	as_cache_set_refine_func (cache,
+				  as_pool_cache_refine_component_cb,
+				  (GBoxedCopyFunc) as_location_group_ref,
+				  (GDestroyNotify) as_location_group_unref);
+	as_cache_set_prefer_os_metainfo (
+	    cache,
+	    as_flags_contains (priv->flags, AS_POOL_FLAG_PREFER_OS_METAINFO));
+	as_pool_apply_cache_settings (pool, cache);
+
+	return cache;
+}
+
+/**
  * as_pool_init:
  **/
 static void
@@ -385,6 +448,13 @@ as_pool_init (AsPool *pool)
 	g_autoptr(GError) tmp_error = NULL;
 
 	g_rw_lock_init (&priv->rw_lock);
+	g_mutex_init (&priv->refresh_lock);
+	g_cond_init (&priv->refresh_cond);
+	priv->pending_tasks = g_ptr_array_new_with_free_func (g_object_unref);
+	priv->pending_keys = g_hash_table_new_full (g_str_hash,
+						    g_str_equal,
+						    (GDestroyNotify) g_ref_string_release,
+						    NULL);
 
 	priv->profile = as_profile_new ();
 
@@ -417,18 +487,12 @@ as_pool_init (AsPool *pool)
 	/* set up our localized search-term greylist */
 	priv->term_greylist = g_strsplit (AS_SEARCH_GREYLIST_STR, ";", -1);
 
-	/* create caches */
-	priv->cache = as_cache_new ();
-
-	/* set callback to refine components after deserialization */
-	as_cache_set_refine_func (priv->cache,
-				  as_pool_cache_refine_component_cb,
-				  (GBoxedCopyFunc) as_location_group_ref,
-				  (GDestroyNotify) as_location_group_unref);
-
 	/* set default pool flags */
 	priv->flags = AS_POOL_FLAG_LOAD_OS_CATALOG | AS_POOL_FLAG_LOAD_OS_METAINFO |
 		      AS_POOL_FLAG_LOAD_FLATPAK;
+
+	/* create the initial, empty cache */
+	priv->cache = as_pool_create_cache (pool);
 }
 
 /**
@@ -445,7 +509,12 @@ as_pool_finalize (GObject *object)
 		g_source_destroy (priv->pending_source);
 		g_source_unref (priv->pending_source);
 	}
-	as_ref_string_release (priv->pending_key);
+
+	/* no refresh can be running or pending here, as those keep a reference on the pool */
+	g_ptr_array_unref (priv->pending_tasks);
+	g_hash_table_unref (priv->pending_keys);
+	g_mutex_clear (&priv->refresh_lock);
+	g_cond_clear (&priv->refresh_cond);
 
 	g_hash_table_unref (priv->monitors);
 	g_hash_table_unref (priv->std_data_locations);
@@ -453,6 +522,8 @@ as_pool_finalize (GObject *object)
 
 	g_object_unref (priv->cache);
 
+	g_free (priv->cache_dir_sys);
+	g_free (priv->cache_dir_user);
 	g_free (priv->locale_posix);
 	g_free (priv->locale_bcp47);
 	g_free (priv->current_arch);
@@ -817,7 +888,7 @@ as_pool_detect_std_metadata_dirs (AsPool *pool, gboolean include_user_data)
 
 /**
  * as_pool_add_component_internal:
- * @pool: An instance of #AsPool
+ * @ld: The loader state
  * @registry: Hash table for the results / known components
  * @cpt: The #AsComponent to add to the pool.
  * @pedantic_noadd: If %TRUE, always emit an error if component couldn't be added.
@@ -826,13 +897,13 @@ as_pool_detect_std_metadata_dirs (AsPool *pool, gboolean include_user_data)
  * Internal.
  */
 static gboolean
-as_pool_add_component_internal (AsPool *pool,
+as_pool_add_component_internal (AsPoolLoader *ld,
 				AsComponentRegistry *registry,
 				AsComponent *cpt,
 				gboolean pedantic_noadd,
 				GError **error)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolPrivate *priv = GET_PRIVATE (ld->pool);
 	const gchar *cdid = NULL;
 	AsComponent *existing_cpt;
 	gint pool_priority;
@@ -953,7 +1024,7 @@ as_pool_add_component_internal (AsPool *pool,
 	}
 
 	/* check whether we should prefer data from metainfo files over preexisting data */
-	if (as_flags_contains (priv->flags, AS_POOL_FLAG_PREFER_OS_METAINFO) &&
+	if (as_flags_contains (ld->flags, AS_POOL_FLAG_PREFER_OS_METAINFO) &&
 	    (new_cpt_orig_kind == AS_ORIGIN_KIND_METAINFO)) {
 		/* update package info, metainfo files do never have this data.
 		 * (we hope that catalog data was loaded first here, so the existing_cpt already contains
@@ -1055,6 +1126,10 @@ as_pool_ref_cache (AsPool *pool)
  * Register a set of components with the pool temporarily.
  * Data from components added like this will not be cached.
  *
+ * The components stay in the pool when it reloads changed metadata automatically, but
+ * are dropped by an explicit %as_pool_clear() and whenever an explicit load completes.
+ * So if you use %as_pool_load_async(), wait for it to finish before adding any components.
+ *
  * Returns: %TRUE if the new components were successfully added to the pool.
  *
  * Since: 0.15.0
@@ -1062,10 +1137,15 @@ as_pool_ref_cache (AsPool *pool)
 gboolean
 as_pool_add_components (AsPool *pool, AsComponentBox *cbox, GError **error)
 {
-	g_autoptr(AsCache) cache = as_pool_ref_cache (pool);
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	gboolean ret;
 
-	ret = as_cache_add_masking_components (cache, as_component_box_as_array (cbox), error);
+	/* hold the lock while adding, so a refresh can not replace the cache under us */
+	g_rw_lock_reader_lock (&priv->rw_lock);
+	ret = as_cache_add_masking_components (priv->cache,
+					       as_component_box_as_array (cbox),
+					       error);
+	g_rw_lock_reader_unlock (&priv->rw_lock);
 
 	/* even on failure, previously added components may have been dropped */
 	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
@@ -1074,37 +1154,49 @@ as_pool_add_components (AsPool *pool, AsComponentBox *cbox, GError **error)
 }
 
 /**
- * as_pool_clear_internal:
- *
- * Remove all metadata from the pool, without emitting ::changed.
- *
- * Returns: %TRUE if the pool contained any data before.
- */
-static gboolean
-as_pool_clear_internal (AsPool *pool)
-{
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	gboolean was_empty;
-	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
-
-	was_empty = as_cache_is_empty (priv->cache);
-	as_cache_clear (priv->cache);
-	as_cache_set_locale (priv->cache, priv->locale_bcp47);
-
-	return !was_empty;
-}
-
-/**
  * as_pool_clear:
  * @pool: An #AsPool.
  *
  * Remove all metadata from the pool, data will be reloaded
  * once %as_pool_load is called again.
+ * A load that is still running is cancelled.
  */
 void
 as_pool_clear (AsPool *pool)
 {
-	if (as_pool_clear_internal (pool))
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	g_autoptr(GPtrArray) tasks = NULL;
+	g_autoptr(AsCache) old_cache = NULL;
+
+	/* stop the running refresh and drop all waiting ones, otherwise they would
+	 * fill the pool with data again right after we cleared it */
+	g_mutex_lock (&priv->refresh_lock);
+	if (priv->refresh_cancellable != NULL)
+		g_cancellable_cancel (priv->refresh_cancellable);
+	tasks = g_steal_pointer (&priv->pending_tasks);
+	priv->pending_tasks = g_ptr_array_new_with_free_func (g_object_unref);
+
+	/* A scheduled automatic reload must not fill the pool again either. We keep the list of
+	 * changed locations though: The next load only compares the ctime of directories, so it
+	 * would not notice files that were modified in place and use their outdated cache. */
+	if (priv->pending_source != NULL) {
+		g_source_destroy (priv->pending_source);
+		g_clear_pointer (&priv->pending_source, g_source_unref);
+	}
+	g_mutex_unlock (&priv->refresh_lock);
+
+	g_rw_lock_writer_lock (&priv->rw_lock);
+	old_cache = priv->cache;
+	priv->cache = as_pool_create_cache (pool);
+	g_rw_lock_writer_unlock (&priv->rw_lock);
+
+	for (guint i = 0; i < tasks->len; i++)
+		g_task_return_new_error (g_ptr_array_index (tasks, i),
+					 G_IO_ERROR,
+					 G_IO_ERROR_CANCELLED,
+					 "The pool was cleared.");
+
+	if (!as_cache_is_empty (old_cache))
 		g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
 }
 
@@ -1164,13 +1256,13 @@ as_pool_drop_uncompressed_duplicates (GPtrArray *files)
  * which are usually provided by some kind of software repository.
  */
 static gboolean
-as_pool_load_catalog_data (AsPool *pool,
+as_pool_load_catalog_data (AsPoolLoader *ld,
 			   AsComponentRegistry *registry,
 			   AsLocationGroup *lgroup,
 			   GCancellable *cancellable,
 			   GError **error)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolPrivate *priv = GET_PRIVATE (ld->pool);
 	AsComponentBox *cbox;
 	g_autoptr(GPtrArray) merge_cpts = NULL;
 	gboolean ret;
@@ -1178,8 +1270,6 @@ as_pool_load_catalog_data (AsPool *pool,
 	g_autoptr(GPtrArray) mdata_files = NULL;
 	g_autoptr(GError) tmp_error = NULL;
 	g_autoptr(AsProfileTask) ptask = NULL;
-
-	/* NOTE: Write-lock is held by the caller. */
 
 	/* do nothing if the group has the wrong format */
 	if (lgroup->format_style != AS_FORMAT_STYLE_CATALOG)
@@ -1190,7 +1280,7 @@ as_pool_load_catalog_data (AsPool *pool,
 	/* prepare metadata parser */
 	metad = as_metadata_new ();
 	as_metadata_set_format_style (metad, AS_FORMAT_STYLE_CATALOG);
-	as_metadata_set_locale (metad, priv->locale_bcp47);
+	as_metadata_set_locale (metad, as_cache_get_locale (ld->cache));
 
 	/* find AppStream metadata */
 	ret = TRUE;
@@ -1299,7 +1389,7 @@ as_pool_load_catalog_data (AsPool *pool,
 			continue;
 		}
 
-		as_pool_add_component_internal (pool, registry, cpt, TRUE, &tmp_error);
+		as_pool_add_component_internal (ld, registry, cpt, TRUE, &tmp_error);
 		if (tmp_error != NULL) {
 			g_debug ("Metadata ignored: %s", tmp_error->message);
 			g_clear_pointer (&tmp_error, g_error_free);
@@ -1311,7 +1401,7 @@ as_pool_load_catalog_data (AsPool *pool,
 	for (guint i = 0; i < merge_cpts->len; i++) {
 		AsComponent *mcpt = AS_COMPONENT (g_ptr_array_index (merge_cpts, i));
 
-		as_pool_add_component_internal (pool, registry, mcpt, TRUE, &tmp_error);
+		as_pool_add_component_internal (ld, registry, mcpt, TRUE, &tmp_error);
 		if (tmp_error != NULL) {
 			g_debug ("Merge component ignored: %s", tmp_error->message);
 			g_clear_pointer (&tmp_error, g_error_free);
@@ -1332,8 +1422,8 @@ as_pool_cache_refine_component_cb (AsComponent *cpt, gboolean is_serialization, 
 {
 	AsLocationGroup *lgroup = user_data;
 
-	/* NOTE: Write-lock on AsPool structures is held by the caller (as the direct caller is
-	 * on the same thread and itself triggered by a write-locked AsPool). */
+	/* NOTE: This may run in any thread. We don't need a lock to read the location group,
+	 * because groups are never modified after they were registered with the pool. */
 
 	if (is_serialization) {
 		/* we refine everything except for the icon paths, as that is expensive on many components,
@@ -1354,12 +1444,12 @@ as_pool_cache_refine_component_cb (AsComponent *cpt, gboolean is_serialization, 
  * Load metadata from desktop-entry files.
  */
 static void
-as_pool_update_desktop_entries_table (AsPool *pool,
+as_pool_update_desktop_entries_table (AsPoolLoader *ld,
 				      GHashTable *de_cpt_table,
 				      const gchar *apps_dir,
 				      GCancellable *cancellable)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolPrivate *priv = GET_PRIVATE (ld->pool);
 	g_autoptr(AsMetadata) metad = NULL;
 	g_autoptr(GPtrArray) de_files = NULL;
 	g_autoptr(AsProfileTask) ptask = NULL;
@@ -1369,7 +1459,7 @@ as_pool_update_desktop_entries_table (AsPool *pool,
 
 	/* prepare metadata parser */
 	metad = as_metadata_new ();
-	as_metadata_set_locale (metad, priv->locale_bcp47);
+	as_metadata_set_locale (metad, as_cache_get_locale (ld->cache));
 
 	/* find .desktop files */
 	g_debug ("Searching for data in: %s", apps_dir);
@@ -1422,7 +1512,7 @@ as_pool_update_desktop_entries_table (AsPool *pool,
  * Load metadata from locally installed metainfo files.
  */
 static void
-as_pool_load_metainfo_data (AsPool *pool,
+as_pool_load_metainfo_data (AsPoolLoader *ld,
 			    AsComponentRegistry *registry,
 			    GHashTable *desktop_entry_cpts,
 			    AsComponentScope scope,
@@ -1430,19 +1520,17 @@ as_pool_load_metainfo_data (AsPool *pool,
 			    const gchar *cache_key,
 			    GCancellable *cancellable)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolPrivate *priv = GET_PRIVATE (ld->pool);
 	g_autoptr(AsMetadata) metad = NULL;
 	g_autoptr(GPtrArray) mi_files = NULL;
 	g_autoptr(AsProfileTask) ptask = NULL;
 	GError *error = NULL;
 
-	/* NOTE: Write-lock is held by the caller. */
-
 	ptask = as_profile_start (priv->profile, "AsPool:load_metainfo_data:%s", cache_key);
 
 	/* prepare metadata parser */
 	metad = as_metadata_new ();
-	as_metadata_set_locale (metad, priv->locale_bcp47);
+	as_metadata_set_locale (metad, as_cache_get_locale (ld->cache));
 
 	/* find metainfo files */
 	g_debug ("Searching for data in: %s", metainfo_dir);
@@ -1463,7 +1551,7 @@ as_pool_load_metainfo_data (AsPool *pool,
 		if (g_cancellable_is_cancelled (cancellable))
 			return;
 
-		if (!as_flags_contains (priv->flags, AS_POOL_FLAG_PREFER_OS_METAINFO)) {
+		if (!as_flags_contains (ld->flags, AS_POOL_FLAG_PREFER_OS_METAINFO)) {
 			g_autofree gchar *mi_cid = NULL;
 
 			mi_cid = g_path_get_basename (fname);
@@ -1538,7 +1626,7 @@ as_pool_load_metainfo_data (AsPool *pool,
 			}
 		}
 
-		as_pool_add_component_internal (pool, registry, cpt, FALSE, &error);
+		as_pool_add_component_internal (ld, registry, cpt, FALSE, &error);
 		if (error != NULL) {
 			g_debug ("Component '%s' ignored: %s",
 				 as_component_get_data_id (cpt),
@@ -1556,21 +1644,19 @@ as_pool_load_metainfo_data (AsPool *pool,
  * were made available by locally installed applications.
  */
 static void
-as_pool_process_metainfo_desktop_data (AsPool *pool,
+as_pool_process_metainfo_desktop_data (AsPoolLoader *ld,
 				       AsComponentRegistry *registry,
 				       AsLocationGroup *lgroup,
 				       const gchar *cache_key,
 				       GCancellable *cancellable)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolPrivate *priv = GET_PRIVATE (ld->pool);
 	g_autoptr(GHashTable) de_cpts = NULL;
 	g_autoptr(AsProfileTask) ptask = NULL;
 
-	/* NOTE: Write-lock is held by the caller. */
-
 	/* check if we actually need to load anything */
-	if (!as_flags_contains (priv->flags, AS_POOL_FLAG_LOAD_OS_DESKTOP_FILES) &&
-	    !as_flags_contains (priv->flags, AS_POOL_FLAG_LOAD_OS_METAINFO))
+	if (!as_flags_contains (ld->flags, AS_POOL_FLAG_LOAD_OS_DESKTOP_FILES) &&
+	    !as_flags_contains (ld->flags, AS_POOL_FLAG_LOAD_OS_METAINFO))
 		return;
 
 	/* check if the group has the right format */
@@ -1589,10 +1675,10 @@ as_pool_process_metainfo_desktop_data (AsPool *pool,
 										 i);
 		if (lentry->format_kind != AS_FORMAT_KIND_DESKTOP_ENTRY)
 			continue;
-		as_pool_update_desktop_entries_table (pool, de_cpts, lentry->location, cancellable);
+		as_pool_update_desktop_entries_table (ld, de_cpts, lentry->location, cancellable);
 	}
 
-	if (as_flags_contains (priv->flags, AS_POOL_FLAG_LOAD_OS_METAINFO)) {
+	if (as_flags_contains (ld->flags, AS_POOL_FLAG_LOAD_OS_METAINFO)) {
 		for (guint i = 0; i < lgroup->locations->len; i++) {
 			AsLocationEntry *lentry = (AsLocationEntry *) g_ptr_array_index (
 			    lgroup->locations,
@@ -1601,7 +1687,7 @@ as_pool_process_metainfo_desktop_data (AsPool *pool,
 				continue;
 
 			/* load metainfo components, absorb desktop-entry components into them */
-			as_pool_load_metainfo_data (pool,
+			as_pool_load_metainfo_data (ld,
 						    registry,
 						    de_cpts,
 						    lgroup->scope,
@@ -1612,7 +1698,7 @@ as_pool_process_metainfo_desktop_data (AsPool *pool,
 	}
 
 	/* read all remaining .desktop file components, if needed */
-	if (as_flags_contains (priv->flags, AS_POOL_FLAG_LOAD_OS_DESKTOP_FILES)) {
+	if (as_flags_contains (ld->flags, AS_POOL_FLAG_LOAD_OS_DESKTOP_FILES)) {
 		GHashTableIter iter;
 		gpointer value;
 		GError *error = NULL;
@@ -1622,7 +1708,7 @@ as_pool_process_metainfo_desktop_data (AsPool *pool,
 		while (g_hash_table_iter_next (&iter, NULL, &value)) {
 			AsComponent *cpt = AS_COMPONENT (value);
 
-			as_pool_add_component_internal (pool, registry, cpt, FALSE, &error);
+			as_pool_add_component_internal (ld, registry, cpt, FALSE, &error);
 			if (error != NULL) {
 				g_debug ("Ignored component '%s': %s",
 					 as_component_get_data_id (cpt),
@@ -1655,32 +1741,25 @@ as_get_location_ctime (const gchar *location)
  * or a suitable cache section.
  */
 static gboolean
-as_pool_loader_process_group (AsPool *pool,
+as_pool_loader_process_group (AsPoolLoader *ld,
 			      AsLocationGroup *lgroup,
 			      gboolean force_cache_refresh,
 			      gboolean *caches_updated,
 			      GCancellable *cancellable,
 			      GError **error)
 {
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(AsComponentRegistry) registry = NULL;
 	g_autoptr(GPtrArray) final_results = NULL;
 	time_t cache_time;
 	gboolean cache_outdated = FALSE;
 	gboolean ret;
 
-	/* NOTE: Write-lock is held by the caller. */
-
 	if (lgroup->locations->len == 0)
 		return TRUE;
 
 	/* first check if we can load cache data */
-	if (!force_cache_refresh &&
-	    !as_flags_contains (priv->flags, AS_POOL_FLAG_IGNORE_CACHE_AGE)) {
-		cache_time = as_cache_get_ctime (priv->cache,
-						 lgroup->scope,
-						 lgroup->cache_key,
-						 NULL);
+	if (!force_cache_refresh && !as_flags_contains (ld->flags, AS_POOL_FLAG_IGNORE_CACHE_AGE)) {
+		cache_time = as_cache_get_ctime (ld->cache, lgroup->scope, lgroup->cache_key, NULL);
 		for (guint i = 0; i < lgroup->locations->len; i++) {
 			AsLocationEntry *lentry = (AsLocationEntry *) g_ptr_array_index (
 			    lgroup->locations,
@@ -1694,7 +1773,7 @@ as_pool_loader_process_group (AsPool *pool,
 		if (!cache_outdated) {
 			/* cache is not out of data, let's use it! */
 			g_debug ("Using cached metadata: %s", lgroup->cache_key);
-			as_cache_load_section_for_key (priv->cache,
+			as_cache_load_section_for_key (ld->cache,
 						       lgroup->scope,
 						       lgroup->format_style,
 						       lgroup->is_os_data,
@@ -1717,14 +1796,14 @@ as_pool_loader_process_group (AsPool *pool,
 	registry = as_component_registry_new ();
 
 	/* process any MetaInfo and desktop-entry files */
-	as_pool_process_metainfo_desktop_data (pool,
+	as_pool_process_metainfo_desktop_data (ld,
 					       registry,
 					       lgroup,
 					       lgroup->cache_key,
 					       cancellable);
 
 	/* process catalog data - we intentionally ignore errors here, and just skip any broken metadata*/
-	as_pool_load_catalog_data (pool, registry, lgroup, cancellable, NULL);
+	as_pool_load_catalog_data (ld, registry, lgroup, cancellable, NULL);
 
 	/* never write incomplete data to the cache if we were cancelled mid-load */
 	if (g_cancellable_set_error_if_cancelled (cancellable, error))
@@ -1732,7 +1811,7 @@ as_pool_loader_process_group (AsPool *pool,
 
 	/* save cache section */
 	final_results = as_component_registry_get_contents (registry);
-	ret = as_cache_set_contents_for_section (priv->cache,
+	ret = as_cache_set_contents_for_section (ld->cache,
 						 lgroup->scope,
 						 lgroup->format_style,
 						 lgroup->is_os_data,
@@ -1751,77 +1830,305 @@ as_pool_loader_process_group (AsPool *pool,
 }
 
 /**
- * as_pool_reload_internal:
+ * as_pool_refresh_run:
+ * @reload_all: %TRUE to load all data anew, %FALSE to only rebuild the locations in @force_keys.
+ * @force_all: %TRUE to rebuild the caches of all locations.
+ * @force_keys: Cache keys of locations whose cache must be rebuilt.
  *
- * Load metadata, either by reading the source files or loading
- * an up-to-date cache of them.
+ * Load metadata into a new cache, and replace the pool's current cache with it once
+ * everything is loaded. Until then, all queries are answered from the current cache.
+ * If anything fails, the new cache is thrown away and the pool stays as it was.
+ *
+ * The caller must ensure that no other refresh is running, and must not hold any locks.
+ *
+ * Returns: %TRUE if the cache was replaced, %FALSE on error.
  */
 static gboolean
-as_pool_reload_internal (AsPool *pool,
-			 gboolean force_cache_refresh,
-			 gboolean *caches_updated,
-			 GCancellable *cancellable,
-			 GError **error)
+as_pool_refresh_run (AsPool *pool,
+		     gboolean reload_all,
+		     gboolean force_all,
+		     GHashTable *force_keys,
+		     gboolean *caches_updated,
+		     GCancellable *cancellable,
+		     GError **error)
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	AsPoolLoader ld = { .pool = pool };
+	g_autoptr(AsCache) cache = NULL;
+	g_autoptr(AsCache) old_cache = NULL;
+	g_autoptr(GPtrArray) groups = NULL;
 	g_autoptr(AsProfileTask) ptask = NULL;
-	GHashTableIter loc_iter;
-	gpointer loc_value;
-	g_autoptr(GRWLockWriterLocker) locker = NULL;
+	GHashTable *locations[] = { priv->std_data_locations, priv->extra_data_locations };
 
 	ptask = as_profile_start_literal (priv->profile, "AsPool:load");
-
-	/* load as AsPool also means to reload, so we clear any potential old data */
-	as_pool_clear_internal (pool);
-
-	/* lock for writing */
-	locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
-
-	/* apply settings */
-	as_cache_set_prefer_os_metainfo (
-	    priv->cache,
-	    as_flags_contains (priv->flags, AS_POOL_FLAG_PREFER_OS_METAINFO));
-
-	/* prune any ancient data from the cache that has not been used for a long time */
-	as_cache_prune_data (priv->cache);
-
 	if (caches_updated != NULL)
 		*caches_updated = FALSE;
 
-	/* process data from all the individual metadata silos in known locations */
-	g_hash_table_iter_init (&loc_iter, priv->std_data_locations);
-	while (g_hash_table_iter_next (&loc_iter, NULL, &loc_value)) {
-		gboolean ret;
+	/* copy what we need from the pool, so we can release the lock before loading data */
+	groups = g_ptr_array_new_with_free_func ((GDestroyNotify) as_location_group_unref);
+	g_rw_lock_reader_lock (&priv->rw_lock);
+	cache = as_pool_create_cache (pool);
+	ld.flags = priv->flags;
+	for (guint i = 0; i < G_N_ELEMENTS (locations); i++) {
+		GHashTableIter iter;
+		gpointer value;
+
+		g_hash_table_iter_init (&iter, locations[i]);
+		while (g_hash_table_iter_next (&iter, NULL, &value)) {
+			AsLocationGroup *lgroup = value;
+			if (reload_all || g_hash_table_contains (force_keys, lgroup->cache_key))
+				g_ptr_array_add (groups, as_location_group_ref (lgroup));
+		}
+	}
+	g_rw_lock_reader_unlock (&priv->rw_lock);
+	ld.cache = cache;
+
+	/* prune any ancient caches from the cache directory (if it is the default location that we own) */
+	if (reload_all)
+		as_cache_prune_data (cache);
+
+	for (guint i = 0; i < groups->len; i++) {
+		AsLocationGroup *lgroup = g_ptr_array_index (groups, i);
+		gboolean force = force_all || g_hash_table_contains (force_keys, lgroup->cache_key);
+
 		if (g_cancellable_set_error_if_cancelled (cancellable, error))
 			return FALSE;
-		ret = as_pool_loader_process_group (pool,
-						    loc_value,
-						    force_cache_refresh,
-						    caches_updated,
-						    cancellable,
-						    error);
 		/* cache writing errors or other fatal stuff will cause us to stop loading anything */
-		if (!ret)
+		if (!as_pool_loader_process_group (&ld,
+						   lgroup,
+						   force,
+						   caches_updated,
+						   cancellable,
+						   error))
 			return FALSE;
 	}
 
-	/* process data in user-defined locations */
-	g_hash_table_iter_init (&loc_iter, priv->extra_data_locations);
-	while (g_hash_table_iter_next (&loc_iter, NULL, &loc_value)) {
-		gboolean ret;
-		if (g_cancellable_set_error_if_cancelled (cancellable, error))
-			return FALSE;
-		ret = as_pool_loader_process_group (pool,
-						    loc_value,
-						    force_cache_refresh,
-						    caches_updated,
-						    cancellable,
-						    error);
-		if (!ret)
-			return FALSE;
+	/* Replace the current cache with the new one. We have to check for cancellation again
+	 * while holding the lock, as the pool may have been cleared in the meantime. */
+	g_rw_lock_writer_lock (&priv->rw_lock);
+	if (g_cancellable_set_error_if_cancelled (cancellable, error)) {
+		g_rw_lock_writer_unlock (&priv->rw_lock);
+		return FALSE;
 	}
+
+	/* we only loaded the changed locations, so keep the existing data of all others */
+	if (!reload_all)
+		as_cache_inherit_data (cache, priv->cache);
+
+	/* settings may have been changed while we were loading data */
+	as_pool_apply_cache_settings (pool, cache);
+
+	old_cache = g_steal_pointer (&priv->cache);
+	priv->cache = g_steal_pointer (&cache);
+	g_rw_lock_writer_unlock (&priv->rw_lock);
 
 	return TRUE;
+}
+
+static gpointer as_pool_refresh_thread (gpointer data);
+
+/**
+ * as_pool_refresh_kick:
+ *
+ * Start a refresh for the pending tasks in a new thread, unless one is running already.
+ * The refresh lock must be held.
+ */
+static void
+as_pool_refresh_kick (AsPool *pool)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	GPtrArray *tasks;
+
+	if (priv->refresh_cancellable != NULL || priv->pending_tasks->len == 0)
+		return;
+
+	tasks = g_steal_pointer (&priv->pending_tasks);
+	priv->pending_tasks = g_ptr_array_new_with_free_func (g_object_unref);
+	priv->refresh_cancellable = g_cancellable_new ();
+	g_thread_unref (g_thread_new ("as-pool-refresh", as_pool_refresh_thread, tasks));
+}
+
+/**
+ * as_pool_refresh_execute:
+ *
+ * Run a refresh, and start the next one afterwards if new requests have arrived.
+ * The caller must have set the refresh cancellable to mark a refresh as running.
+ * See as_pool_refresh_run() for the parameters.
+ */
+static gboolean
+as_pool_refresh_execute (AsPool *pool,
+			 gboolean reload_all,
+			 gboolean force_all,
+			 gboolean *caches_updated,
+			 GError **error)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	g_autoptr(GHashTable) force_keys = NULL;
+	g_autoptr(GCancellable) cancellable = NULL;
+	gboolean ret;
+
+	g_mutex_lock (&priv->refresh_lock);
+	force_keys = g_steal_pointer (&priv->pending_keys);
+	priv->pending_keys = g_hash_table_new_full (g_str_hash,
+						    g_str_equal,
+						    (GDestroyNotify) g_ref_string_release,
+						    NULL);
+	cancellable = g_object_ref (priv->refresh_cancellable);
+	g_mutex_unlock (&priv->refresh_lock);
+
+	ret = as_pool_refresh_run (pool,
+				   reload_all,
+				   force_all,
+				   force_keys,
+				   caches_updated,
+				   cancellable,
+				   error);
+
+	g_mutex_lock (&priv->refresh_lock);
+	if (!ret) {
+		GHashTableIter iter;
+		gpointer key;
+
+		/* the changed locations were not rebuilt, so the next refresh has to do it */
+		g_hash_table_iter_init (&iter, force_keys);
+		while (g_hash_table_iter_next (&iter, &key, NULL)) {
+			g_hash_table_iter_steal (&iter);
+			g_hash_table_add (priv->pending_keys, key);
+		}
+	}
+	g_clear_object (&priv->refresh_cancellable);
+	g_cond_broadcast (&priv->refresh_cond);
+	as_pool_refresh_kick (pool);
+	g_mutex_unlock (&priv->refresh_lock);
+
+	return ret;
+}
+
+/**
+ * as_pool_refresh_thread:
+ * @data: (transfer full): The #GTask instances waiting for this refresh.
+ *
+ * Run a background refresh. The pool is kept alive by the waiting tasks.
+ */
+static gpointer
+as_pool_refresh_thread (gpointer data)
+{
+	g_autoptr(GPtrArray) tasks = data;
+	AsPool *pool = g_task_get_source_object (g_ptr_array_index (tasks, 0));
+	g_autoptr(GError) error = NULL;
+	gboolean reload_all = FALSE;
+
+	/* explicit loads reload everything, automatic reloads only what has changed */
+	for (guint i = 0; i < tasks->len; i++) {
+		if (g_task_get_source_tag (g_ptr_array_index (tasks, i)) == as_pool_load_async)
+			reload_all = TRUE;
+	}
+
+	as_pool_refresh_execute (pool, reload_all, FALSE, NULL, &error);
+
+	/* the tasks keep the pool alive, so don't use it anymore once they have returned */
+	for (guint i = 0; i < tasks->len; i++) {
+		GTask *task = g_ptr_array_index (tasks, i);
+		if (error != NULL)
+			g_task_return_error (task, g_error_copy (error));
+		else
+			g_task_return_boolean (task, TRUE);
+	}
+
+	return NULL;
+}
+
+/**
+ * as_pool_refresh_cancel_cb:
+ */
+static void
+as_pool_refresh_cancel_cb (GCancellable *cancellable, GCancellable *refresh_cancellable)
+{
+	g_cancellable_cancel (refresh_cancellable);
+}
+
+/**
+ * as_pool_refresh_sync:
+ *
+ * Run a refresh that reloads all data in the calling thread, once the
+ * running refresh, if any, has finished.
+ */
+static gboolean
+as_pool_refresh_sync (AsPool *pool,
+		      gboolean force,
+		      gboolean *caches_updated,
+		      GCancellable *cancellable,
+		      GError **error)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+	g_autoptr(GCancellable) refresh_cancellable = g_cancellable_new ();
+	gulong handler_id = 0;
+	gboolean ret;
+
+	g_mutex_lock (&priv->refresh_lock);
+	while (priv->refresh_cancellable != NULL)
+		g_cond_wait (&priv->refresh_cond, &priv->refresh_lock);
+	priv->refresh_cancellable = g_object_ref (refresh_cancellable);
+	g_mutex_unlock (&priv->refresh_lock);
+
+	/* Nobody else is waiting for this refresh, so the caller is allowed to cancel it.
+	 * We need our own cancellable, as as_pool_clear() must not cancel the caller's one. */
+	if (cancellable != NULL)
+		handler_id = g_cancellable_connect (cancellable,
+						    G_CALLBACK (as_pool_refresh_cancel_cb),
+						    refresh_cancellable,
+						    NULL);
+	ret = as_pool_refresh_execute (pool, TRUE /* reload all */, force, caches_updated, error);
+	g_cancellable_disconnect (cancellable, handler_id);
+
+	return ret;
+}
+
+/**
+ * as_pool_refresh_request:
+ * @task: (transfer full): A #GTask to return to once the refresh is done.
+ *
+ * Request a background refresh. If one is running already, a follow-up refresh
+ * is started for all requests that arrive in the meantime.
+ */
+static void
+as_pool_refresh_request (AsPool *pool, GTask *task)
+{
+	AsPoolPrivate *priv = GET_PRIVATE (pool);
+
+	g_mutex_lock (&priv->refresh_lock);
+	g_ptr_array_add (priv->pending_tasks, task);
+	as_pool_refresh_kick (pool);
+	g_mutex_unlock (&priv->refresh_lock);
+}
+
+/**
+ * as_pool_refresh_done_cb:
+ * @user_data: (nullable): The caller's #GTask to complete.
+ *
+ * Called in the context of the refresh requester, once a background refresh is done.
+ */
+static void
+as_pool_refresh_done_cb (GObject *source_object, GAsyncResult *result, gpointer user_data)
+{
+	g_autoptr(GTask) task = user_data;
+	g_autoptr(GError) error = NULL;
+
+	/* We emit the signal here and not in the refresh thread, so its handlers run in the
+	 * main context of whoever requested the refresh. */
+	if (g_task_propagate_boolean (G_TASK (result), &error))
+		g_signal_emit (AS_POOL (source_object), signals[SIGNAL_CHANGED], 0);
+
+	if (task == NULL) {
+		if (error != NULL && !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+			g_warning ("Failed to reload metadata automatically: %s", error->message);
+		return;
+	}
+
+	if (error != NULL)
+		g_task_return_error (task, g_steal_pointer (&error));
+	else
+		g_task_return_boolean (task, TRUE);
 }
 
 /**
@@ -1872,74 +2179,25 @@ as_pool_prepare_load (AsPool *pool, gboolean include_user_data)
  * @error: A #GError or %NULL.
  *
  * Builds an index of all found components in the watched locations.
- * The function will try to get as much data into the pool as possible, so even if
- * the update completes with %FALSE, it might still have added components to the pool.
- *
  * The function will load from all possible data sources, preferring caches if they
- * are up to date.
+ * are up to date. Components added with as_pool_add_components() are dropped.
+ *
+ * If a load is already running, this function waits for it to finish first.
+ * The pool can be queried while it is loading. If loading fails or is cancelled,
+ * the pool keeps the data it had before. This means it stays empty if the first
+ * load fails, it will never contain only a part of the data.
  *
  * Returns: %TRUE if update completed without error.
  **/
 gboolean
 as_pool_load (AsPool *pool, GCancellable *cancellable, GError **error)
 {
-	gboolean ret;
-
 	as_pool_prepare_load (pool, TRUE /* also load user-specific data */);
-	ret = as_pool_reload_internal (pool,
-				       FALSE, /* do not force cache refresh */
-				       NULL,  /* we don't care whether caches were used or not */
-				       cancellable,
-				       error);
+	if (!as_pool_refresh_sync (pool, FALSE, NULL, cancellable, error))
+		return FALSE;
 
-	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
 	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
-
-	return ret;
-}
-
-/**
- * as_pool_load_thread:
- */
-static void
-as_pool_load_thread (GTask *task,
-		     gpointer source_object,
-		     gpointer task_data,
-		     GCancellable *cancellable)
-{
-	AsPool *pool = AS_POOL (source_object);
-	g_autoptr(GError) error = NULL;
-
-	/* we must not emit ::changed from this thread, so we don't call as_pool_load() here */
-	if (!as_pool_reload_internal (pool, FALSE, NULL, cancellable, &error)) {
-		/* additional safety check, this function should never fail without setting an error */
-		if (G_UNLIKELY (error == NULL))
-			g_critical ("Function 'as_pool_load' in async thread returned false, but "
-				    "no error was set.");
-		g_task_return_error (task, g_steal_pointer (&error));
-	} else {
-		g_task_return_boolean (task, TRUE);
-	}
-}
-
-/**
- * as_pool_load_async_done_cb:
- *
- * Called in the caller's main context once the background load has completed.
- */
-static void
-as_pool_load_async_done_cb (GObject *source_object, GAsyncResult *result, gpointer user_data)
-{
-	g_autoptr(GTask) task = G_TASK (user_data);
-	g_autoptr(GError) error = NULL;
-
-	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
-	g_signal_emit (AS_POOL (source_object), signals[SIGNAL_CHANGED], 0);
-
-	if (g_task_propagate_boolean (G_TASK (result), &error))
-		g_task_return_boolean (task, TRUE);
-	else
-		g_task_return_error (task, g_steal_pointer (&error));
+	return TRUE;
 }
 
 /**
@@ -1952,7 +2210,11 @@ as_pool_load_async_done_cb (GObject *source_object, GAsyncResult *result, gpoint
  * Asynchronously loads data from all registered locations.
  * Equivalent to as_pool_load() (but asynchronous)
  *
- * #AsPool::changed is emitted right before @callback is invoked.
+ * If a load is already running, another one is started once it has finished,
+ * which may also serve other callers of this function. Cancelling @cancellable
+ * makes this call fail, but does not stop a load that others may be waiting for.
+ *
+ * #AsPool::changed is emitted right before @callback is invoked, if the pool was loaded.
  *
  * Since: 0.12.10
  **/
@@ -1962,14 +2224,16 @@ as_pool_load_async (AsPool *pool,
 		    GAsyncReadyCallback callback,
 		    gpointer user_data)
 {
-	g_autoptr(GTask) load_task = NULL;
 	GTask *task = g_task_new (pool, cancellable, callback, user_data);
+	GTask *refresh_task;
 
-	/* the load runs in a separate task, so we get a chance to emit ::changed
-	 * in the caller's context before the caller's callback is invoked */
 	as_pool_prepare_load (pool, TRUE /* also load user-specific data */);
-	load_task = g_task_new (pool, cancellable, as_pool_load_async_done_cb, task);
-	g_task_run_in_thread (load_task, as_pool_load_thread);
+
+	/* the caller's cancellable must not be set on the refresh task: The refresh continues even
+	 * if the caller has lost interest, and we need its real result to emit ::changed. */
+	refresh_task = g_task_new (pool, NULL, as_pool_refresh_done_cb, task);
+	g_task_set_source_tag (refresh_task, as_pool_load_async);
+	as_pool_refresh_request (pool, refresh_task);
 }
 
 /**
@@ -1992,92 +2256,33 @@ as_pool_load_finish (AsPool *pool, GAsyncResult *result, GError **error)
 }
 
 /**
- * as_pool_section_reload_thread:
- */
-static void
-as_pool_section_reload_thread (GTask *task,
-			       gpointer source_object,
-			       gpointer task_data,
-			       GCancellable *cancellable)
-{
-	AsPool *pool = AS_POOL (source_object);
-	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	const gchar *cache_key = task_data;
-	AsLocationGroup *lgroup;
-	g_autoptr(GError) error = NULL;
-	gboolean ret;
-	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
-
-	/* the location may have been replaced by a load in the meantime, or it may be gone */
-	lgroup = g_hash_table_lookup (priv->std_data_locations, cache_key);
-	if (lgroup == NULL)
-		lgroup = g_hash_table_lookup (priv->extra_data_locations, cache_key);
-	if (lgroup == NULL) {
-		g_debug ("Not reloading %s, the location is no longer registered.", cache_key);
-		g_task_return_boolean (task, FALSE);
-		return;
-	}
-
-	ret = as_pool_loader_process_group (
-	    pool,
-	    lgroup,
-	    TRUE, /* always refresh cache, don't bother verifying timestamps */
-	    NULL,
-	    cancellable,
-	    &error);
-	if (!ret && !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
-		g_warning ("Failed to auto-reload cache section %s: %s",
-			   lgroup->cache_key,
-			   error->message);
-
-	/* release the lock before we return, so the ::changed handlers can query the pool */
-	g_clear_pointer (&locker, g_rw_lock_writer_locker_free);
-
-	g_debug ("Auto-reload of %s done [%s]", cache_key, ret ? "success" : "failure");
-	g_task_return_boolean (task, TRUE);
-}
-
-/**
- * as_pool_section_reload_done_cb:
- *
- * Called in the main context once a section reload has completed.
- */
-static void
-as_pool_section_reload_done_cb (GObject *source_object, GAsyncResult *result, gpointer user_data)
-{
-	/* the task returns FALSE if there was nothing to reload */
-	if (!g_task_propagate_boolean (G_TASK (result), NULL))
-		return;
-
-	/* we emit the signal here and not in the reload thread, so handlers run in the
-	 * context that scheduled the reload, and not in a random worker thread */
-	g_debug ("Emitting Pool::changed()");
-	g_signal_emit (AS_POOL (source_object), signals[SIGNAL_CHANGED], 0);
-}
-
-/**
  * as_pool_process_pending_reload_cb:
  *
- * Process a background reload for a specific location group.
+ * Refresh the locations that have changed.
  */
 static gboolean
 as_pool_process_pending_reload_cb (gpointer user_data)
 {
 	AsPool *pool = AS_POOL (user_data);
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
-	g_autoptr(GTask) task = NULL;
+	gboolean have_changes;
 
+	g_mutex_lock (&priv->refresh_lock);
+	/* as_pool_clear() may have stopped this timer from another thread just now */
+	if (g_source_is_destroyed (g_main_current_source ())) {
+		g_mutex_unlock (&priv->refresh_lock);
+		return G_SOURCE_REMOVE;
+	}
 	g_clear_pointer (&priv->pending_source, g_source_unref);
-	g_debug ("Auto-reload of cache for %s due to source data changes.", priv->pending_key);
+	have_changes = g_hash_table_size (priv->pending_keys) > 0;
+	g_mutex_unlock (&priv->refresh_lock);
 
-	/* we don't take the pool lock here, as that would block this context while a load is
-	 * in progress. The reload thread looks up the current location group for the key. */
-	task = g_task_new (pool, NULL, as_pool_section_reload_done_cb, NULL);
-	g_task_set_task_data (task,
-			      g_steal_pointer (&priv->pending_key),
-			      (GDestroyNotify) g_ref_string_release);
-	g_task_run_in_thread (task, as_pool_section_reload_thread);
+	/* an explicit load may have taken care of the changes already */
+	if (!have_changes)
+		return G_SOURCE_REMOVE;
 
+	g_debug ("Auto-reloading metadata, as source data has changed.");
+	as_pool_refresh_request (pool, g_task_new (pool, NULL, as_pool_refresh_done_cb, NULL));
 	return G_SOURCE_REMOVE;
 }
 
@@ -2091,18 +2296,21 @@ as_pool_trigger_reload_pending (AsPool *pool, AsPoolMonitor *pmon, guint timeout
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
 
+	g_mutex_lock (&priv->refresh_lock);
+	g_hash_table_add (priv->pending_keys, g_ref_string_acquire (pmon->cache_key));
+
 	if (priv->pending_source != NULL) {
 		g_source_destroy (priv->pending_source);
 		g_source_unref (priv->pending_source);
 	} else {
 		g_debug ("Reload for %s pending in ~%i ms", pmon->cache_key, timeout_ms);
 	}
-	as_ref_string_assign_safe (&priv->pending_key, pmon->cache_key);
 
 	/* run the reload from the context the monitor delivers its events in */
 	priv->pending_source = g_timeout_source_new (timeout_ms);
 	g_source_set_callback (priv->pending_source, as_pool_process_pending_reload_cb, pool, NULL);
 	g_source_attach (priv->pending_source, pmon->context);
+	g_mutex_unlock (&priv->refresh_lock);
 }
 
 /**
@@ -2601,12 +2809,7 @@ as_pool_refresh_system_cache (AsPool *pool,
 			      gboolean *caches_updated,
 			      GError **error)
 {
-	gboolean ret = FALSE;
 	GError *tmp_error = NULL;
-
-	/* Ensure the pool is empty and cache is initialized before refreshing data
-	 * We need an initialized cache so the APT support can test for cache age correctly. */
-	as_pool_clear_internal (pool);
 
 	/* collect metadata */
 #ifdef HAVE_APT_SUPPORT
@@ -2623,18 +2826,14 @@ as_pool_refresh_system_cache (AsPool *pool,
 
 	/* load AppStream system metadata only and refine it */
 	as_pool_prepare_load (pool, FALSE /* no user data, only system data */);
-	ret = as_pool_reload_internal (pool, force, caches_updated, NULL, &tmp_error);
-
-	/* the pool was cleared and (partially) refilled, whether we succeeded or not */
-	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
-
-	if (!ret) {
+	if (!as_pool_refresh_sync (pool, force, caches_updated, NULL, &tmp_error)) {
 		g_propagate_prefixed_error (error,
 					    tmp_error,
 					    "Failed to refresh the metadata cache:");
 		return FALSE;
 	}
 
+	g_signal_emit (pool, signals[SIGNAL_CHANGED], 0);
 	return TRUE;
 }
 
@@ -2655,7 +2854,7 @@ as_pool_set_locale (AsPool *pool, const gchar *locale)
 	g_free (priv->locale_posix);
 	priv->locale_posix = g_strdup (locale);
 	priv->locale_bcp47 = as_utils_posix_locale_to_bcp47 (priv->locale_posix);
-	as_cache_set_locale (priv->cache, priv->locale_bcp47);
+	as_pool_apply_cache_settings (pool, priv->cache);
 }
 
 /**
@@ -2925,8 +3124,7 @@ as_pool_set_flags (AsPool *pool, AsPoolFlags flags)
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
 
 	priv->flags = flags;
-	as_cache_set_resolve_addons (priv->cache,
-				     as_flags_contains (priv->flags, AS_POOL_FLAG_RESOLVE_ADDONS));
+	as_pool_apply_cache_settings (pool, priv->cache);
 }
 
 /**
@@ -2946,8 +3144,7 @@ as_pool_add_flags (AsPool *pool, AsPoolFlags flags)
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
 
 	as_flags_add (priv->flags, flags);
-	as_cache_set_resolve_addons (priv->cache,
-				     as_flags_contains (priv->flags, AS_POOL_FLAG_RESOLVE_ADDONS));
+	as_pool_apply_cache_settings (pool, priv->cache);
 }
 
 /**
@@ -2967,8 +3164,7 @@ as_pool_remove_flags (AsPool *pool, AsPoolFlags flags)
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
 
 	as_flags_remove (priv->flags, flags);
-	as_cache_set_resolve_addons (priv->cache,
-				     as_flags_contains (priv->flags, AS_POOL_FLAG_RESOLVE_ADDONS));
+	as_pool_apply_cache_settings (pool, priv->cache);
 }
 
 /**
@@ -3035,12 +3231,12 @@ as_pool_override_cache_locations (AsPool *pool, const gchar *dir_sys, const gcha
 {
 	AsPoolPrivate *priv = GET_PRIVATE (pool);
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
-	if (dir_sys == NULL)
-		as_cache_set_locations (priv->cache, dir_user, dir_user);
-	else if (dir_user == NULL)
-		as_cache_set_locations (priv->cache, dir_sys, dir_sys);
-	else
-		as_cache_set_locations (priv->cache, dir_sys, dir_user);
+
+	g_free (priv->cache_dir_sys);
+	g_free (priv->cache_dir_user);
+	priv->cache_dir_sys = g_strdup (dir_sys != NULL ? dir_sys : dir_user);
+	priv->cache_dir_user = g_strdup (dir_user != NULL ? dir_user : dir_sys);
+	as_pool_apply_cache_settings (pool, priv->cache);
 }
 
 /**

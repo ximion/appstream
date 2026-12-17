@@ -1594,6 +1594,264 @@ test_pool_monitor_async_reload (void)
 	g_assert_true (as_utils_delete_dir_recursive (tmpdir));
 }
 
+typedef struct {
+	guint done;
+	guint ok;
+	guint cancelled;
+} TestRefreshState;
+
+static void
+test_pool_refresh_ready_cb (AsPool *pool, GAsyncResult *result, TestRefreshState *state)
+{
+	g_autoptr(GError) error = NULL;
+
+	if (as_pool_load_finish (pool, result, &error))
+		state->ok++;
+	else if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		state->cancelled++;
+	else
+		g_assert_no_error (error);
+	state->done++;
+}
+
+/**
+ * test_pool_wait_for:
+ *
+ * Iterate the default main context until @counter has reached @value.
+ * If @pool is set, check that it never appears empty meanwhile.
+ */
+static void
+test_pool_wait_for (guint *counter, guint value, AsPool *pool)
+{
+	gint64 deadline = g_get_monotonic_time () + 20 * G_USEC_PER_SEC;
+
+	while (*counter < value) {
+		g_assert_cmpint (g_get_monotonic_time (), <, deadline);
+		if (pool != NULL)
+			g_assert_false (as_pool_is_empty (pool));
+		if (!g_main_context_iteration (NULL, FALSE))
+			g_usleep (1000);
+	}
+}
+
+/**
+ * test_pool_wait_for_component:
+ *
+ * Iterate the default main context until the pool has @count components with the given ID.
+ */
+static void
+test_pool_wait_for_component (AsPool *pool, const gchar *cid, guint count)
+{
+	gint64 deadline = g_get_monotonic_time () + 20 * G_USEC_PER_SEC;
+
+	while (TRUE) {
+		g_autoptr(AsComponentBox) cbox = as_pool_get_components_by_id (pool, cid);
+		if (as_component_box_len (cbox) == count)
+			return;
+
+		g_assert_cmpint (g_get_monotonic_time (), <, deadline);
+		if (!g_main_context_iteration (NULL, FALSE))
+			g_usleep (1000);
+	}
+}
+
+/**
+ * test_pool_refresh:
+ *
+ * Test that the pool stays usable while it reloads, and how overlapping,
+ * cancelled and cleared loads behave.
+ */
+static void
+test_pool_refresh (void)
+{
+	g_autoptr(AsPool) pool = NULL;
+	g_autoptr(GCancellable) cancellable = NULL;
+	g_autoptr(GError) error = NULL;
+	TestRefreshState state = { 0 };
+	guint changed = 0;
+	gboolean ret;
+
+	/* the pool ignores the cache age, so every load parses all data again */
+	pool = test_get_sampledata_pool (FALSE);
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_signal_connect (pool, "changed", G_CALLBACK (test_pool_count_changes_cb), &changed);
+
+	/* the old data stays available while we reload in the background */
+	as_pool_load_async (pool, NULL, (GAsyncReadyCallback) test_pool_refresh_ready_cb, &state);
+	test_pool_wait_for (&state.done, 1, pool);
+	g_assert_cmpint (state.ok, ==, 1);
+	g_assert_cmpint (changed, ==, 1);
+
+	/* overlapping loads may share a refresh, but every caller gets a result and ::changed */
+	state = (TestRefreshState){ 0 };
+	changed = 0;
+	for (guint i = 0; i < 5; i++)
+		as_pool_load_async (pool,
+				    NULL,
+				    (GAsyncReadyCallback) test_pool_refresh_ready_cb,
+				    &state);
+	test_pool_wait_for (&state.done, 5, pool);
+	g_assert_cmpint (state.ok, ==, 5);
+	g_assert_cmpint (changed, ==, 5);
+
+	/* a sync load waits for a running async one */
+	state = (TestRefreshState){ 0 };
+	as_pool_load_async (pool, NULL, (GAsyncReadyCallback) test_pool_refresh_ready_cb, &state);
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	test_pool_wait_for (&state.done, 1, pool);
+	g_assert_cmpint (state.ok, ==, 1);
+
+	/* a cancelled load keeps the old data, and changes nothing */
+	changed = 0;
+	cancellable = g_cancellable_new ();
+	g_cancellable_cancel (cancellable);
+	ret = as_pool_load (pool, cancellable, &error);
+	g_assert_error (error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
+	g_assert_false (ret);
+	g_clear_error (&error);
+	g_assert_false (as_pool_is_empty (pool));
+	g_assert_cmpint (changed, ==, 0);
+
+	/* cancelling an async load only fails that caller */
+	state = (TestRefreshState){ 0 };
+	as_pool_load_async (pool,
+			    cancellable,
+			    (GAsyncReadyCallback) test_pool_refresh_ready_cb,
+			    &state);
+	test_pool_wait_for (&state.done, 1, pool);
+	g_assert_cmpint (state.cancelled, ==, 1);
+
+	/* clearing the pool while it loads leaves it empty, whether the load finished first or not */
+	state = (TestRefreshState){ 0 };
+	as_pool_load_async (pool, NULL, (GAsyncReadyCallback) test_pool_refresh_ready_cb, &state);
+	as_pool_clear (pool);
+	test_pool_wait_for (&state.done, 1, NULL);
+	g_assert_cmpint (state.ok + state.cancelled, ==, 1);
+	g_assert_true (as_pool_is_empty (pool));
+}
+
+/**
+ * test_pool_autoreload_keeps_added:
+ *
+ * Test that an automatic reload only rebuilds what has changed, and keeps
+ * components added by the API user, while an explicit load drops them.
+ */
+static void
+test_pool_autoreload_keeps_added (void)
+{
+	g_autoptr(AsPool) pool = NULL;
+	g_autoptr(AsComponent) cpt = NULL;
+	g_autoptr(AsComponentBox) cbox = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autofree gchar *dir_changing = NULL;
+	g_autofree gchar *dir_static = NULL;
+	g_autofree gchar *src_datafile = NULL;
+	g_autofree gchar *dst_datafile = NULL;
+	g_autofree gchar *src_datafile2 = NULL;
+	g_autofree gchar *dst_datafile2 = NULL;
+	gint64 wait_end;
+	guint changed = 0;
+	gboolean ret;
+
+	dir_changing = g_dir_make_tmp ("as-pool-changing-XXXXXX", &error);
+	g_assert_no_error (error);
+	dir_static = g_dir_make_tmp ("as-pool-static-XXXXXX", &error);
+	g_assert_no_error (error);
+	src_datafile = g_build_filename (datadir, "catalog", "xml", "foobar-1.xml", NULL);
+	dst_datafile = g_build_filename (dir_changing, "foobar-1.xml", NULL);
+	ret = as_copy_file (src_datafile, dst_datafile, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	src_datafile2 = g_build_filename (datadir, "catalog", "xml", "lvfs-gdpr.xml", NULL);
+	dst_datafile2 = g_build_filename (dir_static, "lvfs-gdpr.xml", NULL);
+	ret = as_copy_file (src_datafile2, dst_datafile2, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+
+	pool = as_pool_new ();
+	as_pool_set_load_std_data_locations (pool, FALSE);
+	as_pool_override_cache_locations (pool, cache_dummy_dir, NULL);
+	as_pool_set_locale (pool, "C");
+	as_pool_add_flags (pool, AS_POOL_FLAG_MONITOR);
+	as_pool_add_extra_data_location (pool, dir_changing, AS_FORMAT_STYLE_CATALOG);
+	as_pool_add_extra_data_location (pool, dir_static, AS_FORMAT_STYLE_CATALOG);
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_signal_connect (pool, "changed", G_CALLBACK (test_pool_count_changes_cb), &changed);
+
+	cpt = as_component_new ();
+	as_component_set_kind (cpt, AS_COMPONENT_KIND_DESKTOP_APP);
+	as_component_set_id (cpt, "org.example.Added");
+	as_component_set_name (cpt, "Added", "C");
+	as_component_set_summary (cpt, "Added by the API user.", "C");
+	cbox = as_component_box_new_simple ();
+	g_assert_true (as_component_box_add (cbox, cpt, NULL));
+	ret = as_pool_add_components (pool, cbox, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_clear_object (&cbox);
+
+	/* change one location, and wait for the auto-reload */
+	changed = 0;
+	g_unlink (dst_datafile);
+	test_pool_wait_for (&changed, 1, NULL);
+
+	cbox = as_pool_get_components_by_id (pool, "org.inkscape.Inkscape");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 0);
+	g_clear_object (&cbox);
+	cbox = as_pool_get_components_by_id (pool, "org.fwupd.lvfs");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 1);
+	g_clear_object (&cbox);
+	cbox = as_pool_get_components_by_id (pool, "org.example.Added");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 1);
+	g_clear_object (&cbox);
+
+	/* an explicit load drops added components */
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	cbox = as_pool_get_components_by_id (pool, "org.example.Added");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 0);
+	g_clear_object (&cbox);
+	cbox = as_pool_get_components_by_id (pool, "org.fwupd.lvfs");
+	g_assert_cmpint (as_component_box_len (cbox), ==, 1);
+	g_clear_object (&cbox);
+
+	/* if multiple locations change at about the same time, all of them are reloaded */
+	ret = as_copy_file (src_datafile, dst_datafile, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	g_unlink (dst_datafile2);
+	test_pool_wait_for_component (pool, "org.inkscape.Inkscape", 1);
+	test_pool_wait_for_component (pool, "org.fwupd.lvfs", 0);
+
+	/* Clearing the pool does not make a load forget about a change that was not handled yet.
+	 * We overwrite the file in place, so only the monitor can notice that it is different,
+	 * and then give the monitor some time, but not enough for the auto-reload to start. */
+	ret = as_copy_file (src_datafile2, dst_datafile, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	wait_end = g_get_monotonic_time () + 400 * 1000;
+	while (g_get_monotonic_time () < wait_end) {
+		if (!g_main_context_iteration (NULL, FALSE))
+			g_usleep (1000);
+	}
+	as_pool_clear (pool);
+	ret = as_pool_load (pool, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (ret);
+	test_pool_wait_for_component (pool, "org.fwupd.lvfs", 1);
+	test_pool_wait_for_component (pool, "org.inkscape.Inkscape", 0);
+
+	g_assert_true (as_utils_delete_dir_recursive (dir_changing));
+	g_assert_true (as_utils_delete_dir_recursive (dir_static));
+}
+
 /**
  * main:
  */
@@ -1648,6 +1906,8 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/PoolAutoReload", test_pool_autoreload);
 	g_test_add_func ("/AppStream/PoolChangedSignal", test_pool_changed_signal);
 	g_test_add_func ("/AppStream/PoolMonitorAsyncReload", test_pool_monitor_async_reload);
+	g_test_add_func ("/AppStream/PoolRefresh", test_pool_refresh);
+	g_test_add_func ("/AppStream/PoolAutoReloadKeepsAdded", test_pool_autoreload_keeps_added);
 
 	ret = g_test_run ();
 
