@@ -1483,10 +1483,7 @@ as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error
 	g_autoptr(AsCacheSection) mcsec = NULL;
 	g_autoptr(GPtrArray) cpts_final = NULL;
 	g_autoptr(GHashTable) new_cdids = NULL;
-	g_autoptr(GFile) file = NULL;
 	g_autoptr(GError) tmp_error = NULL;
-	g_autofree gchar *volatile_fname = NULL;
-	gint fd;
 	g_autoptr(GRWLockWriterLocker) locker = g_rw_lock_writer_locker_new (&priv->rw_lock);
 
 	/* find old masking section */
@@ -1531,24 +1528,12 @@ as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error
 				g_ptr_array_add (cpts_final, g_steal_pointer (&cpt));
 			}
 		}
-
-		/* drop the old data */
-		as_cache_remove_section_file (cache, old_mcsec);
 	}
 
-	/* generate filename for the volatile section in memory */
-	volatile_fname = g_build_filename (g_get_user_runtime_dir (),
-					   "appstream-extra-XXXXXX.mdb",
-					   NULL);
-	fd = g_mkstemp (volatile_fname);
-	if (fd > 0)
-		close (fd);
-
-	/* create new section */
+	/* create new section, it only exists in memory and has no cache file */
 	mcsec = as_cache_section_new ("memory:volatile_mask");
 	mcsec->scope = AS_COMPONENT_SCOPE_USER;
 	mcsec->format_style = AS_FORMAT_STYLE_CATALOG;
-	mcsec->fname = g_steal_pointer (&volatile_fname);
 	mcsec->is_mask = TRUE;
 
 	/* create final component set */
@@ -1570,16 +1555,6 @@ as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error
 		    error,
 		    g_steal_pointer (&tmp_error),
 		    "Unable to add masking components to cache: Silo build failed. ");
-		return FALSE;
-	}
-
-	/* write data */
-	file = g_file_new_for_path (mcsec->fname);
-	if (!xb_silo_save_to_file (mcsec->silo, file, NULL, &tmp_error)) {
-		g_propagate_prefixed_error (
-		    error,
-		    g_steal_pointer (&tmp_error),
-		    "Unable to add masking components to cache: Failed to store silo. ");
 		return FALSE;
 	}
 
