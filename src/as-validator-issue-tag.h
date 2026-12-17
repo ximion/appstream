@@ -1092,8 +1092,10 @@ static AsValidatorIssueTag as_validator_issue_tag_list[] =  {
 
 	{ "release-issue-is-gcve-but-no-gcve-id",
 	  AS_ISSUE_SEVERITY_WARNING,
-	  N_("The issue is tagged as security vulnerability with a GCVE identifier, but its value does not "
-	     "follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."),
+	  N_("The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid "
+	     "`GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain "
+	     "letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be "
+	     "longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."),
 	},
 
 	{ "releases-info-missing",

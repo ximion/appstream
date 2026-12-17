@@ -1199,36 +1199,6 @@ as_news_text_to_release_hdr (AsRelease *release, GString *desc, const gchar *txt
 }
 
 static const GRegex *
-as_news_cve_id_regex (void)
-{
-	static GRegex *re = NULL;
-	static gsize initialized = 0;
-	if (g_once_init_enter (&initialized)) {
-		re = g_regex_new ("^CVE-[0-9]{4}-[0-9]+$",
-				  G_REGEX_CASELESS | G_REGEX_OPTIMIZE,
-				  0,
-				  NULL);
-		g_once_init_leave (&initialized, 1);
-	}
-	return re;
-}
-
-static const GRegex *
-as_news_cve_word_regex (void)
-{
-	static GRegex *re = NULL;
-	static gsize initialized = 0;
-	if (g_once_init_enter (&initialized)) {
-		re = g_regex_new ("\\bCVE-[0-9]{4}-[0-9]+\\b",
-				  G_REGEX_CASELESS | G_REGEX_OPTIMIZE,
-				  0,
-				  NULL);
-		g_once_init_leave (&initialized, 1);
-	}
-	return re;
-}
-
-static const GRegex *
 as_news_md_link_regex (void)
 {
 	static GRegex *re = NULL;
@@ -1241,47 +1211,45 @@ as_news_md_link_regex (void)
 }
 
 /**
- * as_news_text_id_is_cve:
- *
- * Check whether an issue identifier looks like a CVE name (e.g. CVE-2024-12345).
- */
-static gboolean
-as_news_text_id_is_cve (const gchar *id)
-{
-	if (id == NULL)
-		return FALSE;
-	return g_regex_match (as_news_cve_id_regex (), id, 0, NULL);
-}
-
-/**
- * as_news_canonical_issue_id:
- *
- * CVE identifiers may be written in any case in NEWS files, but their
- * canonical form is uppercase. Any other identifier is used verbatim.
- *
- * Returns: (transfer full): the canonical form of @id.
- */
-static gchar *
-as_news_canonical_issue_id (const gchar *id)
-{
-	if (as_news_text_id_is_cve (id))
-		return g_ascii_strup (id, -1);
-	return g_strdup (id);
-}
-
-/**
- * as_news_text_id_is_issue_ref:
+ * as_news_parse_issue_id:
+ * @id: the potential issue identifier.
+ * @kind: (out): the kind of issue the identifier refers to.
  *
  * Check whether an identifier should be treated as an issue reference.
- * Issue identifiers start with `#` or `issue#`, or look like a CVE or GCVE name.
+ * Issue identifiers start with `#` or `issue#`, or are a CVE or GCVE ID.
+ *
+ * CVE and GCVE identifiers may be written in any case in NEWS files, and are converted
+ * to their canonical form. The GNA-specific part of a GCVE ID may be case-sensitive,
+ * so only its prefix is changed. Any other identifier is used verbatim.
+ *
+ * Returns: (transfer full) (nullable): the canonical form of @id, or %NULL if it is no issue reference.
  */
-static gboolean
-as_news_text_id_is_issue_ref (const gchar *id)
+static gchar *
+as_news_parse_issue_id (const gchar *id, AsIssueKind *kind)
 {
+	g_autofree gchar *canonical_id = NULL;
+
 	if (id == NULL)
-		return FALSE;
-	return g_str_has_prefix (id, "#") || g_str_has_prefix (id, "issue#") ||
-	       as_news_text_id_is_cve (id) || as_is_gcve_id (id);
+		return NULL;
+
+	if (g_str_has_prefix (id, "#") || g_str_has_prefix (id, "issue#")) {
+		*kind = AS_ISSUE_KIND_GENERIC;
+		return g_strdup (id);
+	}
+
+	if (g_ascii_strncasecmp (id, "GCVE-", 5) == 0) {
+		canonical_id = g_strconcat ("GCVE-", id + 5, NULL);
+		if (!as_is_gcve_id (canonical_id))
+			return NULL;
+		*kind = AS_ISSUE_KIND_GCVE;
+	} else {
+		canonical_id = g_ascii_strup (id, -1);
+		if (!as_is_cve_id (canonical_id))
+			return NULL;
+		*kind = AS_ISSUE_KIND_CVE;
+	}
+
+	return g_steal_pointer (&canonical_id);
 }
 
 /**
@@ -1309,18 +1277,46 @@ as_news_issue_url_is_derivable (const gchar *url)
 	return FALSE;
 }
 
-static void
-as_news_release_add_issue_dedup (AsRelease *rel, AsIssue *issue)
+/**
+ * as_news_release_add_issue:
+ * @rel: the release to add the issue to.
+ * @id: the potential issue identifier.
+ * @url: (nullable): a link to the issue.
+ *
+ * Register an issue with the release, unless the release already has it.
+ *
+ * Returns: %TRUE if @id was an issue reference.
+ */
+static gboolean
+as_news_release_add_issue (AsRelease *rel, const gchar *id, const gchar *url)
 {
 	GPtrArray *issues = as_release_get_issues (rel);
-	const gchar *id = as_issue_get_id (issue);
+	AsIssueKind kind = AS_ISSUE_KIND_UNKNOWN;
+	g_autofree gchar *canonical_id = NULL;
+	g_autoptr(AsIssue) issue = NULL;
+
+	canonical_id = as_news_parse_issue_id (id, &kind);
+	if (canonical_id == NULL)
+		return FALSE;
 
 	for (guint i = 0; i < issues->len; i++) {
 		AsIssue *existing = AS_ISSUE (g_ptr_array_index (issues, i));
-		if (as_str_equal0 (as_issue_get_id (existing), id))
-			return;
+		if (as_str_equal0 (as_issue_get_id (existing), canonical_id))
+			return TRUE;
 	}
+
+	issue = as_issue_new ();
+	as_issue_set_kind (issue, kind);
+	as_issue_set_id (issue, canonical_id);
+
+	/* keep the linked URL, unless it points at a vulnerability database
+	 * we can derive the link for from the ID anyway */
+	if (!as_is_empty (url) &&
+	    (kind == AS_ISSUE_KIND_GENERIC || !as_news_issue_url_is_derivable (url)))
+		as_issue_set_url (issue, url);
+
 	as_release_add_issue (rel, issue);
+	return TRUE;
 }
 
 /**
@@ -1332,7 +1328,7 @@ as_news_release_add_issue_dedup (AsRelease *rel, AsIssue *issue)
  *  - Markdown links of the form `[text](url)` are flattened to just their `text`,
  *    dropping the URL (Markdown links are not valid in AppStream description markup).
  *    If `text` looks like an issue reference, the link is additionally registered as an issue.
- *  - Bare CVE identifiers (e.g. CVE-2024-12345) are turned into issues and *kept*
+ *  - Bare CVE and GCVE identifiers (e.g. CVE-2024-12345) are turned into issues and *kept*
  *    in the returned text.
  *
  * Duplicate issue references (e.g. a CVE that appears both as a link and bare) are
@@ -1344,8 +1340,7 @@ static gchar *
 as_news_text_extract_issues (const gchar *text, AsRelease *rel)
 {
 	g_autoptr(GMatchInfo) link_mi = NULL;
-	g_autoptr(GMatchInfo) cve_mi = NULL;
-	g_autoptr(GMatchInfo) gcve_mi = NULL;
+	g_autoptr(GMatchInfo) id_mi = NULL;
 	g_autoptr(GString) out = NULL;
 	gint pos = 0;
 
@@ -1365,22 +1360,7 @@ as_news_text_extract_issues (const gchar *text, AsRelease *rel)
 		/* copy the text leading up to the link verbatim */
 		g_string_append_len (out, text + pos, start - pos);
 
-		if (as_news_text_id_is_issue_ref (id)) {
-			g_autoptr(AsIssue) issue = as_issue_new ();
-			g_autofree gchar *canonical_id = as_news_canonical_issue_id (id);
-			as_issue_set_id (issue, canonical_id);
-			if (as_news_text_id_is_cve (id))
-				as_issue_set_kind (issue, AS_ISSUE_KIND_CVE);
-			else if (as_is_gcve_id (id))
-				as_issue_set_kind (issue, AS_ISSUE_KIND_GCVE);
-
-			/* keep the linked URL, unless it points at a vulnerability database
-			 * we can derive the link for from the ID anyway */
-			if (as_issue_get_kind (issue) == AS_ISSUE_KIND_GENERIC ||
-			    !as_news_issue_url_is_derivable (url))
-				as_issue_set_url (issue, url);
-			as_news_release_add_issue_dedup (rel, issue);
-		}
+		as_news_release_add_issue (rel, id, url);
 
 		/* keep only the link text, dropping the URL */
 		g_string_append (out, id);
@@ -1390,31 +1370,13 @@ as_news_text_extract_issues (const gchar *text, AsRelease *rel)
 	}
 	g_string_append (out, text + pos);
 
-	/* detect bare CVE references, but keep them in the prose */
-	g_regex_match (as_news_cve_word_regex (), out->str, 0, &cve_mi);
-	while (g_match_info_matches (cve_mi)) {
-		g_autofree gchar *cve = g_match_info_fetch (cve_mi, 0);
-		g_autofree gchar *canonical_cve = as_news_canonical_issue_id (cve);
-		g_autoptr(AsIssue) issue = as_issue_new ();
+	/* detect bare CVE and GCVE references, but keep them in the prose */
+	g_regex_match (as_gcve_cve_id_word_regex (), out->str, 0, &id_mi);
+	while (g_match_info_matches (id_mi)) {
+		g_autofree gchar *id = g_match_info_fetch (id_mi, 0);
 
-		as_issue_set_kind (issue, AS_ISSUE_KIND_CVE);
-		as_issue_set_id (issue, canonical_cve);
-		as_news_release_add_issue_dedup (rel, issue);
-
-		g_match_info_next (cve_mi, NULL);
-	}
-
-	/* detect bare GCVE references, but keep them in the prose */
-	g_regex_match (as_gcve_id_word_regex (), out->str, 0, &gcve_mi);
-	while (g_match_info_matches (gcve_mi)) {
-		g_autofree gchar *gcve = g_match_info_fetch (gcve_mi, 0);
-		g_autoptr(AsIssue) issue = as_issue_new ();
-
-		as_issue_set_kind (issue, AS_ISSUE_KIND_GCVE);
-		as_issue_set_id (issue, gcve);
-		as_news_release_add_issue_dedup (rel, issue);
-
-		g_match_info_next (gcve_mi, NULL);
+		as_news_release_add_issue (rel, id, NULL);
+		g_match_info_next (id_mi, NULL);
 	}
 
 	return g_string_free (g_steal_pointer (&out), FALSE);
@@ -1440,7 +1402,6 @@ as_news_text_parse_issues_section (const gchar *section, GString *desc, AsReleas
 		const gchar *sep;
 		g_autofree gchar *id = NULL;
 		g_autofree gchar *url = NULL;
-		g_autoptr(AsIssue) issue = NULL;
 
 		g_strstrip (lines[i]);
 		if ((g_str_has_prefix (lines[i], "- ")) || (g_str_has_prefix (lines[i], "* ")))
@@ -1459,19 +1420,9 @@ as_news_text_parse_issues_section (const gchar *section, GString *desc, AsReleas
 		}
 		g_strstrip (id);
 
-		if (!as_news_text_id_is_issue_ref (id)) {
-			/* unrecognized line: keep it as a plain list item */
+		/* unrecognized line: keep it as a plain list item */
+		if (!as_news_release_add_issue (rel, id, url))
 			g_ptr_array_add (plain_items, g_strdup (content));
-			continue;
-		}
-
-		issue = as_issue_new ();
-		as_issue_set_id (issue, id);
-		if (url != NULL && url[0] != '\0')
-			as_issue_set_url (issue, url);
-		if (as_news_text_id_is_cve (id))
-			as_issue_set_kind (issue, AS_ISSUE_KIND_CVE);
-		as_news_release_add_issue_dedup (rel, issue);
 	}
 
 	/* render any unrecognized lines so their content is not lost */

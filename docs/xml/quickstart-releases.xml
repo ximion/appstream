@@ -414,6 +414,9 @@ Features:
 				<para>
 					CVE and GCVE identifiers mentioned anywhere in the text are registered as issues as well, and are kept in the
 					description. Identifiers are recognized regardless of case and normalized to their canonical spelling.
+					For GCVE identifiers, only the prefix is normalized and the part chosen by the numbering authority is kept as written.
+					Since numbering authorities may use their own naming schemes, text directly attached to a GCVE identifier, like in
+					<literal>GCVE-1-2026-0001-related</literal>, is considered to be part of it.
 				</para>
 			</listitem>
 			<listitem>

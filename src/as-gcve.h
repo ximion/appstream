@@ -29,11 +29,10 @@ AS_BEGIN_PRIVATE_DECLS
 AS_INTERNAL_VISIBLE
 gboolean      as_is_gcve_id (const gchar *gcve_id);
 gboolean      as_is_cve_id (const gchar *cve_id);
-const GRegex *as_gcve_id_word_regex (void);
+const GRegex *as_gcve_cve_id_word_regex (void);
 
 AS_INTERNAL_VISIBLE
 gchar *as_gcve_id_from_cve (const gchar *cve_id);
-gchar *as_gcve_id_to_cve (const gchar *gcve_id);
 
 gchar *as_get_gcve_url (const gchar *id);
 gchar *as_get_gcve_json_url (const gchar *id);

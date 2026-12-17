@@ -73,9 +73,10 @@ public:
 
     /**
      * \return a URL with details about this issue.
-     * For CVE and GCVE issues, a link to the respective entry in the
-     * Global CVE Allocation System (GCVE) database is synthesized if
-     * no explicit URL was set.
+     * If no explicit URL was set for a CVE or GCVE issue, a link to the
+     * respective database entry is synthesized: GCVE identifiers are
+     * resolved via the Global CVE Allocation System (GCVE) database,
+     * legacy CVE identifiers via the CVE Program database.
      */
     QString url() const;
     void setUrl(const QString &url);

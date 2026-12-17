@@ -21,21 +21,38 @@
 #include "config.h"
 #include "as-gcve.h"
 
+#include <string.h>
+
 /**
  * SECTION:as-gcve
  * @short_description: Helpers to work with GCVE vulnerability identifiers.
  * @include: appstream.h
  *
  * Helper functions to work with identifiers of the decentralized
- * Global CVE Allocation System (GCVE), and to translate between legacy
- * CVE identifiers and their GCVE representation.
+ * Global CVE Allocation System (GCVE), and to translate legacy CVE
+ * identifiers into their GCVE representation.
  */
 
 #define AS_GCVE_DB_WEB_URL  "https://db.gcve.eu/vuln/"
 #define AS_GCVE_DB_JSON_URL "https://db.gcve.eu/api/vulnerability/"
 #define AS_CVE_WEB_URL	    "https://www.cve.org/CVERecord?id="
 
-#define AS_GCVE_ID_PATTERN "GCVE-[0-9]+-[0-9]{4}-[0-9]+"
+/* Maximum length of a GCVE ID, including its prefix.
+ * GCVE-BCP-04 permits 255 characters, but no sane identifier needs that many. */
+#define AS_GCVE_ID_MAX_LEN 100
+
+/* The conventional "<YEAR>-<UNIQUE-ID>" value, also used by all CVE IDs */
+#define AS_GCVE_YEAR_VALUE_PATTERN "[0-9]{4}-[0-9]+"
+
+/* GCVE-BCP-04 permits almost any printable ASCII character in a GNA-VALUE. We are
+ * intentionally stricter, so IDs can be used in filenames, URLs and markup as-is. */
+#define AS_GCVE_GNA_VALUE_PATTERN "[A-Za-z0-9](?:[A-Za-z0-9._+-]*[A-Za-z0-9])?"
+
+/* An ID assigned by any GNA, except for the reserved GNA ID 0 */
+#define AS_GCVE_GNA_ID_PATTERN "GCVE-[1-9][0-9]*-" AS_GCVE_GNA_VALUE_PATTERN
+
+/* GNA ID 0 is reserved for CVE IDs, so its values must always map to a valid CVE ID */
+#define AS_GCVE_ID_PATTERN "(?:GCVE-0-" AS_GCVE_YEAR_VALUE_PATTERN "|" AS_GCVE_GNA_ID_PATTERN ")"
 
 static const GRegex *
 as_gcve_id_regex (void)
@@ -43,26 +60,37 @@ as_gcve_id_regex (void)
 	static GRegex *re = NULL;
 	static gsize initialized = 0;
 	if (g_once_init_enter (&initialized)) {
-		re = g_regex_new ("^" AS_GCVE_ID_PATTERN "$", G_REGEX_OPTIMIZE, 0, NULL);
+		re = g_regex_new ("^" AS_GCVE_ID_PATTERN "\\z", G_REGEX_OPTIMIZE, 0, NULL);
 		g_once_init_leave (&initialized, 1);
 	}
 	return re;
 }
 
 /**
- * as_gcve_id_word_regex:
+ * as_gcve_cve_id_word_regex:
  *
- * Get a regular expression to find GCVE identifiers in free-form text.
+ * Get a regular expression to find GCVE and CVE identifiers in free-form text,
+ * regardless of their case.
+ *
+ * Both are matched by one expression, so a CVE ID that is part of
+ * a GCVE ID is not mistaken for a separate reference.
+ * Matches are only candidates, and still need to be validated.
  *
  * Returns: (transfer none): the compiled #GRegex
  */
 const GRegex *
-as_gcve_id_word_regex (void)
+as_gcve_cve_id_word_regex (void)
 {
 	static GRegex *re = NULL;
 	static gsize initialized = 0;
 	if (g_once_init_enter (&initialized)) {
-		re = g_regex_new ("\\b" AS_GCVE_ID_PATTERN "\\b", G_REGEX_OPTIMIZE, 0, NULL);
+		/* We know where CVE IDs end, so any text attached to them is ignored, like in
+		 * "GCVE-0-2025-0001-related". For all other GNAs, it may be part of the ID. */
+		re = g_regex_new ("\\b(?:(?:GCVE-0|CVE)-" AS_GCVE_YEAR_VALUE_PATTERN "\\b"
+				  "|" AS_GCVE_GNA_ID_PATTERN ")",
+				  G_REGEX_CASELESS | G_REGEX_OPTIMIZE,
+				  0,
+				  NULL);
 		g_once_init_leave (&initialized, 1);
 	}
 	return re;
@@ -74,7 +102,10 @@ as_gcve_cve_id_regex (void)
 	static GRegex *re = NULL;
 	static gsize initialized = 0;
 	if (g_once_init_enter (&initialized)) {
-		re = g_regex_new ("^CVE-[0-9]{4}-[0-9]+$", G_REGEX_OPTIMIZE, 0, NULL);
+		re = g_regex_new ("^CVE-" AS_GCVE_YEAR_VALUE_PATTERN "\\z",
+				  G_REGEX_OPTIMIZE,
+				  0,
+				  NULL);
 		g_once_init_leave (&initialized, 1);
 	}
 	return re;
@@ -86,7 +117,12 @@ as_gcve_cve_id_regex (void)
  *
  * Check whether the given string is a valid identifier of the
  * Global CVE Allocation System (GCVE), following the
- * `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme.
+ * `GCVE-<GNA-ID>-<GNA-VALUE>` scheme of GCVE-BCP-04.
+ *
+ * We are more conservative than the specification: The GNA-VALUE may only consist
+ * of ASCII letters, digits and any of `-._+`, has to start and end with a letter
+ * or digit, and the whole ID must not be longer than 100 characters.
+ * IDs of the GNA `0` namespace must have a CVE equivalent.
  *
  * Returns: %TRUE if the string is a valid GCVE ID.
  */
@@ -94,6 +130,8 @@ gboolean
 as_is_gcve_id (const gchar *gcve_id)
 {
 	if (gcve_id == NULL)
+		return FALSE;
+	if (strlen (gcve_id) > AS_GCVE_ID_MAX_LEN)
 		return FALSE;
 	return g_regex_match (as_gcve_id_regex (), gcve_id, 0, NULL);
 }
@@ -137,29 +175,6 @@ as_gcve_id_from_cve (const gchar *cve_id)
 }
 
 /**
- * as_gcve_id_to_cve:
- * @gcve_id: a GCVE identifier, e.g. `GCVE-0-2023-40224`
- *
- * Convert a GCVE identifier from the reserved GNA `0` namespace for
- * legacy CVE identifiers back into its CVE representation, so
- * `GCVE-0-2023-40224` becomes `CVE-2023-40224`.
- * Only GCVE IDs with GNA ID `0` have a CVE equivalent, %NULL is
- * returned for IDs assigned by any other GCVE Numbering Authority.
- *
- * Returns: (transfer full) (nullable): The CVE ID, or %NULL if no CVE representation exists.
- */
-gchar *
-as_gcve_id_to_cve (const gchar *gcve_id)
-{
-	if (gcve_id == NULL)
-		return NULL;
-	if (!g_str_has_prefix (gcve_id, "GCVE-0-") || !as_is_gcve_id (gcve_id))
-		return NULL;
-
-	return g_strdup_printf ("CVE-%s", gcve_id + 7);
-}
-
-/**
  * as_get_gcve_url:
  * @id: a GCVE or CVE identifier, e.g. `GCVE-1-2025-0001` or `CVE-2023-40224`
  *
@@ -197,16 +212,9 @@ as_get_gcve_url (const gchar *id)
 gchar *
 as_get_gcve_json_url (const gchar *id)
 {
-	g_autofree gchar *cve_id = NULL;
-
 	if (id == NULL)
 		return NULL;
 
-	/* the JSON API only resolves canonical identifiers, so GCVE IDs from the
-	 * reserved GNA 0 namespace must be translated back into their CVE form */
-	cve_id = as_gcve_id_to_cve (id);
-	if (cve_id != NULL)
-		return g_strconcat (AS_GCVE_DB_JSON_URL, cve_id, NULL);
 	if (as_is_gcve_id (id) || as_is_cve_id (id))
 		return g_strconcat (AS_GCVE_DB_JSON_URL, id, NULL);
 

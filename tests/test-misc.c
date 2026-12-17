@@ -552,6 +552,80 @@ test_news_yaml_headings_no_paragraph (void)
 }
 
 /**
+ * test_news_issue_ids:
+ *
+ * Test detection of CVE and GCVE identifiers in NEWS text.
+ */
+static void
+test_news_issue_ids (void)
+{
+	g_autoptr(GPtrArray) releases = NULL;
+	g_autoptr(GError) error = NULL;
+	GPtrArray *issues;
+	/* clang-format off */
+	static const gchar *news_data =
+	    "Version 1.0\n"
+	    "~~~~~~~~~~~\n"
+	    "Released: 2026-12-01\n"
+	    "\n"
+	    "Bugfixes:\n"
+	    " * Fix GCVE-65535-GHSA-jc7w-c686-c4v9.\n"
+	    " * Fix gcve-1-2025-0001, and a GCVE-1-2025-0002-related crash\n"
+	    " * Fix GCVE-0-2025-0010-related and CVE-2025-0011-related crashes\n"
+	    " * Fix (GCVE-65535-CVE-2025-1234) and CVE-2025-0001\n"
+	    " * Ignore GCVE-0-GHSA-jc7w-c686-c4v9 and GCVE-x-2025-0001\n"
+	    " * Ignore GCVE-0-2025-12xx, GCVE-0-2025-1500_foo and CVE-2025-12xx\n"
+	    " * Fix _GCVE-1-2025-0008_ and GCVE-1-2025-0009_\n"
+	    " * Fix [gcve-65535-Ab_c](https://example.com/Ab_c)\n"
+	    "\n"
+	    "Resolved Issues:\n"
+	    " * GCVE-1-2025-0003\n"
+	    " * gcve-1-2025-0004: https://db.gcve.eu/vuln/GCVE-1-2025-0004\n"
+	    " * GCVE-1-2025-0005: https://example.com/5\n"
+	    " * cve-2025-0006: https://www.cve.org/CVERecord?id=CVE-2025-0006\n"
+	    " * #7: https://example.com/7\n";
+	const struct {
+		AsIssueKind kind;
+		const gchar *id;
+		const gchar *url;
+	} expected[] = {
+		{ AS_ISSUE_KIND_GCVE, "GCVE-65535-GHSA-jc7w-c686-c4v9", "https://db.gcve.eu/vuln/GCVE-65535-GHSA-jc7w-c686-c4v9" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-1-2025-0001", "https://db.gcve.eu/vuln/GCVE-1-2025-0001" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-1-2025-0002-related", "https://db.gcve.eu/vuln/GCVE-1-2025-0002-related" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-0-2025-0010", "https://db.gcve.eu/vuln/GCVE-0-2025-0010" },
+		{ AS_ISSUE_KIND_CVE, "CVE-2025-0011", "https://www.cve.org/CVERecord?id=CVE-2025-0011" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-65535-CVE-2025-1234", "https://db.gcve.eu/vuln/GCVE-65535-CVE-2025-1234" },
+		{ AS_ISSUE_KIND_CVE, "CVE-2025-0001", "https://www.cve.org/CVERecord?id=CVE-2025-0001" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-1-2025-0009", "https://db.gcve.eu/vuln/GCVE-1-2025-0009" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-65535-Ab_c", "https://example.com/Ab_c" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-1-2025-0003", "https://db.gcve.eu/vuln/GCVE-1-2025-0003" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-1-2025-0004", "https://db.gcve.eu/vuln/GCVE-1-2025-0004" },
+		{ AS_ISSUE_KIND_GCVE, "GCVE-1-2025-0005", "https://example.com/5" },
+		{ AS_ISSUE_KIND_CVE, "CVE-2025-0006", "https://www.cve.org/CVERecord?id=CVE-2025-0006" },
+		{ AS_ISSUE_KIND_GENERIC, "#7", "https://example.com/7" },
+	};
+	/* clang-format on */
+
+	releases = as_news_to_releases_from_data (news_data,
+						  AS_NEWS_FORMAT_KIND_TEXT,
+						  -1,
+						  -1,
+						  &error);
+	g_assert_no_error (error);
+	g_assert_cmpint (releases->len, ==, 1);
+
+	issues = as_release_get_issues (AS_RELEASE (g_ptr_array_index (releases, 0)));
+	for (guint i = 0; i < issues->len && i < G_N_ELEMENTS (expected); i++) {
+		AsIssue *issue = AS_ISSUE (g_ptr_array_index (issues, i));
+
+		g_assert_cmpstr (as_issue_get_id (issue), ==, expected[i].id);
+		g_assert_cmpint (as_issue_get_kind (issue), ==, expected[i].kind);
+		g_assert_cmpstr (as_issue_get_url (issue), ==, expected[i].url);
+	}
+	g_assert_cmpint (issues->len, ==, G_N_ELEMENTS (expected));
+}
+
+/**
  * test_readwrite_text_news:
  *
  * Read & write text NEWS file.
@@ -1171,6 +1245,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/Misc/YAMLNewsFreeformLists", test_yaml_news_freeform_lists);
 	g_test_add_func ("/AppStream/Misc/TextNews", test_readwrite_text_news);
 	g_test_add_func ("/AppStream/Misc/NewsInlineMarkup", test_news_inline_markup);
+	g_test_add_func ("/AppStream/Misc/NewsIssueIDs", test_news_issue_ids);
 	g_test_add_func ("/AppStream/Misc/NewsHeadings", test_news_headings);
 	g_test_add_func ("/AppStream/Misc/NewsYAMLMultilineParagraph",
 			 test_news_yaml_multiline_paragraph);

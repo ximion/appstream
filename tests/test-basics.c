@@ -1136,6 +1136,9 @@ static void
 test_gcve (void)
 {
 	g_autoptr(AsIssue) issue = NULL;
+	g_autofree gchar *long_value = NULL;
+	g_autofree gchar *id_max_len = NULL;
+	g_autofree gchar *id_too_long = NULL;
 	gchar *tmp;
 
 	/* ID validation */
@@ -1145,6 +1148,42 @@ test_gcve (void)
 	g_assert_false (as_is_gcve_id ("CVE-2023-40224"));
 	g_assert_false (as_is_gcve_id ("GCVE-x-2023-40224"));
 	g_assert_false (as_is_gcve_id ("GCVE-0-23-40224"));
+	g_assert_false (as_is_gcve_id ("gcve-1-2025-0002"));
+	g_assert_false (as_is_gcve_id ("GCVE-1-2025-0002\n"));
+
+	/* GNAs may use their own scheme */
+	g_assert_true (as_is_gcve_id ("GCVE-65535-GHSA-jc7w-c686-c4v9"));
+	g_assert_true (as_is_gcve_id ("GCVE-65535-jc7w-c686-c4v9"));
+	g_assert_true (as_is_gcve_id ("GCVE-65535-ababcbbe.onion-1"));
+	g_assert_true (as_is_gcve_id ("GCVE-1-a_b+c"));
+	g_assert_true (as_is_gcve_id ("GCVE-1-7"));
+
+	/* ...but GNA 0 is reserved for CVE IDs, and has only one spelling */
+	g_assert_false (as_is_gcve_id ("GCVE-0-GHSA-jc7w-c686-c4v9"));
+	g_assert_false (as_is_gcve_id ("GCVE-00-2023-40224"));
+	g_assert_false (as_is_gcve_id ("GCVE-01-2025-0002"));
+
+	/* valid according to GCVE-BCP-04, but intentionally rejected by us */
+	g_assert_false (as_is_gcve_id ("GCVE-65535-2021-XX-[222]_XX{1}"));
+	g_assert_false (as_is_gcve_id ("GCVE-65535-2021-XX-[222]_XX{1}\\1/1\\1"));
+	g_assert_false (as_is_gcve_id ("GCVE-65535-Ivanti/Avalanche-1"));
+	g_assert_false (as_is_gcve_id ("GCVE-1-a<b"));
+	g_assert_false (as_is_gcve_id ("GCVE-1-a*b"));
+	g_assert_false (as_is_gcve_id ("GCVE-1-.."));
+	g_assert_false (as_is_gcve_id ("GCVE-1-2025-0002."));
+	g_assert_false (as_is_gcve_id ("GCVE-1--2025"));
+
+	g_assert_false (as_is_gcve_id ("GCVE-1-"));
+	g_assert_false (as_is_gcve_id ("GCVE-1-a b"));
+	g_assert_false (as_is_gcve_id ("GCVE-1-\xc3\xa4"));
+
+	/* length limit, the prefix counts as well */
+	long_value = g_strnfill (100 - strlen ("GCVE-1-"), '7');
+	id_max_len = g_strconcat ("GCVE-1-", long_value, NULL);
+	id_too_long = g_strconcat (id_max_len, "7", NULL);
+	g_assert_true (as_is_gcve_id (id_max_len));
+	g_assert_false (as_is_gcve_id (id_too_long));
+
 	g_assert_false (as_is_gcve_id (""));
 	g_assert_false (as_is_gcve_id (NULL));
 
@@ -1176,17 +1215,22 @@ test_gcve (void)
 			      "https://db.gcve.eu/vuln/GCVE-100-2025-42",
 			      "https://db.gcve.eu/api/vulnerability/GCVE-100-2025-42");
 
-	/* IDs from the reserved GNA 0 namespace keep their GCVE web link, but the JSON
-	 * API only resolves their canonical CVE identifier */
+	/* IDs from the reserved GNA 0 namespace are resolved via the GCVE database too */
 	as_assert_issue_urls (AS_ISSUE_KIND_GCVE,
 			      "GCVE-0-2023-40224",
 			      "https://db.gcve.eu/vuln/GCVE-0-2023-40224",
-			      "https://db.gcve.eu/api/vulnerability/CVE-2023-40224");
+			      "https://db.gcve.eu/api/vulnerability/GCVE-0-2023-40224");
+	as_assert_issue_urls (
+	    AS_ISSUE_KIND_GCVE,
+	    "GCVE-65535-GHSA-jc7w-c686-c4v9",
+	    "https://db.gcve.eu/vuln/GCVE-65535-GHSA-jc7w-c686-c4v9",
+	    "https://db.gcve.eu/api/vulnerability/GCVE-65535-GHSA-jc7w-c686-c4v9");
 
 	/* no URLs are synthesized for generic issues or malformed identifiers */
 	as_assert_issue_urls (AS_ISSUE_KIND_GENERIC, "CVE-2023-40224", NULL, NULL);
 	as_assert_issue_urls (AS_ISSUE_KIND_GCVE, "GCVE-x-2023-40224", NULL, NULL);
 	as_assert_issue_urls (AS_ISSUE_KIND_CVE, "CVE-23-40224", NULL, NULL);
+	as_assert_issue_urls (AS_ISSUE_KIND_CVE, "CVE-2023-40224\n", NULL, NULL);
 	as_assert_issue_urls (AS_ISSUE_KIND_CVE, "not-an-id", NULL, NULL);
 
 	/* an explicitly set URL always takes precedence */
