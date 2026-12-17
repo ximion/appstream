@@ -100,12 +100,17 @@ G_DEFINE_TYPE_WITH_PRIVATE (AswImage, asw_image, G_TYPE_OBJECT)
 #define ASW_SVG_DPI	  96
 #define ASW_SVG_LOAD_OPTS "dpi=" G_STRINGIFY (ASW_SVG_DPI)
 
-/* libvips applies the DPI as a plain multiplier on top of the size librsvg reports, so a load
- * that is supposed to yield the native size of a drawing has to cancel that factor out again.
+/* Before 8.19, libvips applied the DPI as a plain multiplier on top of the size librsvg reports,
+ * so a load that is supposed to yield the native size of a drawing has to cancel that factor out
+ * again. Newer versions only use the DPI to convert physical units, and need no correction.
  * We only do that where we actually want the native size: when rasterizing at a requested
  * size, libvips scales the drawing to that size anyway, and passing our own scale along would
  * interfere with the one it calculates. */
-#define ASW_SVG_NATIVE_SCALE	 0.75 /* = 72.0 / ASW_SVG_DPI */
+#if VIPS_MAJOR_VERSION > 8 || (VIPS_MAJOR_VERSION == 8 && VIPS_MINOR_VERSION >= 19)
+#define ASW_SVG_NATIVE_SCALE 1.0
+#else
+#define ASW_SVG_NATIVE_SCALE 0.75 /* = 72.0 / ASW_SVG_DPI */
+#endif
 #define ASW_SVG_LOAD_OPTS_NATIVE ASW_SVG_LOAD_OPTS ",scale=" G_STRINGIFY (ASW_SVG_NATIVE_SCALE)
 
 /**

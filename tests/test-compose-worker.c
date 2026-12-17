@@ -455,6 +455,44 @@ test_image_physical_size (void)
 }
 
 /**
+ * test_image_pixel_size:
+ *
+ * Vector graphics sized in pixels have to be loaded at exactly that size, no matter
+ * which resolution we ask libvips to use for physical units.
+ */
+static void
+test_image_pixel_size (void)
+{
+	const gchar
+	    *svg_data = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+			"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"64\">\n"
+			"  <rect x=\"0\" y=\"0\" width=\"128\" height=\"64\" fill=\"#0000ff\" />\n"
+			"</svg>\n";
+
+	g_autofree gchar *svg_fname = NULL;
+	g_autoptr(AswImage) image = NULL;
+	g_autoptr(GError) error = NULL;
+
+	svg_fname = asx_build_workdir_path ("asw-pixel-size.svg");
+	g_file_set_contents (svg_fname, svg_data, -1, &error);
+	g_assert_no_error (error);
+
+	image = asw_image_new_from_file (svg_fname, -1, -1, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (image);
+	g_assert_cmpint (asw_image_get_width (image), ==, 128);
+	g_assert_cmpint (asw_image_get_height (image), ==, 64);
+	g_clear_object (&image);
+
+	/* the same, read from memory */
+	image = asw_image_new_from_data (svg_data, (gssize) strlen (svg_data), -1, -1, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (image);
+	g_assert_cmpint (asw_image_get_width (image), ==, 128);
+	g_assert_cmpint (asw_image_get_height (image), ==, 64);
+}
+
+/**
  * test_canvas:
  *
  * Test canvas.
@@ -913,6 +951,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/ComposeWorker/FontFromFd", test_font_from_fd);
 	g_test_add_func ("/AppStream/ComposeWorker/Image", test_image_transform);
 	g_test_add_func ("/AppStream/ComposeWorker/ImagePhysicalSize", test_image_physical_size);
+	g_test_add_func ("/AppStream/ComposeWorker/ImagePixelSize", test_image_pixel_size);
 	g_test_add_func ("/AppStream/ComposeWorker/Canvas", test_canvas);
 	g_test_add_func ("/AppStream/ComposeWorker/FontCard", test_render_font_card);
 	g_test_add_func ("/AppStream/ComposeWorker/FontRenderFiles", test_render_font_files);
