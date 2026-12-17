@@ -1994,8 +1994,8 @@ as_component_set_developer (AsComponent *cpt, AsDeveloper *developer)
  *
  * Returns %TRUE if this component is free and open source software.
  * To determine this status, this function will check if it comes
- * from a vetted free-software-only source or whether its licenses
- * are only free software licenses.
+ * from a vetted free-software-only source or whether its license
+ * expression permits using it under free software licenses.
  *
  * Returns: %TRUE if this component is free software.
  *

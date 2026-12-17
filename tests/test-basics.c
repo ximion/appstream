@@ -839,6 +839,33 @@ test_spdx (void)
 	g_strfreev (tok);
 	g_free (tmp);
 
+	/* all v3 IDs in an expression are converted, not just the first one */
+	tok = as_spdx_license_tokenize (
+	    "GPL-2.0-only OR GPL-3.0-only OR (LGPL-2.1-or-later AND GFDL-1.3-or-later)");
+	tmp = g_strjoinv ("  ", tok);
+	g_assert_cmpstr (tmp, ==, "@GPL-2.0  |  @GPL-3.0  |  (  @LGPL-2.1+  &  @GFDL-1.3  +  )");
+	g_strfreev (tok);
+	g_free (tmp);
+
+	/* v3 IDs without a previous notation are kept */
+	tok = as_spdx_license_tokenize (
+	    "GFDL-1.3-no-invariants-only OR GFDL-1.2-invariants-or-later");
+	tmp = g_strjoinv ("  ", tok);
+	g_assert_cmpstr (tmp, ==, "@GFDL-1.3-no-invariants-only  |  @GFDL-1.2-invariants-or-later");
+	g_strfreev (tok);
+	g_free (tmp);
+
+	/* custom licenses are never modified */
+	tok = as_spdx_license_tokenize (
+	    "LicenseRef-foo-only AND LicenseRef-free=https://example.com/gpl-or-later.html");
+	tmp = g_strjoinv ("  ", tok);
+	g_assert_cmpstr (
+	    tmp,
+	    ==,
+	    "@LicenseRef-foo-only  &  @LicenseRef-free=https://example.com/gpl-or-later.html");
+	g_strfreev (tok);
+	g_free (tmp);
+
 	/* SPDX strings */
 	g_assert_true (as_is_spdx_license_expression ("CC0-1.0"));
 	g_assert_true (as_is_spdx_license_expression ("CC0"));
@@ -929,6 +956,16 @@ test_spdx_free_license_expression (void)
 		{ "LicenseRef-custom AND MIT",					      FALSE },
 		{ "LicenseRef-custom",						      FALSE },
 		{ "LicenseRef-proprietary=https://example.com/license OR MIT",	      TRUE  },
+		{ "LicenseRef-free",						      TRUE  },
+		{ "LicenseRef-free=https://example.com/licenses.html",		      TRUE  },
+		{ "MIT AND LicenseRef-free=https://example.com/licenses.html",	      TRUE  },
+		{ "JSON OR LicenseRef-free=https://example.com/licenses.html",	      TRUE  },
+		{ "JSON AND LicenseRef-free=https://example.com/licenses.html",	      FALSE },
+		{ "LicenseRef-freeware",					      FALSE },
+		{ "LicenseRef-freeware=https://example.com/license",		      FALSE },
+		{ "GFDL-1.3-no-invariants-only",				      FALSE },
+		{ "GFDL-1.3-no-invariants-only OR MIT",				      TRUE  },
+		{ "MIT OR GFDL-1.3-invariants-or-later",			      TRUE  },
 		{ "JSON OR MIT",						      TRUE  },
 		{ "MIT OR JSON",						      TRUE  },
 		{ "JSON OR ADSL",						      FALSE },

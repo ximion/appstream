@@ -49,6 +49,46 @@ _g_ptr_array_last (GPtrArray *array)
 }
 
 /**
+ * as_spdx_license_id_3to2:
+ * @license_id: a single license ID, modified in place
+ *
+ * SPDX decided to rename some of the really common license IDs in v3
+ * which broke a lot of tools that we cannot really fix now.
+ * So we will just convert licenses back to the previous notation where
+ * necessary.
+ */
+static void
+as_spdx_license_id_3to2 (GString *license_id)
+{
+	g_autofree gchar *base_id = NULL;
+	const gchar *suffix = NULL;
+	gboolean or_later = FALSE;
+
+	/* custom license names and their URLs must never be changed */
+	if (g_str_has_prefix (license_id->str, "LicenseRef-"))
+		return;
+
+	if (g_str_has_suffix (license_id->str, "-only")) {
+		suffix = "-only";
+	} else if (g_str_has_suffix (license_id->str, "-or-later")) {
+		suffix = "-or-later";
+		or_later = TRUE;
+	} else {
+		return;
+	}
+	base_id = g_strndup (license_id->str, license_id->len - strlen (suffix));
+
+	/* some licenses were only added with SPDX v3 and have no previous notation,
+	 * e.g. GFDL-1.3-no-invariants-only */
+	if (as_is_spdx_license_id (license_id->str) && !as_is_spdx_license_id (base_id))
+		return;
+
+	g_string_assign (license_id, base_id);
+	if (or_later)
+		g_string_append_c (license_id, '+');
+}
+
+/**
  * as_spdx_license_tokenize_drop:
  *
  * Helper function for as_spdx_license_tokenize().
@@ -56,7 +96,7 @@ _g_ptr_array_last (GPtrArray *array)
 static void
 as_spdx_license_tokenize_drop (AsSpdxHelper *helper)
 {
-	const gchar *tmp = helper->collect->str;
+	const gchar *tmp;
 	guint i;
 	g_autofree gchar *last_literal = NULL;
 	struct {
@@ -76,6 +116,10 @@ as_spdx_license_tokenize_drop (AsSpdxHelper *helper)
 	/* nothing from last time */
 	if (helper->collect->len == 0)
 		return;
+
+	/* SPDX broke the world with v3 */
+	as_spdx_license_id_3to2 (helper->collect);
+	tmp = helper->collect->str;
 
 	/* is license or exception enum */
 	if (as_is_spdx_license_id (tmp) || as_is_spdx_license_exception_id (tmp)) {
@@ -269,23 +313,6 @@ as_is_spdx_license_expression (const gchar *license)
 }
 
 /**
- * as_utils_spdx_license_3to2:
- *
- * SPDX decided to rename some of the really common license IDs in v3
- * which broke a lot of tools that we cannot really fix now.
- * So we will just convert licenses back to the previous notation where
- * necessary.
- */
-static GString *
-as_utils_spdx_license_3to2 (const gchar *license3)
-{
-	GString *license2 = g_string_new (license3);
-	as_gstring_replace (license2, "-only", "", 1);
-	as_gstring_replace (license2, "-or-later", "+", 1);
-	return license2;
-}
-
-/**
  * as_utils_spdx_license_2to3:
  *
  * SPDX decided to rename some of the really common license IDs in v3
@@ -320,22 +347,18 @@ gchar **
 as_spdx_license_tokenize (const gchar *license)
 {
 	AsSpdxHelper helper;
-	g_autoptr(GString) license2 = NULL;
 
 	/* handle invalid */
 	if (license == NULL)
 		return NULL;
 
-	/* SPDX broke the world with v3 */
-	license2 = as_utils_spdx_license_3to2 (license);
-
 	helper.last_token_literal = FALSE;
 	helper.collect = g_string_new ("");
 	helper.array = g_ptr_array_new_with_free_func (g_free);
-	for (guint i = 0; i < license2->len; i++) {
+	for (guint i = 0; license[i] != '\0'; i++) {
 
 		/* handle brackets */
-		const gchar tmp = license2->str[i];
+		const gchar tmp = license[i];
 		if (tmp == '(' || tmp == ')') {
 			as_spdx_license_tokenize_drop (&helper);
 			g_ptr_array_add (helper.array, g_strdup_printf ("%c", tmp));
@@ -766,7 +789,11 @@ as_spdx_parse_license (gchar ***tokens, gboolean *is_free)
 
 	*is_free = FALSE;
 	valid = g_str_has_prefix (token, "@LicenseRef-");
-	if (!valid) {
+	if (valid) {
+		/* we only consider license refs to be free if they explicitly state so */
+		*is_free = g_strcmp0 (token, "@LicenseRef-free") == 0 ||
+			   g_str_has_prefix (token, "@LicenseRef-free=");
+	} else {
 		for (guint i = 0; as_spdx_license_info_list[i].id != NULL; i++) {
 			if (as_str_equal0 (as_spdx_license_info_list[i].id, token + 1)) {
 				valid = TRUE;
@@ -804,6 +831,9 @@ as_spdx_parse_license (gchar ***tokens, gboolean *is_free)
  *
  * AND requires both operands to be free. OR requires at least one free operand.
  * AND takes precedence over OR. Parentheses override this order.
+ *
+ * A custom `LicenseRef-` license is only considered free if it is explicitly marked
+ * as such, by using `LicenseRef-free` or `LicenseRef-free=URL`.
  *
  * Currently, any license exception recognized by SPDX is assumed to not impact the free-ness
  * status of a software component.
