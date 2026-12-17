@@ -1496,14 +1496,26 @@ as_validator_validate_component_id (AsValidator *validator, xmlNode *idnode, AsC
 }
 
 /**
+ * as_spdx_token_is_literal:
+ *
+ * Check if an SPDX token is neither a known ID nor an operator.
+ */
+static gboolean
+as_spdx_token_is_literal (const gchar *token)
+{
+	const gchar *const operators[] = { "&", "|", "+", "^", "(", ")", NULL };
+
+	return token[0] != '@' && !g_strv_contains (operators, token);
+}
+
+/**
  * as_validator_validate_project_license:
  */
 static void
 as_validator_validate_project_license (AsValidator *validator, xmlNode *license_node)
 {
-	guint i;
 	g_auto(GStrv) licenses = NULL;
-	g_autofree gchar *license_id = as_xml_get_node_value_raw (license_node);
+	g_autofree gchar *license_id = as_xml_get_node_value (license_node);
 
 	licenses = as_spdx_license_tokenize (license_id);
 	if (licenses == NULL) {
@@ -1514,25 +1526,30 @@ as_validator_validate_project_license (AsValidator *validator, xmlNode *license_
 					license_id);
 		return;
 	}
-	for (i = 0; licenses[i] != NULL; i++) {
-		g_strstrip (licenses[i]);
-		if (g_strcmp0 (licenses[i], "&") == 0 || g_strcmp0 (licenses[i], "|") == 0 ||
-		    g_strcmp0 (licenses[i], "+") == 0 || g_strcmp0 (licenses[i], "(") == 0 ||
-		    g_strcmp0 (licenses[i], ")") == 0 || g_strcmp0 (licenses[i], "^") == 0)
+
+	/* empty tags are reported separately */
+	if (licenses[0] == NULL)
+		return;
+
+	for (guint i = 0; licenses[i] != NULL; i++) {
+		if (!as_spdx_token_is_literal (licenses[i]))
 			continue;
 
-		if (licenses[i][0] != '@') {
-			if (!as_is_spdx_license_id (licenses[i] + 1) &&
-			    !as_is_spdx_license_exception_id (licenses[i] + 1)) {
-				as_validator_add_issue (validator,
-							license_node,
-							"spdx-license-unknown",
-							"%s",
-							licenses[i]);
-				return;
-			}
-		}
+		as_validator_add_issue (validator,
+					license_node,
+					"spdx-license-unknown",
+					"%s",
+					licenses[i]);
+		return;
 	}
+
+	/* we know all the licenses, but they may still be combined incorrectly */
+	if (!as_is_spdx_license_expression (license_id))
+		as_validator_add_issue (validator,
+					license_node,
+					"spdx-expression-invalid",
+					"%s",
+					license_id);
 }
 
 /**
@@ -1541,11 +1558,9 @@ as_validator_validate_project_license (AsValidator *validator, xmlNode *license_
 static void
 as_validator_validate_metadata_license (AsValidator *validator, xmlNode *license_node)
 {
-	gboolean requires_all_tokens = TRUE;
-	guint license_bad_cnt = 0;
-	guint license_good_cnt = 0;
+	gboolean has_unknown = FALSE;
 	g_auto(GStrv) tokens = NULL;
-	g_autofree gchar *license_expression = as_xml_get_node_value_raw (license_node);
+	g_autofree gchar *license_expression = as_xml_get_node_value (license_node);
 
 	tokens = as_spdx_license_tokenize (license_expression);
 	if (tokens == NULL) {
@@ -1569,31 +1584,27 @@ as_validator_validate_metadata_license (AsValidator *validator, xmlNode *license
 		}
 	}
 
-	/* this is a simple expression parser and can be easily tricked */
-	for (guint i = 0; tokens[i] != NULL; i++) {
-		if (g_strcmp0 (tokens[i], "+") == 0)
-			continue;
-		if (g_strcmp0 (tokens[i], "|") == 0) {
-			requires_all_tokens = FALSE;
-			continue;
-		}
-		if (g_strcmp0 (tokens[i], "&") == 0) {
-			requires_all_tokens = TRUE;
-			continue;
-		}
-		if (as_license_is_metadata_license_id (tokens[i])) {
-			license_good_cnt++;
-		} else {
-			license_bad_cnt++;
-		}
-	}
-
-	/* any valid token makes this valid */
-	if (!requires_all_tokens && license_good_cnt > 0)
+	/* empty tags are reported separately */
+	if (tokens[0] == NULL)
 		return;
 
-	/* all tokens are required to be valid */
-	if (requires_all_tokens && license_bad_cnt == 0)
+	/* if we know all the licenses, they must also be combined correctly */
+	for (guint i = 0; tokens[i] != NULL; i++) {
+		if (as_spdx_token_is_literal (tokens[i])) {
+			has_unknown = TRUE;
+			break;
+		}
+	}
+	if (!has_unknown && !as_is_spdx_license_expression (license_expression)) {
+		as_validator_add_issue (validator,
+					license_node,
+					"spdx-expression-invalid",
+					"%s",
+					license_expression);
+		return;
+	}
+
+	if (as_license_is_metadata_license (license_expression))
 		return;
 
 	/* looks like the license was bad */

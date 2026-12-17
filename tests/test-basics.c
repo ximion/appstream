@@ -894,6 +894,12 @@ test_spdx (void)
 	g_assert_true (as_license_is_metadata_license ("MIT AND FSFAP"));
 	g_assert_false (as_license_is_metadata_license ("GPL-2.0 AND FSFAP"));
 	g_assert_true (as_license_is_metadata_license ("GPL-2.0+ OR GFDL-1.3-only"));
+	g_assert_false (as_license_is_metadata_license (NULL));
+	g_assert_false (as_license_is_metadata_license (""));
+	g_assert_false (as_license_is_metadata_license ("NONE"));
+	g_assert_false (as_license_is_metadata_license ("MIT OR"));
+	g_assert_false (as_license_is_metadata_license ("MIT CC0-1.0"));
+	g_assert_false (as_license_is_metadata_license ("MIT OR unknown-license"));
 
 	/* check license URL generation */
 	tmp = as_get_license_url ("CC0");
@@ -1032,6 +1038,54 @@ test_spdx_free_license_expression (void)
 		g_assert_cmpint (as_license_is_free_license (cases[i].expression),
 				 ==,
 				 cases[i].is_free);
+	}
+}
+
+/**
+ * test_spdx_expression_syntax:
+ */
+static void
+test_spdx_expression_syntax (void)
+{
+	const struct {
+		const gchar *expression;
+		gboolean is_valid;
+	} cases[] = {
+		{ "MIT",							 TRUE  },
+		{ "JSON OR LicenseRef-custom",					 TRUE  },
+		{ "((MIT))",							 TRUE  },
+		{ "MIT AND (JSON OR (ADSL OR GPL-2.0+))",			 TRUE  },
+		{ "GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL", TRUE  },
+		{ "GFDL-1.3-no-invariants-only AND GPL-3.0-or-later",		 TRUE  },
+		{ "GPL-3.0-or-later WITH GCC-exception-3.1 OR MIT",		 TRUE  },
+		{ "LicenseRef-free=https://example.com/licenses.html",		 TRUE  },
+		{ "NONE",							 TRUE  },
+		{ "NOASSERTION",						 TRUE  },
+		{ " ",								 FALSE },
+		{ "MIT OR NONE",						 FALSE },
+		{ "MIT OR unknown-license",					 FALSE },
+		{ "MIT BSD-3-Clause",						 FALSE },
+		{ "MIT (BSD-3-Clause)",						 FALSE },
+		{ "MIT OR",							 FALSE },
+		{ "AND MIT",							 FALSE },
+		{ "MIT OR AND JSON",						 FALSE },
+		{ "()",								 FALSE },
+		{ "(MIT",							 FALSE },
+		{ "MIT)",							 FALSE },
+		{ ")MIT(",							 FALSE },
+		{ "+",								 FALSE },
+		{ "GCC-exception-3.1",						 FALSE },
+		{ "GPL-3.0-only WITH",						 FALSE },
+		{ "GPL-3.0-only WITH MIT",					 FALSE },
+		{ "(GPL-3.0-only OR MIT) WITH GCC-exception-3.1",		 FALSE },
+	};
+
+	/* Test that only well-formed SPDX expressions are considered valid. */
+	for (guint i = 0; i < G_N_ELEMENTS (cases); i++) {
+		g_test_message ("Expression: %s", cases[i].expression);
+		g_assert_cmpint (as_is_spdx_license_expression (cases[i].expression),
+				 ==,
+				 cases[i].is_valid);
 	}
 }
 
@@ -1914,6 +1968,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/Component", test_component);
 	g_test_add_func ("/AppStream/ComponentBox", test_component_box);
 	g_test_add_func ("/AppStream/SPDX", test_spdx);
+	g_test_add_func ("/AppStream/SPDX/ExpressionSyntax", test_spdx_expression_syntax);
 	g_test_add_func ("/AppStream/SPDX/FreeLicenseExpression",
 			 test_spdx_free_license_expression);
 	g_test_add_func ("/AppStream/SPDX/FreeLicenseNested", test_spdx_free_license_nested);

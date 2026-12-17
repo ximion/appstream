@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*-
  *
  * Copyright (C) 2016 Richard Hughes <richard@hughsie.com>
- * Copyright (C) 2016-2024 Matthias Klumpp <matthias@tenstral.net>
+ * Copyright (C) 2016-2026 Matthias Klumpp <matthias@tenstral.net>
  *
  * Licensed under the GNU Lesser General Public License Version 2.1
  *
@@ -246,22 +246,155 @@ as_is_spdx_license_exception_id (const gchar *exception_id)
 }
 
 /**
+ * AsSpdxExpression:
+ *
+ * Keep track of the free-ness state of a (sub)expression
+ * while it is being parsed
+ */
+typedef struct {
+	gboolean conjunction; /* are all operands of the current AND group free? */
+	gboolean disjunction; /* was any of the previous OR alternatives free? */
+} AsSpdxExpression;
+
+/**
+ * as_spdx_parse_license:
+ *
+ * Parse a single license with its optional "+" and WITH operators,
+ * and advance @tokens past it.
+ *
+ * Returns: %TRUE if a valid license was found.
+ */
+static gboolean
+as_spdx_parse_license (gchar ***tokens, gboolean *is_free)
+{
+	const gchar *token = **tokens;
+	gboolean valid;
+
+	if (token[0] != '@')
+		return FALSE;
+
+	*is_free = FALSE;
+	valid = g_str_has_prefix (token, "@LicenseRef-");
+	if (valid) {
+		/* we only consider license refs to be free if they explicitly state so */
+		*is_free = g_strcmp0 (token, "@LicenseRef-free") == 0 ||
+			   g_str_has_prefix (token, "@LicenseRef-free=");
+	} else {
+		for (guint i = 0; as_spdx_license_info_list[i].id != NULL; i++) {
+			if (as_str_equal0 (as_spdx_license_info_list[i].id, token + 1)) {
+				valid = TRUE;
+				*is_free = as_spdx_license_info_list[i].is_floss;
+				break;
+			}
+		}
+	}
+	if (!valid)
+		return FALSE;
+
+	(*tokens)++;
+	if (g_strcmp0 (**tokens, "+") == 0)
+		(*tokens)++;
+
+	if (g_strcmp0 (**tokens, "^") == 0) {
+		(*tokens)++;
+		token = **tokens;
+		if (token == NULL || token[0] != '@' ||
+		    !as_is_spdx_license_exception_id (token + 1))
+			return FALSE;
+		(*tokens)++;
+	}
+
+	return TRUE;
+}
+
+/**
+ * as_spdx_parse_expression:
+ * @tokens: license tokens from as_spdx_license_tokenize()
+ * @is_free: (out): whether the expression permits use under free licenses,
+ *           only set if the expression is valid.
+ *
+ * Check the syntax of a tokenized SPDX license expression, and determine
+ * whether it is free.
+ *
+ * Returns: %TRUE if the expression is valid.
+ */
+static gboolean
+as_spdx_parse_expression (gchar **tokens, gboolean *is_free)
+{
+	g_autoptr(GArray) groups = NULL;
+	AsSpdxExpression expression = { TRUE, FALSE };
+	gboolean expect_operand = TRUE;
+	gchar **cursor;
+
+	groups = g_array_new (FALSE, FALSE, sizeof (AsSpdxExpression));
+	cursor = tokens;
+	while (*cursor != NULL) {
+		gboolean operand_free;
+
+		if (expect_operand) {
+			if (g_strcmp0 (*cursor, "(") == 0) {
+				g_array_append_val (groups, expression);
+				expression = (AsSpdxExpression){ TRUE, FALSE };
+				cursor++;
+				continue;
+			}
+
+			/* Unused alternatives still need valid syntax. */
+			if (!as_spdx_parse_license (&cursor, &operand_free))
+				return FALSE;
+
+			expression.conjunction = expression.conjunction && operand_free;
+			expect_operand = FALSE;
+			continue;
+		}
+
+		if (g_strcmp0 (*cursor, "&") == 0) {
+			expect_operand = TRUE;
+		} else if (g_strcmp0 (*cursor, "|") == 0) {
+			expression.disjunction = expression.disjunction || expression.conjunction;
+			expression.conjunction = TRUE;
+			expect_operand = TRUE;
+		} else if (g_strcmp0 (*cursor, ")") == 0) {
+			if (groups->len == 0)
+				return FALSE;
+
+			operand_free = expression.disjunction || expression.conjunction;
+			expression = g_array_index (groups, AsSpdxExpression, groups->len - 1);
+			g_array_set_size (groups, groups->len - 1);
+			expression.conjunction = expression.conjunction && operand_free;
+		} else {
+			return FALSE;
+		}
+		cursor++;
+	}
+
+	/* we must not have dangling operators or unclosed brackets */
+	if (expect_operand || groups->len != 0)
+		return FALSE;
+
+	*is_free = expression.disjunction || expression.conjunction;
+	return TRUE;
+}
+
+/**
  * as_is_spdx_license_expression:
  * @license: a SPDX license string, e.g. "CC-BY-3.0 and GFDL-1.3"
  *
- * Checks the licence string to check it being a valid licence.
- * NOTE: SPDX licenses can't typically contain brackets.
+ * Checks whether the license string is a valid SPDX license expression.
  *
- * Returns: %TRUE if the icon is a valid "SPDX license"
+ * All license and exception IDs must be known, and the expression must be
+ * well-formed: Licenses have to be joined by AND or OR, brackets must be balanced
+ * and WITH must be followed by a license exception.
+ *
+ * Returns: %TRUE if the string is a valid SPDX license expression.
  *
  * Since: 0.9.8
  **/
 gboolean
 as_is_spdx_license_expression (const gchar *license)
 {
-	guint i;
 	g_auto(GStrv) tokens = NULL;
-	gboolean expect_exception = FALSE;
+	gboolean is_free;
 
 	/* handle nothing set */
 	if (as_is_empty (license))
@@ -279,37 +412,7 @@ as_is_spdx_license_expression (const gchar *license)
 	if (tokens == NULL)
 		return FALSE;
 
-	for (i = 0; tokens[i] != NULL; i++) {
-		if (tokens[i][0] == '@') {
-			if (expect_exception) {
-				expect_exception = FALSE;
-				if (as_is_spdx_license_exception_id (tokens[i] + 1))
-					continue;
-			} else {
-				if (as_is_spdx_license_id (tokens[i] + 1))
-					continue;
-			}
-		}
-		if (as_is_spdx_license_id (tokens[i]))
-			continue;
-		if (g_strcmp0 (tokens[i], "&") == 0)
-			continue;
-		if (g_strcmp0 (tokens[i], "|") == 0)
-			continue;
-		if (g_strcmp0 (tokens[i], "+") == 0)
-			continue;
-		if (g_strcmp0 (tokens[i], "(") == 0)
-			continue;
-		if (g_strcmp0 (tokens[i], ")") == 0)
-			continue;
-		if (g_strcmp0 (tokens[i], "^") == 0) {
-			expect_exception = TRUE;
-			continue;
-		}
-		return FALSE;
-	}
-
-	return TRUE;
+	return as_spdx_parse_expression (tokens, &is_free);
 }
 
 /**
@@ -609,7 +712,8 @@ as_license_is_metadata_license_id (const gchar *license_id)
  * catalog metadata to perform a full license review).
  *
  * This method checks against a hardcoded list of permissive licenses
- * commonly used to license metadata under.
+ * commonly used to license metadata under. Invalid SPDX expressions are
+ * never suitable.
  *
  * Returns: %TRUE if the license contains only permissive licenses suitable
  * as metadata license.
@@ -622,8 +726,11 @@ as_license_is_metadata_license (const gchar *license)
 	guint license_good_cnt = 0;
 	g_auto(GStrv) tokens = NULL;
 
+	/* we can't make any statement about broken expressions or unknown licenses */
+	if (!as_is_spdx_license_expression (license))
+		return FALSE;
+
 	tokens = as_spdx_license_tokenize (license);
-	/* not a valid SPDX expression */
 	if (tokens == NULL)
 		return FALSE;
 
@@ -773,54 +880,6 @@ as_get_license_url (const gchar *license)
 	return g_strdup_printf ("https://spdx.org/licenses/%s.html#page", license_id->str);
 }
 
-typedef struct {
-	gboolean conjunction;
-	gboolean disjunction;
-} AsSpdxExpression;
-
-static gboolean
-as_spdx_parse_license (gchar ***tokens, gboolean *is_free)
-{
-	const gchar *token = **tokens;
-	gboolean valid;
-
-	if (token[0] != '@')
-		return FALSE;
-
-	*is_free = FALSE;
-	valid = g_str_has_prefix (token, "@LicenseRef-");
-	if (valid) {
-		/* we only consider license refs to be free if they explicitly state so */
-		*is_free = g_strcmp0 (token, "@LicenseRef-free") == 0 ||
-			   g_str_has_prefix (token, "@LicenseRef-free=");
-	} else {
-		for (guint i = 0; as_spdx_license_info_list[i].id != NULL; i++) {
-			if (as_str_equal0 (as_spdx_license_info_list[i].id, token + 1)) {
-				valid = TRUE;
-				*is_free = as_spdx_license_info_list[i].is_floss;
-				break;
-			}
-		}
-	}
-	if (!valid)
-		return FALSE;
-
-	(*tokens)++;
-	if (g_strcmp0 (**tokens, "+") == 0)
-		(*tokens)++;
-
-	if (g_strcmp0 (**tokens, "^") == 0) {
-		(*tokens)++;
-		token = **tokens;
-		if (token == NULL || token[0] != '@' ||
-		    !as_is_spdx_license_exception_id (token + 1))
-			return FALSE;
-		(*tokens)++;
-	}
-
-	return TRUE;
-}
-
 /**
  * as_license_is_free_license:
  * @license: The SPDX license string to test.
@@ -849,10 +908,7 @@ gboolean
 as_license_is_free_license (const gchar *license)
 {
 	g_auto(GStrv) tokens = NULL;
-	g_autoptr(GArray) groups = NULL;
-	AsSpdxExpression expression = { TRUE, FALSE };
-	gboolean expect_operand = TRUE;
-	gchar **cursor;
+	gboolean is_free = FALSE;
 
 	if (as_is_empty (license))
 		return FALSE;
@@ -861,48 +917,5 @@ as_license_is_free_license (const gchar *license)
 	if (tokens == NULL)
 		return FALSE;
 
-	groups = g_array_new (FALSE, FALSE, sizeof (AsSpdxExpression));
-	cursor = tokens;
-	while (*cursor != NULL) {
-		gboolean is_free;
-
-		if (expect_operand) {
-			if (g_strcmp0 (*cursor, "(") == 0) {
-				g_array_append_val (groups, expression);
-				expression = (AsSpdxExpression){ TRUE, FALSE };
-				cursor++;
-				continue;
-			}
-
-			/* Unused alternatives still need valid syntax. */
-			if (!as_spdx_parse_license (&cursor, &is_free))
-				return FALSE;
-
-			expression.conjunction = expression.conjunction && is_free;
-			expect_operand = FALSE;
-			continue;
-		}
-
-		if (g_strcmp0 (*cursor, "&") == 0) {
-			expect_operand = TRUE;
-		} else if (g_strcmp0 (*cursor, "|") == 0) {
-			expression.disjunction = expression.disjunction || expression.conjunction;
-			expression.conjunction = TRUE;
-			expect_operand = TRUE;
-		} else if (g_strcmp0 (*cursor, ")") == 0) {
-			if (groups->len == 0)
-				return FALSE;
-
-			is_free = expression.disjunction || expression.conjunction;
-			expression = g_array_index (groups, AsSpdxExpression, groups->len - 1);
-			g_array_set_size (groups, groups->len - 1);
-			expression.conjunction = expression.conjunction && is_free;
-		} else {
-			return FALSE;
-		}
-		cursor++;
-	}
-
-	return !expect_operand && groups->len == 0 &&
-	       (expression.disjunction || expression.conjunction);
+	return as_spdx_parse_expression (tokens, &is_free) && is_free;
 }

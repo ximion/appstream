@@ -572,6 +572,85 @@ test_validator_extern_ids (void)
 }
 
 /**
+ * test_validator_licenses:
+ *
+ * Test that broken SPDX license expressions and unknown licenses are flagged.
+ */
+static void
+test_validator_licenses (void)
+{
+	const gchar *XML_TMPL = "<component>\n"
+				"  <id>org.example.Test</id>\n"
+				"  <name>Test</name>\n"
+				"  <summary>Just a unittest.</summary>\n"
+				"  <%s>%s</%s>\n"
+				"</component>\n";
+	const gchar *license_issue_tags[] = { "spdx-expression-invalid",
+					      "spdx-license-unknown",
+					      "metadata-license-invalid",
+					      "metadata-license-too-complex" };
+
+	const struct {
+		const gchar *tag_name;
+		const gchar *license;
+		const gchar *expected_tag;
+	} test_cases[] = {
+		/* well-formed expressions must not be flagged */
+		{ "project_license",  "MIT",					       NULL			      },
+		{ "project_license",  "GPL-2.0-only OR LicenseRef-KDE-Accepted-GPL",   NULL			      },
+		{ "project_license",  "MIT AND (Zlib OR GFDL-1.3-no-invariants-only)", NULL			      },
+		{ "project_license",  "GPL-3.0-or-later WITH GCC-exception-3.1",       NULL			      },
+		{ "project_license",  "LicenseRef-free=https://example.com/l.html",    NULL			      },
+		{ "metadata_license", "FSFAP",					       NULL			      },
+		{ "metadata_license", "MIT AND CC0-1.0",			       NULL			      },
+		{ "metadata_license", "GPL-2.0+ OR GFDL-1.3-only",		       NULL			      },
+
+		/* surrounding whitespace is ignored */
+		{ "project_license",  "\n    MIT\n  ",				       NULL			      },
+		{ "metadata_license", "\n\tCC0-1.0\n  ",			       NULL			      },
+
+		/* known licenses, but the expression is broken */
+		{ "project_license",  "MIT BSD-3-Clause",			       "spdx-expression-invalid"      },
+		{ "project_license",  "MIT OR",					       "spdx-expression-invalid"      },
+		{ "project_license",  "(MIT",					       "spdx-expression-invalid"      },
+		{ "project_license",  "MIT WITH GPL-3.0-only",			       "spdx-expression-invalid"      },
+		{ "project_license",  "GCC-exception-3.1",			       "spdx-expression-invalid"      },
+		{ "metadata_license", "MIT CC0-1.0",				       "spdx-expression-invalid"      },
+		{ "metadata_license", "MIT AND",				       "spdx-expression-invalid"      },
+
+		/* unknown licenses have their own tag */
+		{ "project_license",  "MIT OR foo",				       "spdx-license-unknown"	      },
+		{ "project_license",  "XMIT",					       "spdx-license-unknown"	      },
+		{ "metadata_license", "MIT OR foo",				       "metadata-license-invalid"     },
+		{ "metadata_license", "foo",					       "metadata-license-invalid"     },
+		{ "metadata_license", "GPL-3.0-only",				       "metadata-license-invalid"     },
+		{ "metadata_license", "(MIT",					       "metadata-license-too-complex" },
+	};
+
+	for (guint i = 0; i < G_N_ELEMENTS (test_cases); i++) {
+		g_autoptr(AsValidator) validator = as_validator_new ();
+		g_autoptr(GList) issues = NULL;
+		g_autofree gchar *sample_xml = NULL;
+
+		g_test_message ("%s: %s", test_cases[i].tag_name, test_cases[i].license);
+		sample_xml = g_strdup_printf (XML_TMPL,
+					      test_cases[i].tag_name,
+					      test_cases[i].license,
+					      test_cases[i].tag_name);
+		as_validator_validate_data (validator, sample_xml);
+		issues = as_validator_get_issues (validator);
+
+		for (guint j = 0; j < G_N_ELEMENTS (license_issue_tags); j++) {
+			gboolean expected = g_strcmp0 (license_issue_tags[j],
+						       test_cases[i].expected_tag) == 0;
+			g_assert_cmpint (_astest_issues_contain_tag (issues, license_issue_tags[j]),
+					 ==,
+					 expected);
+		}
+	}
+}
+
+/**
  * test_validator_references:
  *
  * Test that valid references are accepted, and malformed DOIs and
@@ -739,6 +818,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/AppStream/Validate/Overrides", test_validator_overrides);
 	g_test_add_func ("/AppStream/Validate/IconFormat", test_validator_icon_format);
 	g_test_add_func ("/AppStream/Validate/ExternIds", test_validator_extern_ids);
+	g_test_add_func ("/AppStream/Validate/Licenses", test_validator_licenses);
 	g_test_add_func ("/AppStream/Validate/ComponentIdChars", test_validator_cid_chars);
 	g_test_add_func ("/AppStream/Validate/References", test_validator_references);
 
