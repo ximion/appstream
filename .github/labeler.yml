@@ -1,12 +1,9 @@
 
 core:
-- all:
-  - changed-files:
-    - any-glob-to-any-file: src/**
-    - all-globs-to-all-files: '!src/as-validator*'
-- any:
-  - changed-files:
-    - any-glob-to-any-file: data/**
+- changed-files:
+  - any-glob-to-any-file:
+    - src/**/!(as-validator*)
+    - data/**
 
 specification:
 - changed-files:
