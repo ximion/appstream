@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2017-2024 Matthias Klumpp <matthias@tenstral.net>
+ * Copyright (C) 2017-2026 Matthias Klumpp <matthias@tenstral.net>
  *
  * Licensed under the GNU Lesser General Public License Version 2.1
  *
@@ -23,6 +23,8 @@
 #include <config.h>
 #include <glib/gi18n-lib.h>
 #include <glib.h>
+
+#include "as-utils-private.h"
 
 /**
  * SECTION:as-launchable
@@ -185,14 +187,22 @@ as_launchable_get_entries (AsLaunchable *launch)
  * @launch: a #AsLaunchable instance.
  *
  * Add a new launchable entry.
+ * If an identical entry already exists, it is not added again.
+ *
+ * Returns: %TRUE if the entry was added, %FALSE if it already existed. (Since 1.2.4)
  *
  * Since: 0.11.0
  */
-void
+gboolean
 as_launchable_add_entry (AsLaunchable *launch, const gchar *entry)
 {
 	AsLaunchablePrivate *priv = GET_PRIVATE (launch);
+
+	/* duplicates are not allowed, and confuse code that processes each entry only once */
+	if (as_ptr_array_find_string (priv->entries, entry) != NULL)
+		return FALSE;
 	g_ptr_array_add (priv->entries, g_strdup (entry));
+	return TRUE;
 }
 
 /**

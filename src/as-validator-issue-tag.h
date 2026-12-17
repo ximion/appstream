@@ -701,6 +701,13 @@ static AsValidatorIssueTag as_validator_issue_tag_list[] =  {
 	  N_("This `launchable` tag has an unknown type and can not be used."),
 	},
 
+	{ "launchable-duplicated",
+	  AS_ISSUE_SEVERITY_WARNING,
+	  /* TRANSLATORS: Please do not translate AppStream tag and property names (in backticks). */
+	  N_("This `launchable` entry was already defined for this component. "
+	     "Duplicate entries are not allowed and usually added by mistake."),
+	},
+
 	{ "bundle-unknown-type",
 	  AS_ISSUE_SEVERITY_ERROR,
 	  /* TRANSLATORS: Please do not translate AppStream tag and property names (in backticks). */

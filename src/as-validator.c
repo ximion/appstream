@@ -3264,6 +3264,7 @@ as_validator_validate_component_node (AsValidator *validator, AsContext *ctx, xm
 	g_autofree gchar *cpttype = NULL;
 	g_autoptr(GHashTable) found_tags = NULL;
 	g_autoptr(GHashTable) known_relation_items = NULL;
+	g_autoptr(GHashTable) known_launchables = NULL;
 	g_autofree gchar *date_eol_str = NULL;
 	guint64 known_url_kinds = 0;
 	gboolean is_merge_cpt = FALSE;
@@ -3274,6 +3275,7 @@ as_validator_validate_component_node (AsValidator *validator, AsContext *ctx, xm
 	/* hash tables for finding duplicates */
 	found_tags = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	known_relation_items = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+	known_launchables = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
 	mode = as_context_get_style (ctx);
 
@@ -3629,12 +3631,25 @@ as_validator_validate_component_node (AsValidator *validator, AsContext *ctx, xm
 			g_autofree gchar *prop = as_validator_check_type_property (validator,
 										   cpt,
 										   iter);
-			if (as_launchable_kind_from_string (prop) == AS_LAUNCHABLE_KIND_UNKNOWN)
+			if (as_launchable_kind_from_string (prop) == AS_LAUNCHABLE_KIND_UNKNOWN) {
 				as_validator_add_issue (validator,
 							iter,
 							"launchable-unknown-type",
 							"%s",
 							prop);
+			} else if (node_content != NULL) {
+				/* check for the same entry being listed more than once */
+				g_autofree gchar *launch_key = g_strconcat (prop,
+									   ":",
+									   node_content,
+									   NULL);
+				if (!g_hash_table_add (known_launchables, g_steal_pointer (&launch_key)))
+					as_validator_add_issue (validator,
+								iter,
+								"launchable-duplicated",
+								"%s",
+								node_content);
+			}
 
 		} else if (g_strcmp0 (node_name, "extends") == 0) {
 			/* check for circular extends */

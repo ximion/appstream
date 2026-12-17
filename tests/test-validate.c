@@ -288,6 +288,10 @@ test_validator_manyerrors_desktopapp (void)
 		 "release-type-invalid", "unstable",
 		 57, AS_ISSUE_SEVERITY_WARNING,
 		 },
+		{
+		 "launchable-duplicated", "https://example.org/launch",
+		 62, AS_ISSUE_SEVERITY_WARNING,
+		 },
 
 		{ NULL, NULL, 0, AS_ISSUE_SEVERITY_UNKNOWN }
 	};

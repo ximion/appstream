@@ -1552,6 +1552,9 @@ test_xml_write_launchable (void)
 
 	as_launchable_add_entry (launch, "org.example.Test.desktop");
 	as_launchable_add_entry (launch, "kde4-kool.desktop");
+	/* duplicates must be ignored */
+	as_launchable_add_entry (launch, "org.example.Test.desktop");
+	g_assert_cmpint (as_launchable_get_entries (launch)->len, ==, 2);
 
 	as_component_add_launchable (cpt, launch);
 

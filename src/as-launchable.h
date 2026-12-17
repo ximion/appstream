@@ -1,6 +1,6 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*-
  *
- * Copyright (C) 2017-2024 Matthias Klumpp <matthias@tenstral.net>
+ * Copyright (C) 2017-2026 Matthias Klumpp <matthias@tenstral.net>
  *
  * Licensed under the GNU Lesser General Public License Version 2.1
  *
@@ -73,7 +73,7 @@ void		 as_launchable_set_kind (AsLaunchable	 *launch,
 					 AsLaunchableKind kind);
 
 GPtrArray	*as_launchable_get_entries (AsLaunchable *launch);
-void		 as_launchable_add_entry (AsLaunchable *launch,
+gboolean	 as_launchable_add_entry (AsLaunchable *launch,
 					  const gchar  *entry);
 
 G_END_DECLS
