@@ -37,8 +37,8 @@ msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-12-18 12:27+0100\n"
-"PO-Revision-Date: 2026-12-12 10:51+0000\n"
-"Last-Translator: ssantos <ssantos@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-18 18:04+0000\n"
+"Last-Translator: Américo Monteiro <a-monteiro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/appstream/translations/pt/>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
@@ -2497,7 +2497,7 @@ msgstr "Esta marcação `launchable` tem um tipo desconhecido e não pode ser us
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
 msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
-msgstr ""
+msgstr "Esta entrada `launchable` (de lançamento) já está definida para este componente. Entradas duplicadas não são permitidas e geralmente adicionadas por engano."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:714
@@ -2796,7 +2796,7 @@ msgstr "O problema está marcado na vulnerabilidade de segurança com um s CVE, 
 
 #: src/as-validator-issue-tag.h:1095
 msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
-msgstr ""
+msgstr "A emissão está etiquetada como vulnerabilidade de segurança com um identificador GCVE, mas o seu valor não é um identificador `GCVE-<GNA-ID>-<GNA-VALUE>` válido. O GNA-ID tem de ser um número sem zeros iniciais. O GNA-VALUE só pode conter letras, dígitos e qualquer um de `-._+`, e tem de começar e acabar com uma letra ou dígito. O identificador inteiro não pode ser maior que 100 caracteres. OS identificadores para CVEs existentes têm de ter o formato `GCVE-0-<YEAR>-<UNIQUE-ID>`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:1104
