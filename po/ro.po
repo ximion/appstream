@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
-"POT-Creation-Date: 2026-11-10 20:12+0100\n"
+"POT-Creation-Date: 2026-12-18 10:44+0100\n"
 "PO-Revision-Date: 2026-11-11 09:51+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/appstream/translations/ro/>\n"
@@ -36,7 +36,7 @@ msgstr "AppStream este o specificație de metadate care permite componentelor so
 msgid "The <em>appstreamcli</em> command-line tool allows to read, write, and transform AppStream XML or YAML metadata as well as to validate it for compliance with the specification. It also provides easy access to the system metadata pool, for example to query for software that provides a specific Mediatype handler or for installing software by its component identifier."
 msgstr "Instrumentul de linie de comandă <em>appstreamcli</em> permite citirea, scrierea și transformarea metadatelor AppStream XML sau YAML, precum și validarea acestora pentru a asigura conformitatea cu specificațiile. De asemenea, acesta oferă acces ușor la fondul de metadate al sistemului, de exemplu pentru a solicita software care furnizează un anumit gestionar de tip media sau pentru a instala software prin identificatorul său de componentă."
 
-#: src/as-cache.c:1010
+#: src/as-cache.c:1085
 #, c-format
 msgid "Cache location '%s' is not writable."
 msgstr "Locația cache „%s” nu este inscriptibilă."
@@ -1393,29 +1393,29 @@ msgstr "Microsoft Windows"
 #. provide a list of words in your language that people are likely
 #. to include in a search but that should normally be ignored in
 #. the search.
-#: src/as-pool.c:102
+#: src/as-pool.c:113
 msgid "app;application;package;program;programme;suite;tool"
 msgstr "app;aplicație;pachet;program;program-emisiune;suită;instrument"
 
-#: src/as-pool.c:1237
+#: src/as-pool.c:1374
 msgid "Metadata files have errors:"
 msgstr "Fișierele de metadate conțin erori:"
 
-#: src/as-pool.c:2565
+#: src/as-pool.c:2985
 msgid "Group"
 msgstr "Grup"
 
-#: src/as-pool.c:2620
+#: src/as-pool.c:3040
 msgid "Iconsets"
 msgstr "Seturi de pictograme"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2668
+#: src/as-pool.c:3088
 msgid "Data from locally installed software"
 msgstr "Date din software-ul instalat local"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2671
+#: src/as-pool.c:3091
 msgid "Software catalog data"
 msgstr "Date din catalogul de software"
 
@@ -2463,456 +2463,461 @@ msgstr "Această etichetă „launchable” are un tip necunoscut și nu poate f
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
+msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
+msgstr ""
+
+#. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
+#: src/as-validator-issue-tag.h:714
 msgid "This `bundle` tag has an unknown type and can not be used."
 msgstr "Această etichetă „bundle” are un tip necunoscut și nu poate fi utilizată."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:713
+#: src/as-validator-issue-tag.h:720
 msgid "The `update_contact` tag should not be included in catalog AppStream XML."
 msgstr "Eticheta „update_contact” nu ar trebui să fie inclusă în catalogul XML AppStream."
 
-#: src/as-validator-issue-tag.h:718
+#: src/as-validator-issue-tag.h:725
 msgid "This tag is a GNOME-specific extension to AppStream and not part of the official specification. Do not expect it to work in all implementations and in all software centers."
 msgstr "Această etichetă este o extensie specifică GNOME pentru AppStream și nu face parte din specificația oficială. Nu vă așteptați să funcționeze în toate implementările și în toate centrele software."
 
-#: src/as-validator-issue-tag.h:724
+#: src/as-validator-issue-tag.h:731
 msgid "Found invalid tag. Non-standard tags should be prefixed with `x-`. AppStream also provides the <custom/> tag to add arbitrary custom data to metainfo files. This tag is read by AppStream libraries and may be useful instead of defining new custom toplevel or `x-`-prefixed tags if you just want to add custom data to a metainfo file."
 msgstr "A fost găsită o etichetă nevalidă. Etichetele care nu sunt standard trebuie prefixate cu „x-”. AppStream oferă, de asemenea, eticheta <custom/> pentru a adăuga date personalizate arbitrare la fișierele de meta-informații. Această etichetă este citită de bibliotecile AppStream și poate fi utilă în locul definirii unor noi etichete personalizate de nivel superior sau cu prefixul „x-” dacă doriți doar să adăugați date personalizate la un fișier de meta-informații."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:732
+#: src/as-validator-issue-tag.h:739
 msgid "The essential tag `metadata_license` is missing. A license for the metadata itself always has to be defined."
 msgstr "Eticheta esențială „metadata_license” lipsește. O licență pentru metadatele în sine trebuie întotdeauna să fie definită."
 
-#: src/as-validator-issue-tag.h:737
+#: src/as-validator-issue-tag.h:744
 msgid "The component is missing a long description. Components of this type must have a long description."
 msgstr "Componentei îi lipsește o descriere lungă. Componentele de acest tip trebuie să aibă o descriere lungă."
 
-#: src/as-validator-issue-tag.h:742
+#: src/as-validator-issue-tag.h:749
 msgid "It would be useful to add a long description to this font to present it better to users."
 msgstr "Ar fi util să adăugați o descriere lungă la acest font pentru a-l prezenta mai bine utilizatorilor."
 
-#: src/as-validator-issue-tag.h:747
+#: src/as-validator-issue-tag.h:754
 msgid "It is recommended to add a long description to this component to present it better to users."
 msgstr "Este recomandat să adăugați o descriere lungă la această componentă pentru a o prezenta mai bine utilizatorilor."
 
-#: src/as-validator-issue-tag.h:752
+#: src/as-validator-issue-tag.h:759
 msgid "This generic component is missing a long description. It may be useful to add one."
 msgstr "Acestei componente generice îi lipsește o descriere lungă. Poate fi util să adăugați una."
 
-#: src/as-validator-issue-tag.h:757
+#: src/as-validator-issue-tag.h:764
 msgid "The component is missing an untranslated long description, but has a translated one for the English locale. You need to provide a locale-less description in English as translation template."
 msgstr "Componentei îi lipsește o descriere lungă netradusă, dar are una tradusă pentru limba engleză. Trebuie să furnizați o descriere fără cod de limbă în limba engleză ca șablon de traducere."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:764
+#: src/as-validator-issue-tag.h:771
 msgid "This `desktop-application` component is missing a `desktop-id` launchable tag. This means that this application can not be launched and has no association with its desktop-entry file. It also means no icon data or category information from the desktop-entry file will be available, which will result in this application being ignored entirely."
 msgstr "Acestei componente „desktop-application” îi lipsește eticheta de lansare „desktop-id”. Aceasta înseamnă că această aplicație nu poate fi lansată și nu are nicio asociere cu fișierul său de birou «*.desktop». De asemenea, aceasta înseamnă că nu vor fi disponibile date despre pictograme sau informații despre categorii din fișierul «*.desktop», ceea ce va duce la ignorarea completă a acestei aplicații."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:773
+#: src/as-validator-issue-tag.h:780
 msgid "This `desktop-application` component has no `desktop-id` launchable tag, however it contains all the necessary information to display the application. The omission of the launchable entry means that this application can not be launched directly from installers or software centers. If this is intended, this information can be ignored, otherwise it is strongly recommended to add a launchable tag as well."
 msgstr "Această componentă „desktop-application” nu are eticheta de lansare „desktop-id”, însă conține toate informațiile necesare pentru afișarea aplicației. Omisiunea intrării de lansare înseamnă că această aplicație nu poate fi lansată direct din programele de instalare sau din centrele de software. Dacă acest lucru este intenționat, această informație poate fi ignorată, în caz contrar se recomandă insistent adăugarea unei etichete de lansare."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:783
+#: src/as-validator-issue-tag.h:790
 msgid "Type `console-application` component, but no information about binaries in $PATH was provided via a `provides/binary` tag."
 msgstr "Componentă de tip „console-application”, dar nu a fost furnizată nicio informație despre binarele din $PATH prin intermediul unei etichete „provides/binary”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:789
+#: src/as-validator-issue-tag.h:796
 msgid "This `web-application` component is missing a `launchable` tag of type `url`."
 msgstr "Acestei componente „web-application” îi lipsește o etichetă „launchable” de tipul „url”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:795
+#: src/as-validator-issue-tag.h:802
 msgid "This `web-application` component is missing a `icon` tag to specify a valid icon."
 msgstr "Acestei componente „web-application” îi lipsește o etichetă „icon” pentru a specifica o pictogramă validă."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:801
+#: src/as-validator-issue-tag.h:808
 msgid "This `web-application` component is missing categorizations. A `categories` block is likely missing."
 msgstr "Acestei componente „web-application” îi lipsesc categoriile. Un bloc „categories” probabil că lipsește."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:807
+#: src/as-validator-issue-tag.h:814
 msgid "Type `font` component, but no font information was provided via a `provides/font` tag."
 msgstr "Componentă de tip „font”, dar nicio informație de font nu a fost furnizată via unei etichete „provides/font”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:813
+#: src/as-validator-issue-tag.h:820
 msgid "Type `driver` component, but no modalias information was provided via a `provides/modalias` tag."
 msgstr "Componentă de tip „driver”, dar nicio informație de alias de mod nu a fost furnizată via unei etichete „provides/modalias”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:819
+#: src/as-validator-issue-tag.h:826
 msgid "An `extends` tag is specified, but the component is not of type `addon`, `localization` or `repository`."
 msgstr "O etichetă „extends” este specificată, dar componenta nu este de tipul „addon”, „localization” sau „repository”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:825
+#: src/as-validator-issue-tag.h:832
 msgid "The component is an addon, but no `extends` tag was specified."
 msgstr "Componenta este un supliment, dar nu s-a specificat nicio etichetă „extends”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:831
+#: src/as-validator-issue-tag.h:838
 msgid "This `localization` component is missing an `extends` tag, to specify the components it adds localization to."
 msgstr "Acestei componente „localization” îi lipsește o etichetă „extends”, pentru a specifica componentele la care adaugă localizare."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:837
+#: src/as-validator-issue-tag.h:844
 msgid "This `localization` component does not define any languages this localization is for."
 msgstr "Această componentă „localization” nu definește nicio limbă pentru care această localizare este destinată."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:843
+#: src/as-validator-issue-tag.h:850
 msgid "This `service` component is missing a `launchable` tag of type `service`."
 msgstr "Acestei componente „service” îi lipsește o etichetă „launchable” de tipul „service”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:849
+#: src/as-validator-issue-tag.h:856
 msgid "Suggestions of any type other than `upstream` are not allowed in metainfo files."
 msgstr "Sugestiile de orice tip altele decât „upstream” nu sunt permise în fișiere de meta-informații."
 
-#: src/as-validator-issue-tag.h:854
+#: src/as-validator-issue-tag.h:861
 msgid "The category name is not valid. Refer to the XDG Menu Specification for a list of valid category names."
 msgstr "Numele categoriei nu este valid. Consultați specificațiile meniului XDG pentru o listă a categoriilor valide."
 
-#: src/as-validator-issue-tag.h:859
+#: src/as-validator-issue-tag.h:866
 msgid "All categories for this component have been ignored, either because they were invalid or because they are of low quality (e.g. custom 'X-' prefixed or toolkit ones like 'GTK' or 'Qt'). Please fix your category names, or add more categories."
 msgstr "Toate categoriile pentru această componentă au fost ignorate, fie pentru că nu erau valide, fie pentru că sunt de calitate slabă (de exemplu, categoriile personalizate cu prefixul „X-” sau cele cu seturi de instrumente precum „GTK” sau „Qt”). Vă rugăm să vă corectați numele categoriilor sau să adăugați mai multe categorii."
 
-#: src/as-validator-issue-tag.h:865
+#: src/as-validator-issue-tag.h:872
 msgid "This component is in no valid categories, even though it should be. Please check its metainfo file and desktop-entry file."
 msgstr "Această componentă nu se află în nicio categorie validă, deși ar trebui să fie. Vă rugăm să verificați fișierul de meta-informații și fișierul de birou «*.desktop»."
 
-#: src/as-validator-issue-tag.h:870
+#: src/as-validator-issue-tag.h:877
 msgid "The screenshot caption is too long (should be <= 100 characters)"
 msgstr "Legenda capturii de ecran este prea lungă (ar trebui să fie <= 100 de caractere)"
 
-#: src/as-validator-issue-tag.h:875
+#: src/as-validator-issue-tag.h:882
 msgid "Unable to read file."
 msgstr "Nu se poate citi fișierul."
 
-#: src/as-validator-issue-tag.h:880
+#: src/as-validator-issue-tag.h:887
 msgid "The XML of this file is malformed."
 msgstr "XML-ul acestui fișier are un format greșit."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:886
+#: src/as-validator-issue-tag.h:893
 msgid "Invalid tag found in catalog metadata. Only `component` tags are permitted."
 msgstr "Etichetă nevalidă găsită în metadatele catalogului. Numai etichetele „component” sunt permise."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:892
+#: src/as-validator-issue-tag.h:899
 msgid "The metainfo file uses an ancient version of the AppStream specification, which can not be validated. Please migrate it to version 0.6 (or higher). Modern files use the `component` root tag and include many other differences, so check for changes carefully when modernizing the data."
 msgstr "Fișierul de meta-informații utilizează o versiune veche a specificației AppStream, care nu poate fi validată. Vă rugăm să-l migrați la versiunea 0.6 (sau superioară). Fișierele moderne utilizează eticheta rădăcină „component” și includ multe alte diferențe, deci verificați cu atenție modificările atunci când modernizați datele."
 
-#: src/as-validator-issue-tag.h:898
+#: src/as-validator-issue-tag.h:905
 msgid "This XML document has an unknown root tag. Maybe this file is not a metainfo document?"
 msgstr "Acest document XML are o etichetă rădăcină necunoscută. Poate că acest fișier nu este un document de meta-informații?"
 
-#: src/as-validator-issue-tag.h:903
+#: src/as-validator-issue-tag.h:910
 msgid "The metainfo filename does not match the component ID."
 msgstr "Numele fișierului de metainfo nu coincide cu ID-ul componentei."
 
-#: src/as-validator-issue-tag.h:908
+#: src/as-validator-issue-tag.h:915
 msgid "Unable to load the desktop-entry file associated with this component."
 msgstr "Nu a fost posibilă încărcarea fișierului de birou «*.desktop» asociat cu această componentă."
 
-#: src/as-validator-issue-tag.h:913
+#: src/as-validator-issue-tag.h:920
 msgid "This component metadata refers to a non-existing .desktop file."
 msgstr "Metadatele acestei componente se referă la un fișier «*.desktop» inexistent."
 
-#: src/as-validator-issue-tag.h:918
+#: src/as-validator-issue-tag.h:925
 msgid "A category defined in the desktop-entry file is not valid. Refer to the XDG Menu Specification for a list of valid categories."
 msgstr "O categorie definită în fișierul de birou «*.desktop» nu este validă. Consultați specificațiile meniului XDG pentru o listă a categoriilor valide."
 
-#: src/as-validator-issue-tag.h:923
+#: src/as-validator-issue-tag.h:930
 msgid "Error while reading some data from the desktop-entry file."
 msgstr "Eroare la citirea unor date din fișierul de birou «*.desktop»."
 
-#: src/as-validator-issue-tag.h:928
+#: src/as-validator-issue-tag.h:935
 msgid "The value of this desktop-entry field contains invalid or non-printable UTF-8 characters, which can not be displayed properly."
 msgstr "Valoarea acestui câmp de intrare de birou (desktop) conține caractere UTF-8 nevalide sau neimprimabile, care nu pot fi afișate corect."
 
-#: src/as-validator-issue-tag.h:933
+#: src/as-validator-issue-tag.h:940
 msgid "The locale of this localized desktop-entry key is not a valid POSIX locale name, so the key was ignored. Locales should look like `de`, `pt_BR` or `sr@latin`, as described in the Desktop Entry Specification."
 msgstr "Codul regional al acestei chei traduse din fișierul .desktop nu este un nume valid de limbă POSIX, prin urmare cheia a fost ignorată. Codurile regionale ar trebui să arate precum „de”, „pt_BR” sau „sr@latin”, așa cum este descris în specificația „Desktop Entry”."
 
-#: src/as-validator-issue-tag.h:939
+#: src/as-validator-issue-tag.h:946
 msgid "This desktop-entry field value is quoted, which is likely unintentional."
 msgstr "Această valoare a câmpului de intrare de birou (desktop) este scrisă între ghilimele, ceea ce este probabil neintenționat."
 
-#: src/as-validator-issue-tag.h:944
+#: src/as-validator-issue-tag.h:951
 msgid "This desktop-entry file has the 'Hidden' property set. This is wrong for vendor-installed .desktop files, and nullifies all effects this .desktop file has (including MIME associations), which most certainly is not intentional."
 msgstr "Acest fișier de birou «*.desktop» are proprietatea „Hidden” definită. Acest lucru este greșit pentru fișierele «*.desktop» instalate de distribuitor și anulează toate efectele pe care le are acest fișier «*.desktop» (inclusiv asocierile MIME), ceea ce cu siguranță nu este intenționat."
 
-#: src/as-validator-issue-tag.h:950
+#: src/as-validator-issue-tag.h:957
 msgid "This desktop-entry file has the 'OnlyShowIn' property set with an empty value. This might not be intended, as this will hide the application from all desktops. If you do want to hide the application from all desktops, using 'NoDisplay=true' is more explicit."
 msgstr "Acest fișier de birou «*.desktop» are proprietatea „OnlyShowIn” definită cu o valoare goală. Acest lucru ar putea să nu fie intenționat, deoarece va ascunde aplicația de pe toate birourile. Dacă doriți să ascundeți aplicația de pe toate birourile, utilizarea „NoDisplay=true” este mai explicită."
 
-#: src/as-validator-issue-tag.h:956
+#: src/as-validator-issue-tag.h:963
 msgid "No AppStream metadata was found in this directory or directory tree."
 msgstr "Nu au fost găsite metadate AppStream în acest director sau în arborele de directoare."
 
 #. pedantic because not everything which has metadata is an application
-#: src/as-validator-issue-tag.h:961
+#: src/as-validator-issue-tag.h:968
 msgid "No XDG applications directory found."
 msgstr "Nu s-a găsit directorul de aplicații XDG."
 
-#: src/as-validator-issue-tag.h:966
+#: src/as-validator-issue-tag.h:973
 msgid "The metainfo file is stored in a legacy path. Please place it in `/usr/share/metainfo/`."
 msgstr "Fișierul de meta-informații este stocat într-o rută învechită. Vă rugăm să-l plasați în „/usr/share/metainfo/”."
 
-#: src/as-validator-issue-tag.h:971
+#: src/as-validator-issue-tag.h:978
 msgid "The metainfo file specifies multiple components. This is not allowed."
 msgstr "Fișierul de meta-informații specifică mai multe componente. Acest lucru nu este permis."
 
-#: src/as-validator-issue-tag.h:976
+#: src/as-validator-issue-tag.h:983
 msgid "The releases are not sorted in a latest to oldest version order. This is required as some tools will assume that the latest version is always at the top. Sorting releases also increases overall readability of the metainfo file."
 msgstr "Versiunile nu sunt sortate în ordinea de la cea mai recentă la cea mai veche versiune. Acest lucru este necesar, deoarece unele instrumente presupun că cea mai recentă versiune este întotdeauna în partea de sus. Sortarea versiunilor crește, de asemenea, ușurința de citire a fișierului de meta-informații."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
-#: src/as-validator-issue-tag.h:984
+#: src/as-validator-issue-tag.h:991
 msgid "The type of the releases block is invalid. It needs to either `embedded` (the default) or `external`."
 msgstr "Tipul blocului de versiuni nu este valid. Acesta trebuie să fie „embedded” (implicit) sau „external”."
 
-#: src/as-validator-issue-tag.h:989
+#: src/as-validator-issue-tag.h:996
 msgid "The URL to an external release metadata file is insecure. This is not allowed, please use HTTPS URLs only."
 msgstr "Adresa URL către un fișier extern de metadate de versiune este nesigură. Acest lucru nu este permis, vă rugăm să utilizați numai adrese URL HTTPS."
 
-#: src/as-validator-issue-tag.h:994
+#: src/as-validator-issue-tag.h:1001
 msgid "Failed to download release metadata."
 msgstr "A eșuat descărcarea metadatelor de versiune."
 
-#: src/as-validator-issue-tag.h:999
+#: src/as-validator-issue-tag.h:1006
 msgid "A local release metadata file was not found. It is strongly recommended to validate this metadata together with the main MetaInfo file."
 msgstr "Nu a fost găsit un fișier de metadate al versiunii local. Se recomandă insistent validarea acestor metadate împreună cu fișierul de meta-informații principal."
 
-#: src/as-validator-issue-tag.h:1005
+#: src/as-validator-issue-tag.h:1012
 msgid "The value set as release urgency is not a known urgency value."
 msgstr "Valoarea stabilită ca urgență de lansare de versiune nu este o valoare de urgență cunoscută."
 
-#: src/as-validator-issue-tag.h:1010
+#: src/as-validator-issue-tag.h:1017
 msgid "The value set as release type is invalid."
 msgstr "Valoarea definită ca tip de lansare de versiune nu este valabilă."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1016
+#: src/as-validator-issue-tag.h:1023
 msgid "The release is missing the `version` property."
 msgstr "Lansării de versiune îi lipsește proprietatea „version”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1022
+#: src/as-validator-issue-tag.h:1029
 msgid "The release entry is missing either the `date` (preferred) or the `timestamp` property."
 msgstr "Intrării de versiune îi lipsește fie proprietatea „date” (preferată), fie proprietatea „timestamp”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1028
+#: src/as-validator-issue-tag.h:1035
 msgid "The release entry is missing the `date` property. Ensure to add it before publishing the snapshot release."
 msgstr "Intrării de versiune îi lipsește proprietatea „date”. Asigurați-vă că o adăugați înainte de publicarea versiunii instantanee (snapshot)."
 
-#: src/as-validator-issue-tag.h:1033
+#: src/as-validator-issue-tag.h:1040
 msgid "The release timestamp is invalid."
 msgstr "Data și ora lansării versiunii nu sunt valide."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1039
+#: src/as-validator-issue-tag.h:1046
 msgid "The release description must be put inside a `description` tag"
 msgstr "Descrierea lansării de versiune trebuie să fie plasată în interiorul unei etichete „description”"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1045
+#: src/as-validator-issue-tag.h:1052
 msgid "The value set as artifact type is invalid. Must be either `source` or `binary`."
 msgstr "Valoarea stabilită ca tip de artefact nu este valabilă. Trebuie să fie „source” sau „binary”."
 
-#: src/as-validator-issue-tag.h:1050
+#: src/as-validator-issue-tag.h:1057
 msgid "The value set as artifact bundle type is invalid."
 msgstr "Valoarea stabilită ca tip de pachet de artefacte nu este valabilă."
 
-#: src/as-validator-issue-tag.h:1055
+#: src/as-validator-issue-tag.h:1062
 msgid "The platform triplet for this release is invalid. It must be in the form of `architecture-oskernel-osenv` - refer to the AppStream documentation or information on normalized GNU triplets for more information and valid fields."
 msgstr "Tripletul platformei pentru această versiune nu este valid. Trebuie să fie sub forma „architecture-oskernel-osenv” - consultați documentația AppStream sau informațiile privind tripletele GNU normalizate pentru mai multe informații și câmpuri valide."
 
-#: src/as-validator-issue-tag.h:1062
+#: src/as-validator-issue-tag.h:1069
 msgid "The selected checksumming algorithm is unsupported or unknown."
 msgstr "Algoritmul selectat pentru suma de control nu este acceptat sau este necunoscut."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1068
+#: src/as-validator-issue-tag.h:1075
 msgid "The size type is unknown. Must be `download` or `installed`."
 msgstr "Tipul de dimensiune este necunoscut. Trebuie să fie „download” sau „installed\"."
 
-#: src/as-validator-issue-tag.h:1073
+#: src/as-validator-issue-tag.h:1080
 msgid "The artifact filename must be a file basename, not a (relative or absolute) path."
 msgstr "Numele fișierului artefactului trebuie să fie un nume de bază de fișier, nu o rută (relativă sau absolută)."
 
-#: src/as-validator-issue-tag.h:1078
+#: src/as-validator-issue-tag.h:1085
 msgid "The value set as release issue type is invalid."
 msgstr "Valoarea stabilită ca tip de problemă de lansare de versiune nu este valabilă."
 
-#: src/as-validator-issue-tag.h:1083
+#: src/as-validator-issue-tag.h:1090
 msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
 msgstr "Problema este etichetată ca vulnerabilitate de securitate cu un număr CVE, dar valoarea sa nu arată ca un identificator CVE valid."
 
-#: src/as-validator-issue-tag.h:1088
-msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
-msgstr "Problema este etichetată ca vulnerabilitate de securitate cu un identificator GCVE, dar valoarea acestuia nu respectă schema „GCVE-<ID-GNA>-<ANUL>-<ID-UNIC>” a Sistemului global de alocare a codurilor CVE."
+#: src/as-validator-issue-tag.h:1095
+msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
+msgstr ""
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1095
+#: src/as-validator-issue-tag.h:1104
 msgid "This component is missing information about releases. Consider adding a `releases` tag to describe releases and their changes."
 msgstr "Acestei componente îi lipsesc informații despre versiuni. Luați în considerare adăugarea unei etichete „releases” pentru a descrie versiunile și modificările acestora."
 
-#: src/as-validator-issue-tag.h:1100
+#: src/as-validator-issue-tag.h:1109
 msgid "The AppStream specification requires a complete, ISO 8601 date string with at least day-granularity to denote dates. Please ensure the date string is valid."
 msgstr "Specificația AppStream necesită un șir de date ISO 8601 complet, cu cel puțin precizarea zilei pentru a indica datele. Vă rugăm să vă asigurați că șirul de date este valid."
 
-#: src/as-validator-issue-tag.h:1106
+#: src/as-validator-issue-tag.h:1115
 msgid "This component extends, provides, requires or recommends itself, which is certainly not intended and may confuse users or machines dealing with this metadata."
 msgstr "Această componentă, extinde, furnizează, necesită sau se recomandă pe sine, ceea ce cu siguranță nu este intenționat și poate confunda utilizatorii sau mașinile care se vor ocupa de aceste metadate."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1113
+#: src/as-validator-issue-tag.h:1122
 msgid "Licenses for `runtime` components are usually too complex to reflect them in a simple SPDX expression. Consider using a `LicenseRef` and a web URL as value for this component's `project_license`. E.g. `LicenseRef-free=https://example.com/licenses.html`"
 msgstr "Licențele pentru componentele „runtime” sunt de obicei prea complexe pentru a le reflecta într-o simplă expresie SPDX. Luați în considerare utilizarea unei „LicenseRef” și a unei adrese URL web ca valoare pentru „project_license” a acestei componente. De exemplu „LicenseRef-free=https://example.com/licenses.html”"
 
-#: src/as-validator-issue-tag.h:1119
+#: src/as-validator-issue-tag.h:1128
 msgid "Since a `runtime` component consists of multiple other software components, their component-IDs may be listed in a `<provides/>` section for this runtime."
 msgstr "Deoarece o componentă „runtime” este alcătuită din mai multe alte componente software, ID-urile lor de componentă pot fi enumerate într-o secțiune „<provides/>” pentru acest „runtime” (timp de execuție)."
 
-#: src/as-validator-issue-tag.h:1124
+#: src/as-validator-issue-tag.h:1133
 msgid "The type of the item that the component provides is not known to AppStream."
 msgstr "Tipul elementului pe care-l furnizează componenta nu este cunoscut de AppStream."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1130
+#: src/as-validator-issue-tag.h:1139
 msgid "The toplevel `mimetypes` tag is deprecated. Please use `mediatype` tags in a `provides` block instead to indicate that your software provides a media handler for the given types."
 msgstr "Eticheta de nivel superior „mimetypes” este depreciată. Vă rugăm să utilizați în schimb etichetele „mediatype” într-un bloc „provides” pentru a indica faptul că software-ul dumneavoastră oferă un gestionar media pentru tipurile date."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1137
+#: src/as-validator-issue-tag.h:1146
 msgid "This component has no `content_rating` tag to provide age rating information. You can generate the tag data online by answering a few questions at https://hughsie.github.io/oars/"
 msgstr "Această componentă nu are eticheta „content_rating” pentru a furniza informații privind clasificarea în funcție de vârstă. Puteți genera datele etichetei în Internet răspunzând la câteva întrebări la https://hughsie.github.io/oars/"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1144
+#: src/as-validator-issue-tag.h:1153
 msgid "The `type` attribute of this `content_rating` element is missing or empty."
 msgstr "Atributul „type” al acestui element „content_rating” lipsește sau este gol."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1150
+#: src/as-validator-issue-tag.h:1159
 msgid "The `type` attribute of the `content_rating` element has an invalid value."
 msgstr "Atributul „type” al elementului „content_rating” are o valoare nevalidă."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1156
+#: src/as-validator-issue-tag.h:1165
 msgid "The `content_rating` tag can only contain `content_attribute` children."
 msgstr "Eticheta „content_rating” poate conține doar etichete-copil „content_attribute”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1162
+#: src/as-validator-issue-tag.h:1171
 msgid "The `id` attribute of the `content_attribute` element is missing or empty."
 msgstr "Atributul „id” al elementului „content_attribute” lipsește sau este gol."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1168
+#: src/as-validator-issue-tag.h:1177
 msgid "The `id` attribute of the `content_attribute` element has an invalid value."
 msgstr "Atributul „id” al elementului „content_attribute” are o valoare nevalidă."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1174
+#: src/as-validator-issue-tag.h:1183
 msgid "The `content_attribute` tag needs a value."
 msgstr "Eticheta „content_attribute” are nevoie de o valoare."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1180
+#: src/as-validator-issue-tag.h:1189
 msgid "The `content_attribute` tag value is unknown."
 msgstr "Valoarea etichetei „content_attribute” este necunoscută."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1186
+#: src/as-validator-issue-tag.h:1195
 msgid "The `content_attribute` tag value is invalid for the given id."
 msgstr "Valoarea etichetei „content_attribute” nu este validă pentru id-ul dat."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1192
+#: src/as-validator-issue-tag.h:1201
 msgid "A `content_attribute` tag with this ID has already been defined."
 msgstr "O etichetă „content_attribute” cu acest ID a fost deja definită."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1198
+#: src/as-validator-issue-tag.h:1207
 msgid "This `tag` is missing a `namespace` attribute."
 msgstr "Acestei etichete „tag” îi lipsește atributul „namespace”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1204
+#: src/as-validator-issue-tag.h:1213
 msgid "This tag or its namespace contains invalid characters. Only lower-cased ASCII letters, numbers, dots, hyphens and underscores are permitted."
 msgstr "Această etichetă sau spațiul său de nume conține caractere nevalide. Sunt permise numai literele ASCII în minusculă, cifrele, punctele, cratimele și liniuțele de subliniere."
 
-#: src/as-validator-issue-tag.h:1209
+#: src/as-validator-issue-tag.h:1218
 msgid "The type of this color is not valid."
 msgstr "Tipul acestei culori nu este valid."
 
-#: src/as-validator-issue-tag.h:1214
+#: src/as-validator-issue-tag.h:1223
 msgid "The value of this color scheme preference is not valid."
 msgstr "Valoarea acestei preferințe a schemei de culori nu este validă."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1220
+#: src/as-validator-issue-tag.h:1229
 msgid "The name of the color scheme property is wrong. It should be `scheme_preference`."
 msgstr "Numele proprietății schemei de culori este greșit. Ar trebui să fie „scheme_preference”."
 
-#: src/as-validator-issue-tag.h:1225
+#: src/as-validator-issue-tag.h:1234
 msgid "This color is not a valid HTML color code."
 msgstr "Această culoare nu este un cod de culoare HTML valid."
 
-#: src/as-validator-issue-tag.h:1230
+#: src/as-validator-issue-tag.h:1239
 msgid "A color for this type/scheme combination was already set. Colors must be unique per type/scheme."
 msgstr "O culoare pentru această combinație tip/schemă a fost deja definită. Culorile trebuie să fie unice pentru fiecare tip/schemă."
 
-#: src/as-validator-issue-tag.h:1235
+#: src/as-validator-issue-tag.h:1244
 msgid "The given DOI (Digital Object Identifier) for this reference item is not valid."
 msgstr "Identificatorul de obiect digital („Digital Object Identifier”: DOI) dat pentru acest element de referință nu este valabil."
 
-#: src/as-validator-issue-tag.h:1240
+#: src/as-validator-issue-tag.h:1249
 msgid "The value for this citation reference item must be an URL to a CFF (Citation File Format) file."
 msgstr "Valoarea pentru acest element de referință de citare trebuie să fie o adresă URL către un fișier CFF (Citation File Format)."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1246
+#: src/as-validator-issue-tag.h:1255
 msgid "This registry reference item is missing the `name` property to denote the name of the registry it is about."
 msgstr "Acestui element de referință de registru îi lipsește proprietatea „name” pentru a indica numele registrului despre care este vorba."
 
-#: src/as-validator-issue-tag.h:1251
+#: src/as-validator-issue-tag.h:1260
 msgid "The registry for this reference item is unknown. This may be due to a typing error, or the registry needs to be registered with AppStream."
 msgstr "Registrul pentru acest element de referință este necunoscut. Acest lucru se poate datora unei erori de scriere sau registrul trebuie să fie înregistrat cu AppStream."
 
-#: src/as-validator-issue-tag.h:1257
+#: src/as-validator-issue-tag.h:1266
 msgid "The reference item is missing a value."
 msgstr "Elementului de referință îi lipsește o valoare."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1263
+#: src/as-validator-issue-tag.h:1272
 msgid "The `custom` tag can only contain `value` children."
 msgstr "Eticheta „custom” poate conține numai etichete-copil „value”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1269
+#: src/as-validator-issue-tag.h:1278
 msgid "This `custom` tag value is missing a `key` attribute."
 msgstr "Acestei valori a etichetei „custom” îi lipsește atributul „key”."
 
-#: src/as-validator-issue-tag.h:1274
+#: src/as-validator-issue-tag.h:1283
 msgid "A key can only be used once."
 msgstr "O cheie poate fi utilizată o singură dată."
 
-#: src/as-validator-issue-tag.h:1279
+#: src/as-validator-issue-tag.h:1288
 msgid "This custom value is empty."
 msgstr "Această valoare personalizată este goală."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1285
+#: src/as-validator-issue-tag.h:1294
 msgid "A `keywords` tag must not be localized in metainfo files (upstream metadata). Localize the individual keyword entries instead."
 msgstr "O etichetă „keywords” nu trebuie să fie localizată în fișierele de meta-informații (metadate proiectului principal). Localizați în schimb intrările individuale ale cuvintelor cheie."
 
@@ -2950,9 +2955,9 @@ msgstr "Nu este permisă retrogradarea severității etichetei „%s” la una c
 
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted name.
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted names.
-#: src/as-validator.c:897 src/as-validator.c:1673 src/as-validator.c:1849
-#: src/as-validator.c:2070 src/as-validator.c:2735 src/as-validator.c:2757
-#: src/as-validator.c:2882 src/as-validator.c:3206
+#: src/as-validator.c:897 src/as-validator.c:1684 src/as-validator.c:1860
+#: src/as-validator.c:2081 src/as-validator.c:2746 src/as-validator.c:2768
+#: src/as-validator.c:2893 src/as-validator.c:3217
 #, c-format
 msgid "Found: %s - Allowed: %s"
 msgstr "S-a găsit %s - Permis: %s"
@@ -4342,6 +4347,9 @@ msgstr "Ruta de date „%s” nu există sau nu este un director."
 #, c-format
 msgid "Please enter a number from 1 to %i: "
 msgstr "Introduceți un număr de la 1 la %i: "
+
+#~ msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
+#~ msgstr "Problema este etichetată ca vulnerabilitate de securitate cu un identificator GCVE, dar valoarea acestuia nu respectă schema „GCVE-<ID-GNA>-<ANUL>-<ID-UNIC>” a Sistemului global de alocare a codurilor CVE."
 
 #~ msgid "Invalid number of parameters"
 #~ msgstr "Număr de parametri nevalid"

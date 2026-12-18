@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
-"POT-Creation-Date: 2026-11-10 20:12+0100\n"
+"POT-Creation-Date: 2026-12-18 10:44+0100\n"
 "PO-Revision-Date: 2026-11-12 21:51+0000\n"
 "Last-Translator: Martin Srebotnjak <filmsi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/appstream/translations/sl/>\n"
@@ -46,7 +46,7 @@ msgstr "AppStream je specifikacija metapodatkov, ki komponentam programske oprem
 msgid "The <em>appstreamcli</em> command-line tool allows to read, write, and transform AppStream XML or YAML metadata as well as to validate it for compliance with the specification. It also provides easy access to the system metadata pool, for example to query for software that provides a specific Mediatype handler or for installing software by its component identifier."
 msgstr "Orodje ukazne vrstice <em>appstreamcli</em> omogoča branje, pisanje in preoblikovanje metapodatkov AppStream XML ali YAML ter preverjanje skladnosti s specifikacijo. Omogoča tudi preprost dostop do skupine metapodatkov sistema, npr. za poizvedovanje po programski opremi, ki zagotavlja določeno rutino za obravnavo Mediatype, ali za namestitev programske opreme z identifikatorjem komponent."
 
-#: src/as-cache.c:1010
+#: src/as-cache.c:1085
 #, c-format
 msgid "Cache location '%s' is not writable."
 msgstr "Mesto predpomnilnika »%s« ni zapisljivo."
@@ -1403,29 +1403,29 @@ msgstr "Microsoft Windows"
 #. provide a list of words in your language that people are likely
 #. to include in a search but that should normally be ignored in
 #. the search.
-#: src/as-pool.c:102
+#: src/as-pool.c:113
 msgid "app;application;package;program;programme;suite;tool"
 msgstr "app;aplikacija;paket;program;programček;programje;orodje"
 
-#: src/as-pool.c:1237
+#: src/as-pool.c:1374
 msgid "Metadata files have errors:"
 msgstr "V datotekah z metapodatki so napake:"
 
-#: src/as-pool.c:2565
+#: src/as-pool.c:2985
 msgid "Group"
 msgstr "Skupina"
 
-#: src/as-pool.c:2620
+#: src/as-pool.c:3040
 msgid "Iconsets"
 msgstr "Nabori ikon"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2668
+#: src/as-pool.c:3088
 msgid "Data from locally installed software"
 msgstr "Podatki iz krajevno nameščene programske opreme"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2671
+#: src/as-pool.c:3091
 msgid "Software catalog data"
 msgstr "Podatki kataloga programja"
 
@@ -2473,456 +2473,461 @@ msgstr "Ta oznaka »launchable« ima neznano vrsto in je ni mogoče uporabiti."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
+msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
+msgstr ""
+
+#. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
+#: src/as-validator-issue-tag.h:714
 msgid "This `bundle` tag has an unknown type and can not be used."
 msgstr "Ta oznaka »bundle« ima neznano vrsto in je ni mogoče uporabiti."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:713
+#: src/as-validator-issue-tag.h:720
 msgid "The `update_contact` tag should not be included in catalog AppStream XML."
 msgstr "Oznaka »update_contact« ne sme biti vključena v XML kataloga AppStream."
 
-#: src/as-validator-issue-tag.h:718
+#: src/as-validator-issue-tag.h:725
 msgid "This tag is a GNOME-specific extension to AppStream and not part of the official specification. Do not expect it to work in all implementations and in all software centers."
 msgstr "Ta oznaka je razširitev AppStreama, specifična za GNOME, in ni del uradne specifikacije. Ne pričakujte, da bo delovala v vseh izvedbah in v vseh programskih centrih."
 
-#: src/as-validator-issue-tag.h:724
+#: src/as-validator-issue-tag.h:731
 msgid "Found invalid tag. Non-standard tags should be prefixed with `x-`. AppStream also provides the <custom/> tag to add arbitrary custom data to metainfo files. This tag is read by AppStream libraries and may be useful instead of defining new custom toplevel or `x-`-prefixed tags if you just want to add custom data to a metainfo file."
 msgstr "Najdena je neveljavna oznaka. Nestandardne oznake morajo imeti predpono »x-». AppStream ponuja tudi oznako <custom/> za dodajanje poljubnih podatkov po meri v datoteke metainfo. To oznako berejo knjižnice AppStream in je lahko uporabna namesto določanja novih oznak po meri najvišje ravni ali oznak s predpono »x-«, če želite samo dodati podatke po meri v datoteko metainfo."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:732
+#: src/as-validator-issue-tag.h:739
 msgid "The essential tag `metadata_license` is missing. A license for the metadata itself always has to be defined."
 msgstr "Manjka bistvena oznaka »metadata_license«. Dovoljenje za same metapodatke je treba vedno opredeliti."
 
-#: src/as-validator-issue-tag.h:737
+#: src/as-validator-issue-tag.h:744
 msgid "The component is missing a long description. Components of this type must have a long description."
 msgstr "Komponenti manjka dolg opis. Komponente te vrste morajo imeti dolg opis."
 
-#: src/as-validator-issue-tag.h:742
+#: src/as-validator-issue-tag.h:749
 msgid "It would be useful to add a long description to this font to present it better to users."
 msgstr "Koristno bi bilo dodati dolg opis tej pisavi, da bi jo bolje predstavili uporabnikom."
 
-#: src/as-validator-issue-tag.h:747
+#: src/as-validator-issue-tag.h:754
 msgid "It is recommended to add a long description to this component to present it better to users."
 msgstr "Priporočljivo je, da tej komponenti dodate dolg opis, da jo bolje predstavite uporabnikom."
 
-#: src/as-validator-issue-tag.h:752
+#: src/as-validator-issue-tag.h:759
 msgid "This generic component is missing a long description. It may be useful to add one."
 msgstr "Tej generični komponenti manjka dolg opis. Morda bi bilo koristno, da ga dodate."
 
-#: src/as-validator-issue-tag.h:757
+#: src/as-validator-issue-tag.h:764
 msgid "The component is missing an untranslated long description, but has a translated one for the English locale. You need to provide a locale-less description in English as translation template."
 msgstr "Komponenti manjka nepreveden dolg opis, vendar ima prevedeni opis za angleško področno nastavitev. Kot predlogo za prevod morate navesti opis brez angleških področnih nastavitev."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:764
+#: src/as-validator-issue-tag.h:771
 msgid "This `desktop-application` component is missing a `desktop-id` launchable tag. This means that this application can not be launched and has no association with its desktop-entry file. It also means no icon data or category information from the desktop-entry file will be available, which will result in this application being ignored entirely."
 msgstr "Tej komponenti »desktop-application« (namizni program) manjka izvršilna oznaka »desktop-id«. To pomeni, da te programa ni mogoče zagnati in ni povezana z datoteko za vnos v namizje. To tudi pomeni, da ne bodo na voljo nobeni podatki o ikonah ali informacije o kategorijah iz datoteke za vnos na namizju, zaradi česar bo ta program v celoti prezrt."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:773
+#: src/as-validator-issue-tag.h:780
 msgid "This `desktop-application` component has no `desktop-id` launchable tag, however it contains all the necessary information to display the application. The omission of the launchable entry means that this application can not be launched directly from installers or software centers. If this is intended, this information can be ignored, otherwise it is strongly recommended to add a launchable tag as well."
 msgstr "Ta komponenta »desktop-application« (namizni program) nima oznake »desktop-id«, ki bi jo bilo mogoče zagnati, vendar vsebuje vse potrebne informacije za prikaz programa. Opustitev vnosa, ki ga je mogoče zagnati, pomeni, da tega programa ni mogoče zagnati neposredno iz namestitvenih programov ali programskih središč. Če je to namerno, lahko te informacije prezrete, sicer je zelo priporočljivo, da dodate tudi oznako, ki jo je mogoče zagnati."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:783
+#: src/as-validator-issue-tag.h:790
 msgid "Type `console-application` component, but no information about binaries in $PATH was provided via a `provides/binary` tag."
 msgstr "Komponenta je vrste »console-application«, vendar z oznako »provides/binary« ni bilo podanih nobenih informacij o dvojiških datotekah v $PATH."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:789
+#: src/as-validator-issue-tag.h:796
 msgid "This `web-application` component is missing a `launchable` tag of type `url`."
 msgstr "V tej komponenti »web-application« manjka oznaka »launchable« vrste »url«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:795
+#: src/as-validator-issue-tag.h:802
 msgid "This `web-application` component is missing a `icon` tag to specify a valid icon."
 msgstr "Tej komponenti »web-application« manjka oznaka »icon«, ki bi določila veljavno ikono."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:801
+#: src/as-validator-issue-tag.h:808
 msgid "This `web-application` component is missing categorizations. A `categories` block is likely missing."
 msgstr "V tej komponenti »web-application« manjkajo kategorizacije. Verjetno manjka blok »categories«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:807
+#: src/as-validator-issue-tag.h:814
 msgid "Type `font` component, but no font information was provided via a `provides/font` tag."
 msgstr "Vnesite komponento »font«, vendar z oznako »provides/font« ni bilo podanih nobenih podatkov o pisavi."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:813
+#: src/as-validator-issue-tag.h:820
 msgid "Type `driver` component, but no modalias information was provided via a `provides/modalias` tag."
 msgstr "Komponenta vrste »driver«, vendar informacije o modaliasih niso bile zagotovljene prek oznake »provides/modalias«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:819
+#: src/as-validator-issue-tag.h:826
 msgid "An `extends` tag is specified, but the component is not of type `addon`, `localization` or `repository`."
 msgstr "Določena je oznaka »extends«, vendar komponenta ni vrste »adddon«, »localization« ali »repository«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:825
+#: src/as-validator-issue-tag.h:832
 msgid "The component is an addon, but no `extends` tag was specified."
 msgstr "Komponenta je dodatek, vendar oznaka »extends« ni bila določena."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:831
+#: src/as-validator-issue-tag.h:838
 msgid "This `localization` component is missing an `extends` tag, to specify the components it adds localization to."
 msgstr "Tej komponenti »localization« manjka oznaka »extends«, da bi določila komponente, ki jim dodaja lokalizacijo."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:837
+#: src/as-validator-issue-tag.h:844
 msgid "This `localization` component does not define any languages this localization is for."
 msgstr "Ta komponenta »localisation« ne opredeljuje jezikov, katerim je ta lokalizacija namenjena."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:843
+#: src/as-validator-issue-tag.h:850
 msgid "This `service` component is missing a `launchable` tag of type `service`."
 msgstr "Tej komponenti »service« manjka oznaka »launchable« vrste »service«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:849
+#: src/as-validator-issue-tag.h:856
 msgid "Suggestions of any type other than `upstream` are not allowed in metainfo files."
 msgstr "Predlogi katere koli vrste, razen »upstream«, niso dovoljeni v datotekah metainfo."
 
-#: src/as-validator-issue-tag.h:854
+#: src/as-validator-issue-tag.h:861
 msgid "The category name is not valid. Refer to the XDG Menu Specification for a list of valid category names."
 msgstr "Ime kategorije ni veljavno. Za seznam veljavnih imen kategorij glejte specifikacijo menija XDG."
 
-#: src/as-validator-issue-tag.h:859
+#: src/as-validator-issue-tag.h:866
 msgid "All categories for this component have been ignored, either because they were invalid or because they are of low quality (e.g. custom 'X-' prefixed or toolkit ones like 'GTK' or 'Qt'). Please fix your category names, or add more categories."
 msgstr "Vse kategorije za to komponento so bile prezrte, bodisi zato, ker so bile neveljavne ali ker so slabe kakovosti (npr. predpona po meri »X-» ali orodja, kot sta »GTK« in »Qt«). Popravite imena kategorij ali dodajte več kategorij."
 
-#: src/as-validator-issue-tag.h:865
+#: src/as-validator-issue-tag.h:872
 msgid "This component is in no valid categories, even though it should be. Please check its metainfo file and desktop-entry file."
 msgstr "Ta komponenta ni v veljavnih kategorijah, čeprav bi morala biti. Prosimo, preverite njeno datoteko metainfo in datoteko za vnos na namizju."
 
-#: src/as-validator-issue-tag.h:870
+#: src/as-validator-issue-tag.h:877
 msgid "The screenshot caption is too long (should be <= 100 characters)"
 msgstr "Napis posnetka zaslona je predolg (mora biti <= 100 znakov)"
 
-#: src/as-validator-issue-tag.h:875
+#: src/as-validator-issue-tag.h:882
 msgid "Unable to read file."
 msgstr "Ni mogoče brati datoteke."
 
-#: src/as-validator-issue-tag.h:880
+#: src/as-validator-issue-tag.h:887
 msgid "The XML of this file is malformed."
 msgstr "XML te datoteke je nepravilen."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:886
+#: src/as-validator-issue-tag.h:893
 msgid "Invalid tag found in catalog metadata. Only `component` tags are permitted."
 msgstr "Neveljavna oznaka je bila najdena v metapodatkih kataloga. Dovoljene so samo oznake »component«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:892
+#: src/as-validator-issue-tag.h:899
 msgid "The metainfo file uses an ancient version of the AppStream specification, which can not be validated. Please migrate it to version 0.6 (or higher). Modern files use the `component` root tag and include many other differences, so check for changes carefully when modernizing the data."
 msgstr "Datoteka Metainfo uporablja starodavno različico specifikacije AppStream, ki je ni mogoče preveriti. Prosimo, migrirajte jo na različico 0.6 (ali novejšo). Sodobne datoteke uporabljajo korensko oznako »component« in vključujejo številne druge razlike, zato pri posodabljanju podatkov skrbno preverite spremembe."
 
-#: src/as-validator-issue-tag.h:898
+#: src/as-validator-issue-tag.h:905
 msgid "This XML document has an unknown root tag. Maybe this file is not a metainfo document?"
 msgstr "Ta dokument XML ima neznano korensko oznako. Morda ta datoteka ni dokument metainfo?"
 
-#: src/as-validator-issue-tag.h:903
+#: src/as-validator-issue-tag.h:910
 msgid "The metainfo filename does not match the component ID."
 msgstr "Ime datoteke metainfo se ne ujema z ID-jem komponente."
 
-#: src/as-validator-issue-tag.h:908
+#: src/as-validator-issue-tag.h:915
 msgid "Unable to load the desktop-entry file associated with this component."
 msgstr "Ni mogoče naložiti datoteke za vnos namizja, povezane s to komponento."
 
-#: src/as-validator-issue-tag.h:913
+#: src/as-validator-issue-tag.h:920
 msgid "This component metadata refers to a non-existing .desktop file."
 msgstr "Ti metapodatki komponente se nanašajo na neobstoječo datoteko .desktop."
 
-#: src/as-validator-issue-tag.h:918
+#: src/as-validator-issue-tag.h:925
 msgid "A category defined in the desktop-entry file is not valid. Refer to the XDG Menu Specification for a list of valid categories."
 msgstr "Kategorija, ki je določena v datoteki za vnos na namizju, ni veljavna. Za seznam veljavnih kategorij glejte specifikacijo menija XDG."
 
-#: src/as-validator-issue-tag.h:923
+#: src/as-validator-issue-tag.h:930
 msgid "Error while reading some data from the desktop-entry file."
 msgstr "Napaka pri branju nekaterih podatkov iz datoteke za vnos na namizju."
 
-#: src/as-validator-issue-tag.h:928
+#: src/as-validator-issue-tag.h:935
 msgid "The value of this desktop-entry field contains invalid or non-printable UTF-8 characters, which can not be displayed properly."
 msgstr "Vrednost tega polja namiznega vnosa vsebuje neveljavne znake UTF-8 ali znake, ki jih ni mogoče natisniti in ki jih ni mogoče pravilno prikazati."
 
-#: src/as-validator-issue-tag.h:933
+#: src/as-validator-issue-tag.h:940
 msgid "The locale of this localized desktop-entry key is not a valid POSIX locale name, so the key was ignored. Locales should look like `de`, `pt_BR` or `sr@latin`, as described in the Desktop Entry Specification."
 msgstr "Lokalizacijska oznaka tega lokaliziranega ključa v zapisu namizja (desktop entry) ni veljavno ime lokalizacije po standardu POSIX, zato je bil ključ prezrt. Lokalizacijske oznake morajo biti v obliki, kot so `de`, `pt_BR` ali `sr@latin`, skladno s specifikacijo zapisov namizja (Desktop Entry Specification)."
 
-#: src/as-validator-issue-tag.h:939
+#: src/as-validator-issue-tag.h:946
 msgid "This desktop-entry field value is quoted, which is likely unintentional."
 msgstr "Ta vrednost polja za vnos na namizju je navedena v narekovajih, kar je verjetno nenamerno."
 
-#: src/as-validator-issue-tag.h:944
+#: src/as-validator-issue-tag.h:951
 msgid "This desktop-entry file has the 'Hidden' property set. This is wrong for vendor-installed .desktop files, and nullifies all effects this .desktop file has (including MIME associations), which most certainly is not intentional."
 msgstr "Ta datoteka za vnos namizja ima nastavljeno lastnost »Skrito«. To je narobe za datoteke .desktop, ki jih je namestil prodajalec, in izniči vse učinke, ki jih ima ta datoteka .desktop (vključno s povezavami MIME), kar zagotovo ni namerno."
 
-#: src/as-validator-issue-tag.h:950
+#: src/as-validator-issue-tag.h:957
 msgid "This desktop-entry file has the 'OnlyShowIn' property set with an empty value. This might not be intended, as this will hide the application from all desktops. If you do want to hide the application from all desktops, using 'NoDisplay=true' is more explicit."
 msgstr "Ta datoteka za vnos namizja ima lastnost »OnlyShowIn« s prazno vrednostjo. To morda ni bilo načrtovanno, saj bo to skrilo program pred vsemi namizji. Če želite skriti program pred vsemi namizji, je uporaba »NoDisplay=true« bolj eksplicitna."
 
-#: src/as-validator-issue-tag.h:956
+#: src/as-validator-issue-tag.h:963
 msgid "No AppStream metadata was found in this directory or directory tree."
 msgstr "V tej mapi ali drevesu mape ni bilo mogoče najti metapodatkov AppStream."
 
 #. pedantic because not everything which has metadata is an application
-#: src/as-validator-issue-tag.h:961
+#: src/as-validator-issue-tag.h:968
 msgid "No XDG applications directory found."
 msgstr "Ni bilo mogoče najti imenika programov XDG."
 
-#: src/as-validator-issue-tag.h:966
+#: src/as-validator-issue-tag.h:973
 msgid "The metainfo file is stored in a legacy path. Please place it in `/usr/share/metainfo/`."
 msgstr "Datoteka metainfo je shranjena v podedovani poti. Prosimo, postavite jo v »/usr/share/metainfo/«."
 
-#: src/as-validator-issue-tag.h:971
+#: src/as-validator-issue-tag.h:978
 msgid "The metainfo file specifies multiple components. This is not allowed."
 msgstr "Datoteka metainfo določa več komponent. To ni dovoljeno."
 
-#: src/as-validator-issue-tag.h:976
+#: src/as-validator-issue-tag.h:983
 msgid "The releases are not sorted in a latest to oldest version order. This is required as some tools will assume that the latest version is always at the top. Sorting releases also increases overall readability of the metainfo file."
 msgstr "Izdaje niso razvrščene v vrstnem redu od najnovejše do najstarejše različice. To je potrebno, saj bodo nekatera orodja domnevala, da je najnovejša različica vedno na vrhu. Razvrščanje soglasij tudi poveča splošno berljivost datoteke metainfo."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
-#: src/as-validator-issue-tag.h:984
+#: src/as-validator-issue-tag.h:991
 msgid "The type of the releases block is invalid. It needs to either `embedded` (the default) or `external`."
 msgstr "Blok vrste izdaj je neveljaven. Mora biti »embedded« (vdelano, privzeto) ali »external« (zunanje)."
 
-#: src/as-validator-issue-tag.h:989
+#: src/as-validator-issue-tag.h:996
 msgid "The URL to an external release metadata file is insecure. This is not allowed, please use HTTPS URLs only."
 msgstr "URL datoteke z metapodatki zunanje izdaje je nevaren. To ni dovoljeno, uporabljajte samo URL-je HTTPS."
 
-#: src/as-validator-issue-tag.h:994
+#: src/as-validator-issue-tag.h:1001
 msgid "Failed to download release metadata."
 msgstr "Prenos metapodatkov o izdaji ni uspel."
 
-#: src/as-validator-issue-tag.h:999
+#: src/as-validator-issue-tag.h:1006
 msgid "A local release metadata file was not found. It is strongly recommended to validate this metadata together with the main MetaInfo file."
 msgstr "Datoteke z metapodatki krajevne izdaje ni bilo mogoče najti. Zelo priporočljivo je, da te metapodatke potrdite skupaj z glavno datoteko MetaInfo."
 
-#: src/as-validator-issue-tag.h:1005
+#: src/as-validator-issue-tag.h:1012
 msgid "The value set as release urgency is not a known urgency value."
 msgstr "Vrednost, nastavljena kot nujnost izdaje, ni znana vrednost nujnosti."
 
-#: src/as-validator-issue-tag.h:1010
+#: src/as-validator-issue-tag.h:1017
 msgid "The value set as release type is invalid."
 msgstr "Vrednost, nastavljena kot vrsta izdaje, ni veljavna."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1016
+#: src/as-validator-issue-tag.h:1023
 msgid "The release is missing the `version` property."
 msgstr "V izdaji manjka lastnost »version«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1022
+#: src/as-validator-issue-tag.h:1029
 msgid "The release entry is missing either the `date` (preferred) or the `timestamp` property."
 msgstr "Med vnosi izdaje manjka lastnost »date« (datum, prednostno) ali »timestamp« (časovni žig)."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1028
+#: src/as-validator-issue-tag.h:1035
 msgid "The release entry is missing the `date` property. Ensure to add it before publishing the snapshot release."
 msgstr "Vnosu izdaje manjka lastnost »date«. Zagotovite, da ste jo dodali pred objavo izdaje posnetka stanja."
 
-#: src/as-validator-issue-tag.h:1033
+#: src/as-validator-issue-tag.h:1040
 msgid "The release timestamp is invalid."
 msgstr "Časovni žig izdaje je neveljaven."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1039
+#: src/as-validator-issue-tag.h:1046
 msgid "The release description must be put inside a `description` tag"
 msgstr "Opis izdaje mora biti vstavljen v oznako »description«"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1045
+#: src/as-validator-issue-tag.h:1052
 msgid "The value set as artifact type is invalid. Must be either `source` or `binary`."
 msgstr "Vrednost, nastavljena kot vrsta artefakta, ni veljavna. Mora biti »source« ali »binary«."
 
-#: src/as-validator-issue-tag.h:1050
+#: src/as-validator-issue-tag.h:1057
 msgid "The value set as artifact bundle type is invalid."
 msgstr "Vrednost, nastavljena kot vrsta svežnja artefaktov, ni veljavna."
 
-#: src/as-validator-issue-tag.h:1055
+#: src/as-validator-issue-tag.h:1062
 msgid "The platform triplet for this release is invalid. It must be in the form of `architecture-oskernel-osenv` - refer to the AppStream documentation or information on normalized GNU triplets for more information and valid fields."
 msgstr "Tojček platforme za to izdajo ni veljaven. Biti mora v obliki »architecture-oskernel-osenv« - za več informacij in veljavnih polj si oglejte dokumentacijo AppStream ali informacije o normaliziranih trojčkih GNU."
 
-#: src/as-validator-issue-tag.h:1062
+#: src/as-validator-issue-tag.h:1069
 msgid "The selected checksumming algorithm is unsupported or unknown."
 msgstr "Izbrani algoritem za kontrolno vsoto ni podprt ali ni znan."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1068
+#: src/as-validator-issue-tag.h:1075
 msgid "The size type is unknown. Must be `download` or `installed`."
 msgstr "Vrsta velikosti ni znana. Mora biti »download« ali »installed«."
 
-#: src/as-validator-issue-tag.h:1073
+#: src/as-validator-issue-tag.h:1080
 msgid "The artifact filename must be a file basename, not a (relative or absolute) path."
 msgstr "Ime datoteke artefakta mora biti osnovno ime datoteke in ne (relativna ali absolutna) pot."
 
-#: src/as-validator-issue-tag.h:1078
+#: src/as-validator-issue-tag.h:1085
 msgid "The value set as release issue type is invalid."
 msgstr "Vrednost, nastavljena kot vrsta izdaje, ni veljavna."
 
-#: src/as-validator-issue-tag.h:1083
+#: src/as-validator-issue-tag.h:1090
 msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
 msgstr "Težava je označena kot varnostna ranljivost s številko CVE, vendar njena vrednost ni videti kot veljaven identifikator CVE."
 
-#: src/as-validator-issue-tag.h:1088
-msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
-msgstr "Težava je označena kot varnostna ranljivost s številko GCVE, vendar njena vrednost ne sledi shemi `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` sistema Global CVE Allocation System."
+#: src/as-validator-issue-tag.h:1095
+msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
+msgstr ""
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1095
+#: src/as-validator-issue-tag.h:1104
 msgid "This component is missing information about releases. Consider adding a `releases` tag to describe releases and their changes."
 msgstr "V tej komponenti manjkajo informacije o izdajah. Razmislite o dodajanju oznake »releases«, ki opisuje izdaje in njihove spremembe."
 
-#: src/as-validator-issue-tag.h:1100
+#: src/as-validator-issue-tag.h:1109
 msgid "The AppStream specification requires a complete, ISO 8601 date string with at least day-granularity to denote dates. Please ensure the date string is valid."
 msgstr "Specifikacija AppStream zahteva popoln niz datumov ISO 8601 z najmanj dnevno razčlenjenostjo za označevanje datumov. Prepričajte se, da je datumski niz veljaven."
 
-#: src/as-validator-issue-tag.h:1106
+#: src/as-validator-issue-tag.h:1115
 msgid "This component extends, provides, requires or recommends itself, which is certainly not intended and may confuse users or machines dealing with this metadata."
 msgstr "Ta komponenta razširja, zagotavlja, zahteva ali priporoča samo sebe, kar zagotovo ni mišljeno in lahko zmede uporabnike ali računalnike, ki se ukvarjajo s temi metapodatki."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1113
+#: src/as-validator-issue-tag.h:1122
 msgid "Licenses for `runtime` components are usually too complex to reflect them in a simple SPDX expression. Consider using a `LicenseRef` and a web URL as value for this component's `project_license`. E.g. `LicenseRef-free=https://example.com/licenses.html`"
 msgstr "Dovoljenja za komponente »runtime« so običajno preveč zapletene, da bi jih odražale v preprostem izrazu SPDX. Razmislite o uporabi »LicenseRef« in spletnega URL-ja kot vrednosti za »project_license« te komponente. Primer: »LicenseRef-free=https://example.com/licenses.html«"
 
-#: src/as-validator-issue-tag.h:1119
+#: src/as-validator-issue-tag.h:1128
 msgid "Since a `runtime` component consists of multiple other software components, their component-IDs may be listed in a `<provides/>` section for this runtime."
 msgstr "Ker je komponenta `runtime` sestavljena iz več drugih komponent programske opreme, so lahko njihovi ID-ji komponent navedeni v razdelku `<provides/>` za to izvajalno datoteko."
 
-#: src/as-validator-issue-tag.h:1124
+#: src/as-validator-issue-tag.h:1133
 msgid "The type of the item that the component provides is not known to AppStream."
 msgstr "Vrsta elementa, ki ga ponuja komponenta, ni znana AppStreamu."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1130
+#: src/as-validator-issue-tag.h:1139
 msgid "The toplevel `mimetypes` tag is deprecated. Please use `mediatype` tags in a `provides` block instead to indicate that your software provides a media handler for the given types."
 msgstr "Oznaka »mimetypes« na najvišji ravni je zastarela. Prosimo, uporabite oznake »mediatype« v bloku »provides«, da označite, da vaša programska oprema zagotavlja orodje za upravljanje medijev za dane vrste."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1137
+#: src/as-validator-issue-tag.h:1146
 msgid "This component has no `content_rating` tag to provide age rating information. You can generate the tag data online by answering a few questions at https://hughsie.github.io/oars/"
 msgstr "Ta komponenta nima oznake »content_rating«, ki bi zagotavljala podatke o starostni kategoriji. Podatke o oznakah lahko ustvarite na spletu tako, da odgovorite na nekaj vprašanj na https://hughsie.github.io/oars/"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1144
+#: src/as-validator-issue-tag.h:1153
 msgid "The `type` attribute of this `content_rating` element is missing or empty."
 msgstr "Atribut »type« tega elementa »content_rating« manjka ali je prazen."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1150
+#: src/as-validator-issue-tag.h:1159
 msgid "The `type` attribute of the `content_rating` element has an invalid value."
 msgstr "Atribut »type« elementa »content_rating« ima neveljavno vrednost."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1156
+#: src/as-validator-issue-tag.h:1165
 msgid "The `content_rating` tag can only contain `content_attribute` children."
 msgstr "Oznaka »content_rating« lahko vsebuje samo podrejene oznake »content_attribute«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1162
+#: src/as-validator-issue-tag.h:1171
 msgid "The `id` attribute of the `content_attribute` element is missing or empty."
 msgstr "Atribut »id« elementa »content_attribute« manjka ali je prazen."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1168
+#: src/as-validator-issue-tag.h:1177
 msgid "The `id` attribute of the `content_attribute` element has an invalid value."
 msgstr "Atribut »id« elementa »content_attribute« ima neveljavno vrednost."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1174
+#: src/as-validator-issue-tag.h:1183
 msgid "The `content_attribute` tag needs a value."
 msgstr "Oznaka »content_attribute« potrebuje vrednost."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1180
+#: src/as-validator-issue-tag.h:1189
 msgid "The `content_attribute` tag value is unknown."
 msgstr "Vrednost oznake »content_attribute« ni znana."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1186
+#: src/as-validator-issue-tag.h:1195
 msgid "The `content_attribute` tag value is invalid for the given id."
 msgstr "Vrednost oznake »content_attribute« je neveljavna za dani ID."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1192
+#: src/as-validator-issue-tag.h:1201
 msgid "A `content_attribute` tag with this ID has already been defined."
 msgstr "Oznaka »content_attribute« s tem ID-jem je že določena."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1198
+#: src/as-validator-issue-tag.h:1207
 msgid "This `tag` is missing a `namespace` attribute."
 msgstr "Tej oznaki (»tag«) manjka atribut »namespace« (imenski prostor)."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1204
+#: src/as-validator-issue-tag.h:1213
 msgid "This tag or its namespace contains invalid characters. Only lower-cased ASCII letters, numbers, dots, hyphens and underscores are permitted."
 msgstr "Ta oznaka ali njen imenski prostor vsebuje neveljavne znake. Dovoljene so samo črke ASCII, števke, pike, vezaji in podčrtaji z malimi črkami."
 
-#: src/as-validator-issue-tag.h:1209
+#: src/as-validator-issue-tag.h:1218
 msgid "The type of this color is not valid."
 msgstr "Vrsta te barve ni veljavna."
 
-#: src/as-validator-issue-tag.h:1214
+#: src/as-validator-issue-tag.h:1223
 msgid "The value of this color scheme preference is not valid."
 msgstr "Vrednost te nastavitve barvne sheme ni veljavna."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1220
+#: src/as-validator-issue-tag.h:1229
 msgid "The name of the color scheme property is wrong. It should be `scheme_preference`."
 msgstr "Ime lastnosti barvne sheme je napačno. Moralo bi biti »scheme_preference«."
 
-#: src/as-validator-issue-tag.h:1225
+#: src/as-validator-issue-tag.h:1234
 msgid "This color is not a valid HTML color code."
 msgstr "Ta barva ni veljavna barvna koda HTML."
 
-#: src/as-validator-issue-tag.h:1230
+#: src/as-validator-issue-tag.h:1239
 msgid "A color for this type/scheme combination was already set. Colors must be unique per type/scheme."
 msgstr "Barva za to kombinacijo vrste / sheme je bila že nastavljena. Barve morajo biti edinstvene glede na vrsto/shemo."
 
-#: src/as-validator-issue-tag.h:1235
+#: src/as-validator-issue-tag.h:1244
 msgid "The given DOI (Digital Object Identifier) for this reference item is not valid."
 msgstr "Navedeni DOI (Digital Object Identifier) za to referenčno postavko ni veljaven."
 
-#: src/as-validator-issue-tag.h:1240
+#: src/as-validator-issue-tag.h:1249
 msgid "The value for this citation reference item must be an URL to a CFF (Citation File Format) file."
 msgstr "Vrednost tega elementa sklicevanja mora biti URL datoteke CFF (Citation File Format)."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1246
+#: src/as-validator-issue-tag.h:1255
 msgid "This registry reference item is missing the `name` property to denote the name of the registry it is about."
 msgstr "Temu referenčnemu elementu registra manjka lastnost »name«, ki označuje ime registra, za katerega gre."
 
-#: src/as-validator-issue-tag.h:1251
+#: src/as-validator-issue-tag.h:1260
 msgid "The registry for this reference item is unknown. This may be due to a typing error, or the registry needs to be registered with AppStream."
 msgstr "Register za to referenčno postavko ni znan. To je lahko posledica tipkarske napake ali pa mora biti register registriran pri AppStream."
 
-#: src/as-validator-issue-tag.h:1257
+#: src/as-validator-issue-tag.h:1266
 msgid "The reference item is missing a value."
 msgstr "V referenčnem elementu manjka vrednost."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1263
+#: src/as-validator-issue-tag.h:1272
 msgid "The `custom` tag can only contain `value` children."
 msgstr "Oznaka »custom« lahko vsebuje samo podrejene oznake »value«."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1269
+#: src/as-validator-issue-tag.h:1278
 msgid "This `custom` tag value is missing a `key` attribute."
 msgstr "Tej vrednosti oznake »custom« manjka atribut »key«."
 
-#: src/as-validator-issue-tag.h:1274
+#: src/as-validator-issue-tag.h:1283
 msgid "A key can only be used once."
 msgstr "Ključ lahko uporabite samo enkrat."
 
-#: src/as-validator-issue-tag.h:1279
+#: src/as-validator-issue-tag.h:1288
 msgid "This custom value is empty."
 msgstr "Ta vrednost po meri je prazna."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1285
+#: src/as-validator-issue-tag.h:1294
 msgid "A `keywords` tag must not be localized in metainfo files (upstream metadata). Localize the individual keyword entries instead."
 msgstr "Oznaka »keywords« (ključne besede) ne sme biti lokalizirana v datotekah metainfo (vrhnji metapodatki). Namesto tega lokalizirajte posamezne vnose ključnih besed."
 
@@ -2960,9 +2965,9 @@ msgstr "Ni dovoljeno znižati resnosti oznake »%s« na tisto, ki omogoča preho
 
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted name.
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted names.
-#: src/as-validator.c:897 src/as-validator.c:1673 src/as-validator.c:1849
-#: src/as-validator.c:2070 src/as-validator.c:2735 src/as-validator.c:2757
-#: src/as-validator.c:2882 src/as-validator.c:3206
+#: src/as-validator.c:897 src/as-validator.c:1684 src/as-validator.c:1860
+#: src/as-validator.c:2081 src/as-validator.c:2746 src/as-validator.c:2768
+#: src/as-validator.c:2893 src/as-validator.c:3217
 #, c-format
 msgid "Found: %s - Allowed: %s"
 msgstr "Najdeno: %s - Dovoljeno: %s"
@@ -4352,6 +4357,9 @@ msgstr "Podatkovna pot '%s' ne obstaja ali ne predstavlja mape."
 #, c-format
 msgid "Please enter a number from 1 to %i: "
 msgstr "Vnesite številko od 1 do %i: "
+
+#~ msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
+#~ msgstr "Težava je označena kot varnostna ranljivost s številko GCVE, vendar njena vrednost ne sledi shemi `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` sistema Global CVE Allocation System."
 
 #~ msgid "Invalid number of parameters"
 #~ msgstr "Neveljavno število parametrov"

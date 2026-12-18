@@ -27,7 +27,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
-"POT-Creation-Date: 2026-11-10 20:12+0100\n"
+"POT-Creation-Date: 2026-12-18 10:44+0100\n"
 "PO-Revision-Date: 2023-12-23 14:15+0000\n"
 "Last-Translator: 박기준 <kei0108@ajou.ac.kr>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/appstream/translations/ko/>\n"
@@ -54,7 +54,7 @@ msgstr "AppStream은 소프트웨어를 설치하기 전에 소프트웨어 구�
 msgid "The <em>appstreamcli</em> command-line tool allows to read, write, and transform AppStream XML or YAML metadata as well as to validate it for compliance with the specification. It also provides easy access to the system metadata pool, for example to query for software that provides a specific Mediatype handler or for installing software by its component identifier."
 msgstr "<em>appstreamcli</em> 명령줄 도구를 사용하면 AppStream XML 또는 YAML 메타데이터를 읽고, 쓰고, 변환하고 사양 준수 여부를 확인할 수 있습니다. 또한 예를 들어 특정 Mediatype 핸들러를 제공하는 소프트웨어를 쿼리하거나 구성 요소 식별자로 소프트웨어를 설치하기 위해 시스템 메타데이터 풀에 쉽게 액세스할 수 있습니다."
 
-#: src/as-cache.c:1010
+#: src/as-cache.c:1085
 #, c-format
 msgid "Cache location '%s' is not writable."
 msgstr "'%s' 캐시 위치에 기록할 수 없습니다."
@@ -1492,29 +1492,29 @@ msgstr "Microsoft에서 개발한 컴퓨터 GUI 운영체제, 윈도우"
 #. provide a list of words in your language that people are likely
 #. to include in a search but that should normally be ignored in
 #. the search.
-#: src/as-pool.c:102
+#: src/as-pool.c:113
 msgid "app;application;package;program;programme;suite;tool"
 msgstr "app;application;package;program;programme;suite;tool;앱;애플리케이션;패키지;프로그램;모음;도구;응용프로그램"
 
-#: src/as-pool.c:1237
+#: src/as-pool.c:1374
 msgid "Metadata files have errors:"
 msgstr "메타데이터 파일에 오류가 있습니다:"
 
-#: src/as-pool.c:2565
+#: src/as-pool.c:2985
 msgid "Group"
 msgstr "그룹"
 
-#: src/as-pool.c:2620
+#: src/as-pool.c:3040
 msgid "Iconsets"
 msgstr "아이콘셋"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2668
+#: src/as-pool.c:3088
 msgid "Data from locally installed software"
 msgstr "위치상 설치된 소프트웨어의 데이터"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2671
+#: src/as-pool.c:3091
 msgid "Software catalog data"
 msgstr "소프트웨어 카탈로그 데이터"
 
@@ -2569,464 +2569,467 @@ msgstr "설정 값은 Freedesktop.org 에 등록된 데스크톱 환경의 식�
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
+msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
+msgstr ""
+
+#. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
+#: src/as-validator-issue-tag.h:714
 msgid "This `bundle` tag has an unknown type and can not be used."
 msgstr "이 '묶음' 태그는 알 수 없는 유형이므로 사용할 수 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:713
+#: src/as-validator-issue-tag.h:720
 msgid "The `update_contact` tag should not be included in catalog AppStream XML."
 msgstr "'update_contact' 태그는 카탈로그 AppStream XML에 포함되어서는 안 됩니다."
 
-#: src/as-validator-issue-tag.h:718
+#: src/as-validator-issue-tag.h:725
 msgid "This tag is a GNOME-specific extension to AppStream and not part of the official specification. Do not expect it to work in all implementations and in all software centers."
 msgstr "이 태그는 공식 사양의 일부가 아닌 앱스트림에 대한 GNOME 고유의 확장입니다. 모든 구현 및 모든 소프트웨어 센터에서 작동할 것으로 예상하지 마십시오."
 
-#: src/as-validator-issue-tag.h:724
+#: src/as-validator-issue-tag.h:731
 msgid "Found invalid tag. Non-standard tags should be prefixed with `x-`. AppStream also provides the <custom/> tag to add arbitrary custom data to metainfo files. This tag is read by AppStream libraries and may be useful instead of defining new custom toplevel or `x-`-prefixed tags if you just want to add custom data to a metainfo file."
 msgstr "잘못된 태그를 찾았습니다. 표준이 아닌 태그는 'x-'로 접두사를 붙여야 합니다. AppStream은 metainfo 파일에 임의의 사용자 지정 데이터를 추가하기 위해 <custom/> 태그도 제공합니다. 이 태그는 AppStream 라이브러리에서 읽으며 사용자 지정 데이터를 metainfo 파일에 추가하려는 경우 새 사용자 지정 최상위 수준 또는 'x-'-접두사 태그를 정의하는 대신 유용할 수 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:732
+#: src/as-validator-issue-tag.h:739
 msgid "The essential tag `metadata_license` is missing. A license for the metadata itself always has to be defined."
 msgstr "필수 태그 'metadata_license'가 없습니다. 메타데이터 자체에 대한 라이센스를 항상 정의해야 합니다."
 
-#: src/as-validator-issue-tag.h:737
+#: src/as-validator-issue-tag.h:744
 msgid "The component is missing a long description. Components of this type must have a long description."
 msgstr "구성 요소에 긴 설명이 없습니다. 이 유형의 구성 요소에 긴 설명이 있어야 합니다."
 
-#: src/as-validator-issue-tag.h:742
+#: src/as-validator-issue-tag.h:749
 msgid "It would be useful to add a long description to this font to present it better to users."
 msgstr "사용자에게 더 잘 제시하기 위해 이 글꼴에 긴 설명을 추가하는 것이 유용할 것입니다."
 
-#: src/as-validator-issue-tag.h:747
+#: src/as-validator-issue-tag.h:754
 msgid "It is recommended to add a long description to this component to present it better to users."
 msgstr "사용자에게 더 잘 제시하기 위해서는 이 구성요소에 긴 설명을 추가하는 것이 좋습니다."
 
-#: src/as-validator-issue-tag.h:752
+#: src/as-validator-issue-tag.h:759
 msgid "This generic component is missing a long description. It may be useful to add one."
 msgstr "이 일반 구성요소에는 긴 설명이 없습니다. 하나를 추가하는 것이 유용할 수 있습니다."
 
-#: src/as-validator-issue-tag.h:757
+#: src/as-validator-issue-tag.h:764
 msgid "The component is missing an untranslated long description, but has a translated one for the English locale. You need to provide a locale-less description in English as translation template."
 msgstr ""
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:764
+#: src/as-validator-issue-tag.h:771
 msgid "This `desktop-application` component is missing a `desktop-id` launchable tag. This means that this application can not be launched and has no association with its desktop-entry file. It also means no icon data or category information from the desktop-entry file will be available, which will result in this application being ignored entirely."
 msgstr "이 'desktop-application' 구성 요소에는 실행 가능한 'desktop-id' 태그가 없습니다. 이는 응용 프로그램을 실행할 수 없으며 데스크톱 엔트리 파일과 연관이 없음을 의미합니다. 또한 데스크톱 엔트리 파일의 아이콘 데이터나 카테고리 정보를 사용할 수 없으므로 응용 프로그램이 완전히 무시됩니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:773
+#: src/as-validator-issue-tag.h:780
 msgid "This `desktop-application` component has no `desktop-id` launchable tag, however it contains all the necessary information to display the application. The omission of the launchable entry means that this application can not be launched directly from installers or software centers. If this is intended, this information can be ignored, otherwise it is strongly recommended to add a launchable tag as well."
 msgstr "이 desktop-application 구성 요소에는 실행 가능한 desktop-id 태그가 없지만 응용 프로그램을 표시하는 데 필요한 모든 정보가 포함되어 있습니다. 실행 가능한 항목이 누락되었다는 것은 설치 프로그램이나 소프트웨어 센터에서 이 응용 프로그램을 직접 실행할 수 없음을 의미합니다. 이 정보가 의도된 경우 무시할 수 있으며, 그렇지 않은 경우 실행 가능한 태그를 추가하는 것이 좋습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:783
+#: src/as-validator-issue-tag.h:790
 msgid "Type `console-application` component, but no information about binaries in $PATH was provided via a `provides/binary` tag."
 msgstr "'console-application' 구성 요소를 입력하지만 $PATH의 이진 파일에 대한 정보가 'provides/binary' 태그를 통해 제공되지 않았습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:789
+#: src/as-validator-issue-tag.h:796
 msgid "This `web-application` component is missing a `launchable` tag of type `url`."
 msgstr "이 'web-application' 구성 요소에는 'url' 유형의 'launchable' 태그가 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:795
+#: src/as-validator-issue-tag.h:802
 msgid "This `web-application` component is missing a `icon` tag to specify a valid icon."
 msgstr "이 'web-application' 구성 요소에는 유효한 아이콘을 지정하기 위한 'icon' 태그가 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:801
+#: src/as-validator-issue-tag.h:808
 msgid "This `web-application` component is missing categorizations. A `categories` block is likely missing."
 msgstr "이 'web-application' 구성 요소에 범주가 없습니다. 'categories' 블록이 누락되었을 수 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:807
+#: src/as-validator-issue-tag.h:814
 msgid "Type `font` component, but no font information was provided via a `provides/font` tag."
 msgstr "'font' 구성 요소를 입력하지만 'provides/font' 태그를 통해 글꼴 정보가 제공되지 않았습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:813
+#: src/as-validator-issue-tag.h:820
 msgid "Type `driver` component, but no modalias information was provided via a `provides/modalias` tag."
 msgstr "'driver' 구성 요소를 입력하지만 'provides/modalias' 태그를 통해 modalias 정보가 제공되지 않았습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:819
+#: src/as-validator-issue-tag.h:826
 msgid "An `extends` tag is specified, but the component is not of type `addon`, `localization` or `repository`."
 msgstr "확장' 태그가 지정되어 있지만 구성 요소가 'addon', 'localization' 또는 'respository' 유형이 아닙니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:825
+#: src/as-validator-issue-tag.h:832
 msgid "The component is an addon, but no `extends` tag was specified."
 msgstr "구성 요소는 추가 기능이지만 'extenses' 태그가 지정되지 않았습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:831
+#: src/as-validator-issue-tag.h:838
 msgid "This `localization` component is missing an `extends` tag, to specify the components it adds localization to."
 msgstr "이 'localization' 구성 요소에는 로컬라이제이션을 추가하는 구성 요소를 지정하기 위한 'extenses' 태그가 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:837
+#: src/as-validator-issue-tag.h:844
 msgid "This `localization` component does not define any languages this localization is for."
 msgstr "이 'localization' 구성 요소는 이 로컬라이제이션이 사용되는 언어를 정의하지 않습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:843
+#: src/as-validator-issue-tag.h:850
 msgid "This `service` component is missing a `launchable` tag of type `service`."
 msgstr "이 'service' 구성 요소에 'service' 유형의 'launchable' 태그가 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:849
+#: src/as-validator-issue-tag.h:856
 msgid "Suggestions of any type other than `upstream` are not allowed in metainfo files."
 msgstr "'upstream' 이외의 어떤 종류의 제안도 메타인포 파일에서는 허용되지 않습니다."
 
-#: src/as-validator-issue-tag.h:854
+#: src/as-validator-issue-tag.h:861
 msgid "The category name is not valid. Refer to the XDG Menu Specification for a list of valid category names."
 msgstr "범주 이름이 잘못되었습니다. 올바른 범주 이름 목록은 XDG 메뉴 사양을 참조하십시오."
 
-#: src/as-validator-issue-tag.h:859
+#: src/as-validator-issue-tag.h:866
 msgid "All categories for this component have been ignored, either because they were invalid or because they are of low quality (e.g. custom 'X-' prefixed or toolkit ones like 'GTK' or 'Qt'). Please fix your category names, or add more categories."
 msgstr ""
 
-#: src/as-validator-issue-tag.h:865
+#: src/as-validator-issue-tag.h:872
 msgid "This component is in no valid categories, even though it should be. Please check its metainfo file and desktop-entry file."
 msgstr "이 구성요소는 올바른 범주가 아닙니다. metainfo 파일과 desktop-entry 파일을 확인하십시오."
 
-#: src/as-validator-issue-tag.h:870
+#: src/as-validator-issue-tag.h:877
 msgid "The screenshot caption is too long (should be <= 100 characters)"
 msgstr "스크린샷 캡션이 너무 깁니다(<= 100자 이상이어야 함)"
 
-#: src/as-validator-issue-tag.h:875
+#: src/as-validator-issue-tag.h:882
 msgid "Unable to read file."
 msgstr "파일을 읽을 수 없습니다."
 
-#: src/as-validator-issue-tag.h:880
+#: src/as-validator-issue-tag.h:887
 msgid "The XML of this file is malformed."
 msgstr "이 파일의 XML 형식이 잘못되었습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:886
+#: src/as-validator-issue-tag.h:893
 msgid "Invalid tag found in catalog metadata. Only `component` tags are permitted."
 msgstr "카탈로그 metadata에 잘못된 태그가 있습니다. 'component' 태그만 허용됩니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:892
+#: src/as-validator-issue-tag.h:899
 msgid "The metainfo file uses an ancient version of the AppStream specification, which can not be validated. Please migrate it to version 0.6 (or higher). Modern files use the `component` root tag and include many other differences, so check for changes carefully when modernizing the data."
 msgstr "metainfo 파일은 검증할 수 없는 오래된 버전의 AppStream 규격을 사용하고 있습니다. 버전 0.6(또는 그 이상)으로 마이그레이션하십시오. 현대 파일은 'component' 루트 태그를 사용하고 다른 점이 많으므로 데이터를 현대화할 때 변경 사항을 주의 깊게 확인하십시오."
 
-#: src/as-validator-issue-tag.h:898
+#: src/as-validator-issue-tag.h:905
 msgid "This XML document has an unknown root tag. Maybe this file is not a metainfo document?"
 msgstr "이 XML 문서에 알 수 없는 루트 태그가 있습니다. 혹시 이 파일이 메타인포 문서가 아닌가요?"
 
-#: src/as-validator-issue-tag.h:903
+#: src/as-validator-issue-tag.h:910
 msgid "The metainfo filename does not match the component ID."
 msgstr "metainfo 파일 이름이 구성 요소 ID와 일치하지 않습니다."
 
-#: src/as-validator-issue-tag.h:908
+#: src/as-validator-issue-tag.h:915
 msgid "Unable to load the desktop-entry file associated with this component."
 msgstr "이 구성 요소와 연결된 데스크톱 항목 파일을 불러올 수 없습니다."
 
-#: src/as-validator-issue-tag.h:913
+#: src/as-validator-issue-tag.h:920
 msgid "This component metadata refers to a non-existing .desktop file."
 msgstr "이 구성 요소 metadata는 존재하지 않는 .desktop 파일을 나타냅니다."
 
-#: src/as-validator-issue-tag.h:918
+#: src/as-validator-issue-tag.h:925
 msgid "A category defined in the desktop-entry file is not valid. Refer to the XDG Menu Specification for a list of valid categories."
 msgstr "desktop-entry 파일에 정의된 카테고리가 잘못되었습니다. 유효한 카테고리 목록은 XDG 메뉴 사양을 참조하십시오."
 
-#: src/as-validator-issue-tag.h:923
+#: src/as-validator-issue-tag.h:930
 msgid "Error while reading some data from the desktop-entry file."
 msgstr "데스크톱 입력 파일에서 일부 데이터를 읽는 동안 오류가 발생했습니다."
 
-#: src/as-validator-issue-tag.h:928
+#: src/as-validator-issue-tag.h:935
 msgid "The value of this desktop-entry field contains invalid or non-printable UTF-8 characters, which can not be displayed properly."
 msgstr "이 바탕 화면 입력 필드의 값에 유효하지 않거나 인쇄할 수 없는 UTF-8 문자가 포함되어 있어 제대로 표시할 수 없습니다."
 
-#: src/as-validator-issue-tag.h:933
+#: src/as-validator-issue-tag.h:940
 msgid "The locale of this localized desktop-entry key is not a valid POSIX locale name, so the key was ignored. Locales should look like `de`, `pt_BR` or `sr@latin`, as described in the Desktop Entry Specification."
 msgstr ""
 
-#: src/as-validator-issue-tag.h:939
+#: src/as-validator-issue-tag.h:946
 msgid "This desktop-entry field value is quoted, which is likely unintentional."
 msgstr "이 데스크톱-엔트리 필드 값은 따옴표로 표시되며, 이 값은 의도하지 않을 수 있습니다."
 
-#: src/as-validator-issue-tag.h:944
+#: src/as-validator-issue-tag.h:951
 msgid "This desktop-entry file has the 'Hidden' property set. This is wrong for vendor-installed .desktop files, and nullifies all effects this .desktop file has (including MIME associations), which most certainly is not intentional."
 msgstr "이 데스크톱 항목 파일에는 '숨겨진' 속성이 설정되어 있습니다. 공급업체가 설치한 .desktop 파일의 경우 잘못된 것이며, 이 .desktop 파일이 (MIME 연결을 포함하여) 모든 효과를 무효화하므로 의도적인 것은 아닙니다."
 
-#: src/as-validator-issue-tag.h:950
+#: src/as-validator-issue-tag.h:957
 msgid "This desktop-entry file has the 'OnlyShowIn' property set with an empty value. This might not be intended, as this will hide the application from all desktops. If you do want to hide the application from all desktops, using 'NoDisplay=true' is more explicit."
 msgstr "이 데스크톱 항목 파일에는 빈 값으로 설정된 'OnlyShowIn' 속성이 있습니다. 이렇게 하면 응용 프로그램이 모든 데스크톱에서 숨겨지기 때문에 의도하지 않은 것일 수 있습니다. 응용 프로그램을 모든 데스크톱에서 숨기려면 'NoDisplay=true'를 사용하는 것이 더 명확합니다."
 
-#: src/as-validator-issue-tag.h:956
+#: src/as-validator-issue-tag.h:963
 msgid "No AppStream metadata was found in this directory or directory tree."
 msgstr "이 디렉토리 또는 디렉토리 트리에서 AppStream 메타데이터를 찾을 수 없습니다."
 
 #. pedantic because not everything which has metadata is an application
-#: src/as-validator-issue-tag.h:961
+#: src/as-validator-issue-tag.h:968
 msgid "No XDG applications directory found."
 msgstr "XDG 응용프로그램 디렉토리를 찾을 수 없습니다."
 
-#: src/as-validator-issue-tag.h:966
+#: src/as-validator-issue-tag.h:973
 msgid "The metainfo file is stored in a legacy path. Please place it in `/usr/share/metainfo/`."
 msgstr "metainfo 파일이 레거시 경로에 저장되어 있습니다. '/usr/share/metainfo/'에 넣어주세요."
 
-#: src/as-validator-issue-tag.h:971
+#: src/as-validator-issue-tag.h:978
 msgid "The metainfo file specifies multiple components. This is not allowed."
 msgstr "metainfo 파일이 여러 구성 요소를 지정합니다. 허용되지 않습니다."
 
-#: src/as-validator-issue-tag.h:976
+#: src/as-validator-issue-tag.h:983
 msgid "The releases are not sorted in a latest to oldest version order. This is required as some tools will assume that the latest version is always at the top. Sorting releases also increases overall readability of the metainfo file."
 msgstr "릴리스는 최신 버전에서 가장 오래된 버전 순서로 정렬되지 않습니다. 일부 도구는 최신 버전이 항상 맨 위에 있다고 가정하기 때문에 이 작업이 필요합니다. 릴리스를 정렬하면 메타인포 파일의 전체 가독성도 향상됩니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
-#: src/as-validator-issue-tag.h:984
+#: src/as-validator-issue-tag.h:991
 msgid "The type of the releases block is invalid. It needs to either `embedded` (the default) or `external`."
 msgstr "릴리스 블록의 유형이 잘못되었습니다. 'embedded'(기본값) 또는 'external' 중 하나가 필요합니다."
 
-#: src/as-validator-issue-tag.h:989
+#: src/as-validator-issue-tag.h:996
 msgid "The URL to an external release metadata file is insecure. This is not allowed, please use HTTPS URLs only."
 msgstr "외부 릴리스 metadata 파일의 URL이 안전하지 않습니다. 허용되지 않습니다. HTTPS URL만 사용하십시오."
 
-#: src/as-validator-issue-tag.h:994
+#: src/as-validator-issue-tag.h:1001
 msgid "Failed to download release metadata."
 msgstr "릴리스 metadata를 다운로드하지 못했습니다."
 
-#: src/as-validator-issue-tag.h:999
+#: src/as-validator-issue-tag.h:1006
 msgid "A local release metadata file was not found. It is strongly recommended to validate this metadata together with the main MetaInfo file."
 msgstr "로컬 릴리스 metadata 파일을 찾을 수 없습니다. 이 metadata의 유효성을 메인 메타정보 파일과 함께 확인하는 것이 좋습니다."
 
-#: src/as-validator-issue-tag.h:1005
+#: src/as-validator-issue-tag.h:1012
 msgid "The value set as release urgency is not a known urgency value."
 msgstr "릴리스 긴급도로 설정된 값이 알려진 긴급도 값이 아닙니다."
 
-#: src/as-validator-issue-tag.h:1010
+#: src/as-validator-issue-tag.h:1017
 msgid "The value set as release type is invalid."
 msgstr "릴리스 유형으로 설정된 값이 잘못되었습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1016
+#: src/as-validator-issue-tag.h:1023
 msgid "The release is missing the `version` property."
 msgstr "릴리스에 'version' 속성이 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1022
+#: src/as-validator-issue-tag.h:1029
 #, fuzzy
 msgid "The release entry is missing either the `date` (preferred) or the `timestamp` property."
 msgstr "릴리스에 'date'(우선의) 또는 'timestamp' 속성이 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1028
+#: src/as-validator-issue-tag.h:1035
 msgid "The release entry is missing the `date` property. Ensure to add it before publishing the snapshot release."
 msgstr ""
 
-#: src/as-validator-issue-tag.h:1033
+#: src/as-validator-issue-tag.h:1040
 msgid "The release timestamp is invalid."
 msgstr "릴리스 timestamp가 잘못되었습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1039
+#: src/as-validator-issue-tag.h:1046
 msgid "The release description must be put inside a `description` tag"
 msgstr "릴리스 설명은 'description' 태그 안에 입력해야 합니다"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1045
+#: src/as-validator-issue-tag.h:1052
 msgid "The value set as artifact type is invalid. Must be either `source` or `binary`."
 msgstr "artifact type으로 설정된 값이 잘못되었습니다. 'source' 또는 'binary' 중 하나여야 합니다."
 
-#: src/as-validator-issue-tag.h:1050
+#: src/as-validator-issue-tag.h:1057
 msgid "The value set as artifact bundle type is invalid."
 msgstr "artifact bundle type 으로 설정된 값이 잘못되었습니다."
 
-#: src/as-validator-issue-tag.h:1055
+#: src/as-validator-issue-tag.h:1062
 msgid "The platform triplet for this release is invalid. It must be in the form of `architecture-oskernel-osenv` - refer to the AppStream documentation or information on normalized GNU triplets for more information and valid fields."
 msgstr "이 릴리스의 플랫폼 트리플렛이 잘못되었습니다. 'architecture-oskernel-osenv' 형식이어야 합니다. 자세한 정보와 유효한 필드는 AppStream 문서 또는 정규화된 GNU 트리플렛에 대한 정보를 참조하십시오."
 
-#: src/as-validator-issue-tag.h:1062
+#: src/as-validator-issue-tag.h:1069
 msgid "The selected checksumming algorithm is unsupported or unknown."
 msgstr "선택한 체크섬 알고리즘이 지원되지 않거나 알 수 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1068
+#: src/as-validator-issue-tag.h:1075
 msgid "The size type is unknown. Must be `download` or `installed`."
 msgstr "크기 유형을 알 수 없습니다. 'download' 또는 'install'이어야 합니다."
 
-#: src/as-validator-issue-tag.h:1073
+#: src/as-validator-issue-tag.h:1080
 msgid "The artifact filename must be a file basename, not a (relative or absolute) path."
 msgstr "The artifact filename은 (상대적이거나 절대적인) 경로가 아닌 파일 기본 이름이어야 합니다."
 
-#: src/as-validator-issue-tag.h:1078
+#: src/as-validator-issue-tag.h:1085
 msgid "The value set as release issue type is invalid."
 msgstr "릴리스 이슈 유형으로 설정된 값이 잘못되었습니다."
 
-#: src/as-validator-issue-tag.h:1083
+#: src/as-validator-issue-tag.h:1090
 msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
 msgstr "이 문제는 CVE 번호로 보안 취약성에 태그가 지정되지만 그 값은 유효한 CVE 식별자처럼 보이지 않습니다."
 
-#: src/as-validator-issue-tag.h:1088
-#, fuzzy
-#| msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
-msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
-msgstr "이 문제는 CVE 번호로 보안 취약성에 태그가 지정되지만 그 값은 유효한 CVE 식별자처럼 보이지 않습니다."
+#: src/as-validator-issue-tag.h:1095
+msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
+msgstr ""
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1095
+#: src/as-validator-issue-tag.h:1104
 msgid "This component is missing information about releases. Consider adding a `releases` tag to describe releases and their changes."
 msgstr "이 구성 요소에 릴리스에 대한 정보가 없습니다. 릴리스 및 변경 사항을 설명하기 위해 `releases` 태그를 추가하는 것을 고려하십시오."
 
-#: src/as-validator-issue-tag.h:1100
+#: src/as-validator-issue-tag.h:1109
 msgid "The AppStream specification requires a complete, ISO 8601 date string with at least day-granularity to denote dates. Please ensure the date string is valid."
 msgstr "AppStream 사양에서는 날짜를 표시하기 위해 날짜 단위 이상의 완전한 ISO 8601 날짜 문자열이 필요합니다. 날짜 문자열이 올바른지 확인하십시오."
 
-#: src/as-validator-issue-tag.h:1106
+#: src/as-validator-issue-tag.h:1115
 msgid "This component extends, provides, requires or recommends itself, which is certainly not intended and may confuse users or machines dealing with this metadata."
 msgstr "이 구성 요소는 자신을 확장, 제공, 요구 또는 권장합니다. 이 구성 요소는 확실히 의도된 것이 아니며 이 metadata를 처리하는 사용자 또는 기계를 혼란스럽게 할 수 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1113
+#: src/as-validator-issue-tag.h:1122
 msgid "Licenses for `runtime` components are usually too complex to reflect them in a simple SPDX expression. Consider using a `LicenseRef` and a web URL as value for this component's `project_license`. E.g. `LicenseRef-free=https://example.com/licenses.html`"
 msgstr "'runtime' 구성 요소의 라이센스는 보통 단순한 SPDX 표현식에 반영하기에는 너무 복잡합니다. 이 구성 요소의 'project_license' 값으로 'LicenseRef'와 웹 URL을 사용하는 것을 고려해 보십시오. 예 : 'LicenseRef free=https://example.com/licenses.html '"
 
-#: src/as-validator-issue-tag.h:1119
+#: src/as-validator-issue-tag.h:1128
 #, fuzzy
 msgid "Since a `runtime` component consists of multiple other software components, their component-IDs may be listed in a `<provides/>` section for this runtime."
 msgstr "'runtime' 구성 요소는 여러 다른 소프트웨어 구성 요소로 구성되므로 해당 구성 요소 ID는 이 런타임의 '<provides/>' 섹션에 나열될 수 있습니다."
 
-#: src/as-validator-issue-tag.h:1124
+#: src/as-validator-issue-tag.h:1133
 msgid "The type of the item that the component provides is not known to AppStream."
 msgstr "구성 요소가 제공하는 항목의 유형은 AppStream에 알려져 있지 않습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1130
+#: src/as-validator-issue-tag.h:1139
 msgid "The toplevel `mimetypes` tag is deprecated. Please use `mediatype` tags in a `provides` block instead to indicate that your software provides a media handler for the given types."
 msgstr "최상위 'mimetypes' 태그는 사용되지 않습니다. 대신에 'provides' 블록에서 'mediatype' 태그를 사용하여 소프트웨어가 해당 유형의 미디어 핸들러를 제공한다는 것을 표시하십시오."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1137
+#: src/as-validator-issue-tag.h:1146
 msgid "This component has no `content_rating` tag to provide age rating information. You can generate the tag data online by answering a few questions at https://hughsie.github.io/oars/"
 msgstr "해당 구성요소는 연령 등급 정보를 제공하는 `content_rating`태그가 없습니다. https://hughsie.github.io/oars/ 에서 몇 가지 질문에 답변하면 온라인으로 태그 데이터를 생성할 수 있습니다"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1144
+#: src/as-validator-issue-tag.h:1153
 #, fuzzy
 msgid "The `type` attribute of this `content_rating` element is missing or empty."
 msgstr "이 'content_rating' 요소의 'type' 특성이 없거나 비어 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1150
+#: src/as-validator-issue-tag.h:1159
 #, fuzzy
 msgid "The `type` attribute of the `content_rating` element has an invalid value."
 msgstr "'content_rating' 요소의 'type' 속성에 잘못된 값이 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1156
+#: src/as-validator-issue-tag.h:1165
 msgid "The `content_rating` tag can only contain `content_attribute` children."
 msgstr "'content_rating' 태그에는 'content_attribute' 하위만 포함될 수 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1162
+#: src/as-validator-issue-tag.h:1171
 #, fuzzy
 msgid "The `id` attribute of the `content_attribute` element is missing or empty."
 msgstr "'content_attribute' 요소의 'id' 특성이 없거나 비어 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1168
+#: src/as-validator-issue-tag.h:1177
 #, fuzzy
 msgid "The `id` attribute of the `content_attribute` element has an invalid value."
 msgstr "'content_attribute' 요소의 'id' 특성에 잘못된 값이 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1174
+#: src/as-validator-issue-tag.h:1183
 msgid "The `content_attribute` tag needs a value."
 msgstr "'content_attribute' 태그에는 값이 필요합니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1180
+#: src/as-validator-issue-tag.h:1189
 msgid "The `content_attribute` tag value is unknown."
 msgstr "'content_attribute' 태그 값을 알 수 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1186
+#: src/as-validator-issue-tag.h:1195
 msgid "The `content_attribute` tag value is invalid for the given id."
 msgstr "지정한 ID에 대해 'content_attribute' 태그 값이 잘못되었습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1192
+#: src/as-validator-issue-tag.h:1201
 msgid "A `content_attribute` tag with this ID has already been defined."
 msgstr "이 ID의 'content_attribute' 태그가 이미 정의되어 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1198
+#: src/as-validator-issue-tag.h:1207
 msgid "This `tag` is missing a `namespace` attribute."
 msgstr "이 '태그'에는 'namespace' 속성이 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1204
+#: src/as-validator-issue-tag.h:1213
 msgid "This tag or its namespace contains invalid characters. Only lower-cased ASCII letters, numbers, dots, hyphens and underscores are permitted."
 msgstr "이 태그 또는 네임스페이스에 잘못된 문자가 있습니다. 소문자 ASCII 문자, 숫자, 점, 하이픈 및 밑줄만 허용됩니다."
 
-#: src/as-validator-issue-tag.h:1209
+#: src/as-validator-issue-tag.h:1218
 msgid "The type of this color is not valid."
 msgstr "이 색상의 유형이 잘못되었습니다."
 
-#: src/as-validator-issue-tag.h:1214
+#: src/as-validator-issue-tag.h:1223
 msgid "The value of this color scheme preference is not valid."
 msgstr "이 색 구성표 기본 설정 값이 잘못되었습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1220
+#: src/as-validator-issue-tag.h:1229
 msgid "The name of the color scheme property is wrong. It should be `scheme_preference`."
 msgstr ""
 
-#: src/as-validator-issue-tag.h:1225
+#: src/as-validator-issue-tag.h:1234
 msgid "This color is not a valid HTML color code."
 msgstr "이 색상은 올바른 HTML 색상 코드가 아닙니다."
 
-#: src/as-validator-issue-tag.h:1230
+#: src/as-validator-issue-tag.h:1239
 msgid "A color for this type/scheme combination was already set. Colors must be unique per type/scheme."
 msgstr ""
 
-#: src/as-validator-issue-tag.h:1235
+#: src/as-validator-issue-tag.h:1244
 msgid "The given DOI (Digital Object Identifier) for this reference item is not valid."
 msgstr "이 참조 항목에 대해 지정된 DOI(Digital Object Identifier)가 잘못되었습니다."
 
-#: src/as-validator-issue-tag.h:1240
+#: src/as-validator-issue-tag.h:1249
 msgid "The value for this citation reference item must be an URL to a CFF (Citation File Format) file."
 msgstr "이 인용 참조 항목의 값은 CFF(Citation File Format) 파일의 URL이어야 합니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1246
+#: src/as-validator-issue-tag.h:1255
 msgid "This registry reference item is missing the `name` property to denote the name of the registry it is about."
 msgstr "이 레지스트리 참조 항목에는 해당 레지스트리의 이름을 나타내는 'name' 속성이 없습니다."
 
-#: src/as-validator-issue-tag.h:1251
+#: src/as-validator-issue-tag.h:1260
 msgid "The registry for this reference item is unknown. This may be due to a typing error, or the registry needs to be registered with AppStream."
 msgstr "이 참조 항목의 레지스트리를 알 수 없습니다. 이는 입력 오류로 인해 발생했거나 AppStream에 레지스트리를 등록해야 합니다."
 
-#: src/as-validator-issue-tag.h:1257
+#: src/as-validator-issue-tag.h:1266
 msgid "The reference item is missing a value."
 msgstr "참조 항목에 값이 없습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1263
+#: src/as-validator-issue-tag.h:1272
 msgid "The `custom` tag can only contain `value` children."
 msgstr "'custom' 태그는 'value' 자식만 포함할 수 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1269
+#: src/as-validator-issue-tag.h:1278
 msgid "This `custom` tag value is missing a `key` attribute."
 msgstr "이 'custom' 태그 값에 'key' 속성이 없습니다."
 
-#: src/as-validator-issue-tag.h:1274
+#: src/as-validator-issue-tag.h:1283
 msgid "A key can only be used once."
 msgstr "키는 한 번만 사용할 수 있습니다."
 
-#: src/as-validator-issue-tag.h:1279
+#: src/as-validator-issue-tag.h:1288
 msgid "This custom value is empty."
 msgstr "이 사용자 지정 값은 비어 있습니다."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1285
+#: src/as-validator-issue-tag.h:1294
 #, fuzzy
 msgid "A `keywords` tag must not be localized in metainfo files (upstream metadata). Localize the individual keyword entries instead."
 msgstr "<keywords/> 태그는 metainfo 파일(업스트림 메타데이터)에서 현지화되어서는 안 됩니다. 대신 개별 키워드 항목을 지역화합니다."
@@ -3065,9 +3068,9 @@ msgstr ""
 
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted name.
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted names.
-#: src/as-validator.c:897 src/as-validator.c:1673 src/as-validator.c:1849
-#: src/as-validator.c:2070 src/as-validator.c:2735 src/as-validator.c:2757
-#: src/as-validator.c:2882 src/as-validator.c:3206
+#: src/as-validator.c:897 src/as-validator.c:1684 src/as-validator.c:1860
+#: src/as-validator.c:2081 src/as-validator.c:2746 src/as-validator.c:2768
+#: src/as-validator.c:2893 src/as-validator.c:3217
 #, c-format
 msgid "Found: %s - Allowed: %s"
 msgstr ""
@@ -4475,6 +4478,11 @@ msgstr ""
 #, c-format
 msgid "Please enter a number from 1 to %i: "
 msgstr ""
+
+#, fuzzy
+#~| msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
+#~ msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
+#~ msgstr "이 문제는 CVE 번호로 보안 취약성에 태그가 지정되지만 그 값은 유효한 CVE 식별자처럼 보이지 않습니다."
 
 #~ msgid "Show extra debugging information"
 #~ msgstr "추가 디버깅 정보 표시하기"

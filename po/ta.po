@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
-"POT-Creation-Date: 2026-11-10 20:12+0100\n"
+"POT-Creation-Date: 2026-12-18 10:44+0100\n"
 "PO-Revision-Date: 2026-06-15 03:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/appstream/translations/ta/>\n"
@@ -34,7 +34,7 @@ msgstr "ஆப்ச்ட்ரீம் என்பது ஒரு மேன
 msgid "The <em>appstreamcli</em> command-line tool allows to read, write, and transform AppStream XML or YAML metadata as well as to validate it for compliance with the specification. It also provides easy access to the system metadata pool, for example to query for software that provides a specific Mediatype handler or for installing software by its component identifier."
 msgstr "<em> appstreamcli </em> கட்டளை-வரி கருவி ஆப்ச்ட்ரீம் எக்ச்எம்எல் அல்லது யேஎம்எல் மெட்டாடேட்டாவைப் படிக்க, எழுத மற்றும் மாற்ற அனுமதிக்கிறது, அத்துடன் விவரக்குறிப்புக்கு இணங்க அதை சரிபார்க்கவும் அனுமதிக்கிறது. இது கணினி மேனிலை தரவு குளத்திற்கு எளிதாக அணுகலை வழங்குகிறது, எடுத்துக்காட்டாக ஒரு குறிப்பிட்ட மீடியா வகை கையாளுபவரை வழங்கும் மென்பொருளுக்காக அல்லது அதன் கூறு அடையாளங்காட்டியால் மென்பொருளை நிறுவுவதற்கு வினவல்."
 
-#: src/as-cache.c:1010
+#: src/as-cache.c:1085
 #, c-format
 msgid "Cache location '%s' is not writable."
 msgstr "கேச் இருப்பிடம் '%s' எழுத முடியாதவை அல்ல."
@@ -1468,29 +1468,29 @@ msgstr "மைக்ரோசாப்ட் சாளரங்கள்"
 #. provide a list of words in your language that people are likely
 #. to include in a search but that should normally be ignored in
 #. the search.
-#: src/as-pool.c:102
+#: src/as-pool.c:113
 msgid "app;application;package;program;programme;suite;tool"
 msgstr "பயன்; பயன்பாடு; தொகுப்பு; நிரல்; நிகழ்ச்சி; தொகுப்பு; கருவி"
 
-#: src/as-pool.c:1237
+#: src/as-pool.c:1374
 msgid "Metadata files have errors:"
 msgstr "மேனிலை தரவு கோப்புகளில் பிழைகள் உள்ளன:"
 
-#: src/as-pool.c:2565
+#: src/as-pool.c:2985
 msgid "Group"
 msgstr "குழு"
 
-#: src/as-pool.c:2620
+#: src/as-pool.c:3040
 msgid "Iconsets"
 msgstr "ஐகான்செட்டுகள்"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2668
+#: src/as-pool.c:3088
 msgid "Data from locally installed software"
 msgstr "உள்நாட்டில் நிறுவப்பட்ட மென்பொருளிலிருந்து தரவு"
 
 #. TRANSLATORS: Info in appstreamcli status about OS data origin
-#: src/as-pool.c:2671
+#: src/as-pool.c:3091
 msgid "Software catalog data"
 msgstr "மென்பொருள் பட்டியல் தரவு"
 
@@ -2543,458 +2543,461 @@ msgstr "இந்த `launchable` குறிச்சொல் அறியப
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
+msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
+msgstr ""
+
+#. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
+#: src/as-validator-issue-tag.h:714
 msgid "This `bundle` tag has an unknown type and can not be used."
 msgstr "இந்த `bundle` குறிச்சொல் அறியப்படாத வகையைக் கொண்டுள்ளது மற்றும் பயன்படுத்த முடியாது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:713
+#: src/as-validator-issue-tag.h:720
 msgid "The `update_contact` tag should not be included in catalog AppStream XML."
 msgstr "`update_contact` குறிச்சொல் அட்டவணை AppStream நீகுமொ இல் சேர்க்கப்படக் கூடாது."
 
-#: src/as-validator-issue-tag.h:718
+#: src/as-validator-issue-tag.h:725
 msgid "This tag is a GNOME-specific extension to AppStream and not part of the official specification. Do not expect it to work in all implementations and in all software centers."
 msgstr "இந்த குறிச்சொல் ஆப்ச்ட்ரீமுக்கு ஒரு க்னோம்-குறிப்பிட்ட நீட்டிப்பு மற்றும் அதிகாரப்பூர்வ விவரக்குறிப்பின் ஒரு பகுதியாக இல்லை. இது அனைத்து செயலாக்கங்களிலும் அனைத்து மென்பொருள் மையங்களிலும் செயல்படும் என்று எதிர்பார்க்க வேண்டாம்."
 
-#: src/as-validator-issue-tag.h:724
+#: src/as-validator-issue-tag.h:731
 msgid "Found invalid tag. Non-standard tags should be prefixed with `x-`. AppStream also provides the <custom/> tag to add arbitrary custom data to metainfo files. This tag is read by AppStream libraries and may be useful instead of defining new custom toplevel or `x-`-prefixed tags if you just want to add custom data to a metainfo file."
 msgstr "தவறான குறிச்சொல் காணப்பட்டது. தரமற்ற குறிச்சொற்கள் `x-` உடன் முன்னொட்டு இருக்க வேண்டும். மீள்தரவு கோப்புகளில் தன்னிச்சையான தனிப்பயன் தரவைச் சேர்க்க ஆப்ச்ட்ரீம் <custom/> குறிச்சொல்லையும் வழங்குகிறது. இந்தக் குறிச்சொல் ஆப்ச்ட்ரீம் நூலகங்களால் படிக்கப்படுகிறது, மேலும் நீங்கள் ஒரு மெட்டேன்ஃபோ கோப்பில் தனிப்பயன் தரவைச் சேர்க்க விரும்பினால் புதிய தனிப்பயன் டோப்ல்வெல் அல்லது `x-`-ப்ரீஃபிக்ச் செய்யப்பட்ட குறிச்சொற்களை வரையறுப்பதற்குப் பதிலாகப் பயனுள்ளதாக இருக்கும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:732
+#: src/as-validator-issue-tag.h:739
 msgid "The essential tag `metadata_license` is missing. A license for the metadata itself always has to be defined."
 msgstr "அத்தியாவசிய குறிச்சொல் `metadata_license` இல்லை. மெட்டாடேட்டாவிற்கான உரிமம் எப்போதும் வரையறுக்கப்பட வேண்டும்."
 
-#: src/as-validator-issue-tag.h:737
+#: src/as-validator-issue-tag.h:744
 msgid "The component is missing a long description. Components of this type must have a long description."
 msgstr "கூறு ஒரு நீண்ட விளக்கத்தைக் காணவில்லை. இந்த வகையின் கூறுகள் நீண்ட விளக்கத்தைக் கொண்டிருக்க வேண்டும்."
 
-#: src/as-validator-issue-tag.h:742
+#: src/as-validator-issue-tag.h:749
 msgid "It would be useful to add a long description to this font to present it better to users."
 msgstr "பயனர்களுக்கு சிறப்பாக வழங்க இந்த எழுத்துருவில் நீண்ட விளக்கத்தை சேர்ப்பது பயனுள்ளதாக இருக்கும்."
 
-#: src/as-validator-issue-tag.h:747
+#: src/as-validator-issue-tag.h:754
 msgid "It is recommended to add a long description to this component to present it better to users."
 msgstr "பயனர்களுக்கு சிறப்பாக வழங்க இந்த கூறுக்கு நீண்ட விளக்கத்தை சேர்க்க பரிந்துரைக்கப்படுகிறது."
 
-#: src/as-validator-issue-tag.h:752
+#: src/as-validator-issue-tag.h:759
 msgid "This generic component is missing a long description. It may be useful to add one."
 msgstr "இந்த பொதுவான கூறு ஒரு நீண்ட விளக்கத்தைக் காணவில்லை. ஒன்றைச் சேர்ப்பது பயனுள்ளதாக இருக்கும்."
 
-#: src/as-validator-issue-tag.h:757
+#: src/as-validator-issue-tag.h:764
 msgid "The component is missing an untranslated long description, but has a translated one for the English locale. You need to provide a locale-less description in English as translation template."
 msgstr "இந்தக் கூறு மொழிபெயர்க்கப்படாத நீண்ட விளக்கத்தைக் காணவில்லை, ஆனால் ஆங்கில மொழிக்கான மொழிபெயர்க்கப்பட்ட விளக்கத்தைக் கொண்டுள்ளது. மொழிபெயர்ப்பு டெம்ப்ளேட்டாக ஆங்கிலத்தில் மொழிபெயர்ப்பற்ற விளக்கத்தை வழங்க வேண்டும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:764
+#: src/as-validator-issue-tag.h:771
 msgid "This `desktop-application` component is missing a `desktop-id` launchable tag. This means that this application can not be launched and has no association with its desktop-entry file. It also means no icon data or category information from the desktop-entry file will be available, which will result in this application being ignored entirely."
 msgstr "இந்த `desktop-application` கூறு`desktop-id` தொடங்கக்கூடிய குறிச்சொல்லைக் காணவில்லை. இதன் பொருள் இந்தப் பயன்பாட்டைத் தொடங்க முடியாது மற்றும் அதன் டெச்க்டாப்-நுழைவு கோப்புடன் எந்தத் தொடர்பும் இல்லை. டெச்க்டாப்-என்ட்ரி கோப்பிலிருந்து படவுரு தரவு அல்லது வகை தகவல்கள் எதுவும் கிடைக்காது என்பதும் இதன் பொருள், இதன் விளைவாக இந்தப் பயன்பாடு முற்றிலும் புறக்கணிக்கப்படும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:773
+#: src/as-validator-issue-tag.h:780
 msgid "This `desktop-application` component has no `desktop-id` launchable tag, however it contains all the necessary information to display the application. The omission of the launchable entry means that this application can not be launched directly from installers or software centers. If this is intended, this information can be ignored, otherwise it is strongly recommended to add a launchable tag as well."
 msgstr "இந்த `desktop-application` கூறுக்கு`desktop-id` தொடங்கக்கூடிய குறிச்சொல் இல்லை, இருப்பினும் பயன்பாட்டைக் காண்பிக்க தேவையான அனைத்து தகவல்களும் இதில் உள்ளன. தொடங்கக்கூடிய நுழைவைத் தவிர்ப்பது என்பது இந்தப் பயன்பாட்டை நிறுவிகள் அல்லது மென்பொருள் மையங்களிலிருந்து நேரடியாகத் தொடங்க முடியாது என்பதாகும். இது நோக்கம் கொண்டால், இந்தத் தகவலைப் புறக்கணிக்க முடியும், இல்லையெனில் தொடங்கக்கூடிய குறிச்சொல்லையும் சேர்க்க கடுமையாகப் பரிந்துரைக்கப்படுகிறது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:783
+#: src/as-validator-issue-tag.h:790
 msgid "Type `console-application` component, but no information about binaries in $PATH was provided via a `provides/binary` tag."
 msgstr "`console-application` கூறு எனத் தட்டச்சு செய்க, ஆனால் $ பாதையில் உள்ள பைனரிகளைப் பற்றிய எந்தத் தகவலும்`provides/binary` குறிச்சொல் வழியாக வழங்கப்படவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:789
+#: src/as-validator-issue-tag.h:796
 msgid "This `web-application` component is missing a `launchable` tag of type `url`."
 msgstr "இந்த `web-application` கூறு`url` வகை `launchable` குறிச்சொல்லைக் காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:795
+#: src/as-validator-issue-tag.h:802
 msgid "This `web-application` component is missing a `icon` tag to specify a valid icon."
 msgstr "சரியான ஐகானைக் குறிப்பிட இந்த `web-application` கூறு`icon` குறிச்சொல்லைக் காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:801
+#: src/as-validator-issue-tag.h:808
 msgid "This `web-application` component is missing categorizations. A `categories` block is likely missing."
 msgstr "இந்த `web-application` கூறு வகைப்படுத்தல்களைக் காணவில்லை. ஒரு `categories` தொகுதி காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:807
+#: src/as-validator-issue-tag.h:814
 msgid "Type `font` component, but no font information was provided via a `provides/font` tag."
 msgstr "`font` கூறு எனத் தட்டச்சு செய்க, ஆனால் எழுத்துருத் தகவல்கள்`provides/font` குறிச்சொல் வழியாக வழங்கப்படவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:813
+#: src/as-validator-issue-tag.h:820
 msgid "Type `driver` component, but no modalias information was provided via a `provides/modalias` tag."
 msgstr "`driver`கூறு எனத் தட்டச்சு செய்க, ஆனால்`provides/modalias` குறிச்சொல் வழியாக எந்த மோடாலியாச் தகவலும் வழங்கப்படவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:819
+#: src/as-validator-issue-tag.h:826
 msgid "An `extends` tag is specified, but the component is not of type `addon`, `localization` or `repository`."
 msgstr "ஒரு `extends` குறிச்சொல் குறிப்பிடப்பட்டுள்ளது, ஆனால் கூறு`addon`, `localization` அல்லது`repository` வகை அல்ல."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:825
+#: src/as-validator-issue-tag.h:832
 msgid "The component is an addon, but no `extends` tag was specified."
 msgstr "கூறு ஒரு துணை நிரல், ஆனால் `extends`குறிச்சொல் குறிப்பிடப்படவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:831
+#: src/as-validator-issue-tag.h:838
 msgid "This `localization` component is missing an `extends` tag, to specify the components it adds localization to."
 msgstr "இந்த `localization` கூறு ஒரு`extends` குறிச்சொல்லைக் காணவில்லை, அது உள்ளூர்மயமாக்கலை சேர்க்கும் கூறுகளைக் குறிப்பிட."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:837
+#: src/as-validator-issue-tag.h:844
 msgid "This `localization` component does not define any languages this localization is for."
 msgstr "இந்த `localization` கூறு இந்த உள்ளூர்மயமாக்கல் எந்த மொழிகளையும் வரையறுக்காது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:843
+#: src/as-validator-issue-tag.h:850
 msgid "This `service` component is missing a `launchable` tag of type `service`."
 msgstr "இந்த `service` கூறு`service`வகை `launchable` குறிச்சொல்லைக் காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:849
+#: src/as-validator-issue-tag.h:856
 msgid "Suggestions of any type other than `upstream` are not allowed in metainfo files."
 msgstr "`upstream` தவிர வேறு எந்த வகையின் பரிந்துரைகளும் மெட்டேன்ஃபோ கோப்புகளில் அனுமதிக்கப்படாது."
 
-#: src/as-validator-issue-tag.h:854
+#: src/as-validator-issue-tag.h:861
 msgid "The category name is not valid. Refer to the XDG Menu Specification for a list of valid category names."
 msgstr "வகை பெயர் செல்லுபடியாகாது. செல்லுபடியாகும் வகை பெயர்களின் பட்டியலுக்கு XDG பட்டியல் விவரக்குறிப்பைப் பார்க்கவும்."
 
-#: src/as-validator-issue-tag.h:859
+#: src/as-validator-issue-tag.h:866
 msgid "All categories for this component have been ignored, either because they were invalid or because they are of low quality (e.g. custom 'X-' prefixed or toolkit ones like 'GTK' or 'Qt'). Please fix your category names, or add more categories."
 msgstr "இந்த கூறுகளுக்கான அனைத்து வகைகளும் புறக்கணிக்கப்பட்டுள்ளன, அவை தவறானவை என்பதால் அல்லது அவை குறைந்த தகுதி வாய்ந்தவை என்பதால் (எ.கா. தனிப்பயன் 'எக்ச்-' முன்னொட்டு அல்லது 'சி.டி.கே' அல்லது 'க்யூடி' போன்ற கருவித்தொகுப்பு). உங்கள் வகை பெயர்களை சரிசெய்யவும் அல்லது மேலும் வகைகளைச் சேர்க்கவும்."
 
-#: src/as-validator-issue-tag.h:865
+#: src/as-validator-issue-tag.h:872
 msgid "This component is in no valid categories, even though it should be. Please check its metainfo file and desktop-entry file."
 msgstr "இந்த கூறு இருக்க வேண்டும் என்றாலும், சரியான வகைகளில் இல்லை. அதன் மெட்டேன்ஃபோ கோப்பு மற்றும் டெச்க்டாப்-என்ட்ரி கோப்பை சரிபார்க்கவும்."
 
-#: src/as-validator-issue-tag.h:870
+#: src/as-validator-issue-tag.h:877
 msgid "The screenshot caption is too long (should be <= 100 characters)"
 msgstr "திரைக்காட்சி தலைப்பு மிக நீளமானது (<= 100 எழுத்துக்கள் இருக்க வேண்டும்)"
 
-#: src/as-validator-issue-tag.h:875
+#: src/as-validator-issue-tag.h:882
 msgid "Unable to read file."
 msgstr "கோப்பைப் படிக்க முடியவில்லை."
 
-#: src/as-validator-issue-tag.h:880
+#: src/as-validator-issue-tag.h:887
 msgid "The XML of this file is malformed."
 msgstr "இந்த கோப்பின் எக்ச்எம்எல் தவறாக உள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:886
+#: src/as-validator-issue-tag.h:893
 msgid "Invalid tag found in catalog metadata. Only `component` tags are permitted."
 msgstr "அட்டவணை மெட்டாடேட்டாவில் தவறான குறிச்சொல் காணப்படுகிறது. `component` குறிச்சொற்கள் மட்டுமே அனுமதிக்கப்படுகின்றன."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:892
+#: src/as-validator-issue-tag.h:899
 msgid "The metainfo file uses an ancient version of the AppStream specification, which can not be validated. Please migrate it to version 0.6 (or higher). Modern files use the `component` root tag and include many other differences, so check for changes carefully when modernizing the data."
 msgstr "மெட்டேன்ஃபோ கோப்பு ஆப்ச்ட்ரீம் விவரக்குறிப்பின் பண்டைய பதிப்பைப் பயன்படுத்துகிறது, அதைச் சரிபார்க்க முடியாது. தயவுசெய்து அதைப் பதிப்பு 0.6 (அல்லது அதற்கு மேற்பட்ட) க்கு மாற்றவும். நவீன கோப்புகள் `component` ரூட் குறிச்சொல்லைப் பயன்படுத்துகின்றன மற்றும் பல வேறுபாடுகளை உள்ளடக்குகின்றன, எனவே தரவை நவீனமயமாக்கும்போது மாற்றங்களைக் கவனமாகச் சரிபார்."
 
-#: src/as-validator-issue-tag.h:898
+#: src/as-validator-issue-tag.h:905
 msgid "This XML document has an unknown root tag. Maybe this file is not a metainfo document?"
 msgstr "இந்த எக்ச்எம்எல் ஆவணத்தில் அறியப்படாத ரூட் குறிச்சொல் உள்ளது. ஒருவேளை இந்த கோப்பு ஒரு மெட்டேன்ஃபோ ஆவணம் அல்லவா?"
 
-#: src/as-validator-issue-tag.h:903
+#: src/as-validator-issue-tag.h:910
 msgid "The metainfo filename does not match the component ID."
 msgstr "மெட்டேன்ஃபோ கோப்பு பெயர் கூறு ஐடியுடன் பொருந்தவில்லை."
 
-#: src/as-validator-issue-tag.h:908
+#: src/as-validator-issue-tag.h:915
 msgid "Unable to load the desktop-entry file associated with this component."
 msgstr "இந்த கூறுடன் தொடர்புடைய டெச்க்டாப்-நுழைவு கோப்பை ஏற்ற முடியவில்லை."
 
-#: src/as-validator-issue-tag.h:913
+#: src/as-validator-issue-tag.h:920
 msgid "This component metadata refers to a non-existing .desktop file."
 msgstr "இந்த கூறு மேனிலை தரவு இல்லாத .desktop கோப்பைக் குறிக்கிறது."
 
-#: src/as-validator-issue-tag.h:918
+#: src/as-validator-issue-tag.h:925
 msgid "A category defined in the desktop-entry file is not valid. Refer to the XDG Menu Specification for a list of valid categories."
 msgstr "டெச்க்டாப்-என்ட்ரி கோப்பில் வரையறுக்கப்பட்ட ஒரு வகை செல்லுபடியாகாது. செல்லுபடியாகும் வகைகளின் பட்டியலுக்கு XDG பட்டியல் விவரக்குறிப்பைப் பார்க்கவும்."
 
-#: src/as-validator-issue-tag.h:923
+#: src/as-validator-issue-tag.h:930
 msgid "Error while reading some data from the desktop-entry file."
 msgstr "டெச்க்டாப்-என்ட்ரி கோப்பிலிருந்து சில தரவைப் படிக்கும்போது பிழை."
 
-#: src/as-validator-issue-tag.h:928
+#: src/as-validator-issue-tag.h:935
 msgid "The value of this desktop-entry field contains invalid or non-printable UTF-8 characters, which can not be displayed properly."
 msgstr "இந்த டெச்க்டாப்-நுழைவு புலத்தின் மதிப்பில் தவறான அல்லது அச்சிடப்படாத யுடிஎஃப் -8 எழுத்துக்கள் உள்ளன, அவை சரியாக காட்ட முடியாது."
 
-#: src/as-validator-issue-tag.h:933
+#: src/as-validator-issue-tag.h:940
 msgid "The locale of this localized desktop-entry key is not a valid POSIX locale name, so the key was ignored. Locales should look like `de`, `pt_BR` or `sr@latin`, as described in the Desktop Entry Specification."
 msgstr ""
 
-#: src/as-validator-issue-tag.h:939
+#: src/as-validator-issue-tag.h:946
 msgid "This desktop-entry field value is quoted, which is likely unintentional."
 msgstr "இந்த டெச்க்டாப்-நுழைவு புல மதிப்பு மேற்கோள் காட்டப்பட்டுள்ளது, இது தற்செயலாக இருக்கலாம்."
 
-#: src/as-validator-issue-tag.h:944
+#: src/as-validator-issue-tag.h:951
 msgid "This desktop-entry file has the 'Hidden' property set. This is wrong for vendor-installed .desktop files, and nullifies all effects this .desktop file has (including MIME associations), which most certainly is not intentional."
 msgstr "இந்த டெச்க்டாப்-என்ட்ரி கோப்பில் 'மறைக்கப்பட்ட' சொத்து தொகுப்பு உள்ளது. விற்பனையாளர் நிறுவப்பட்ட .desktop கோப்புகளுக்கு இது தவறானது, மேலும் இந்த அனைத்து விளைவுகளையும் ரத்து செய்கிறது .Desktop கோப்பில் (MIME சங்கங்கள் உட்பட) உள்ளது, இது நிச்சயமாக வேண்டுமென்றே இல்லை."
 
-#: src/as-validator-issue-tag.h:950
+#: src/as-validator-issue-tag.h:957
 msgid "This desktop-entry file has the 'OnlyShowIn' property set with an empty value. This might not be intended, as this will hide the application from all desktops. If you do want to hide the application from all desktops, using 'NoDisplay=true' is more explicit."
 msgstr "இந்த டெச்க்டாப்-என்ட்ரி கோப்பில் வெற்று மதிப்புடன் 'ஒரே சோவின்' சொத்து உள்ளது. இது நோக்கமாக இருக்காது, ஏனெனில் இது எல்லா டெச்க்டாப்புகளிலிருந்தும் பயன்பாட்டை மறைக்கும். எல்லா டெச்க்டாப்புகளிலிருந்தும் பயன்பாட்டை மறைக்க விரும்பினால், 'nodisplay = true' ஐப் பயன்படுத்துவது மிகவும் வெளிப்படையானது."
 
-#: src/as-validator-issue-tag.h:956
+#: src/as-validator-issue-tag.h:963
 msgid "No AppStream metadata was found in this directory or directory tree."
 msgstr "இந்த அடைவு அல்லது அடைவு மரத்தில் ஆப்ச்ட்ரீம் மேனிலை தரவு எதுவும் காணப்படவில்லை."
 
 #. pedantic because not everything which has metadata is an application
-#: src/as-validator-issue-tag.h:961
+#: src/as-validator-issue-tag.h:968
 msgid "No XDG applications directory found."
 msgstr "எக்ச்.டி.சி பயன்பாடுகள் கோப்பகம் இல்லை."
 
-#: src/as-validator-issue-tag.h:966
+#: src/as-validator-issue-tag.h:973
 msgid "The metainfo file is stored in a legacy path. Please place it in `/usr/share/metainfo/`."
 msgstr "மெட்டேன்ஃபோ கோப்பு ஒரு மரபு பாதையில் சேமிக்கப்படுகிறது. தயவுசெய்து அதை `/usr/share/metainfo/` இல் வைக்கவும்."
 
-#: src/as-validator-issue-tag.h:971
+#: src/as-validator-issue-tag.h:978
 msgid "The metainfo file specifies multiple components. This is not allowed."
 msgstr "Metainfo கோப்பு பல கூறுகளைக் குறிப்பிடுகிறது. இது அனுமதிக்கப்படவில்லை."
 
-#: src/as-validator-issue-tag.h:976
+#: src/as-validator-issue-tag.h:983
 msgid "The releases are not sorted in a latest to oldest version order. This is required as some tools will assume that the latest version is always at the top. Sorting releases also increases overall readability of the metainfo file."
 msgstr "வெளியீடுகள் அண்மைக் கால முதல் பழமையான பதிப்பு வரிசையில் வரிசைப்படுத்தப்படவில்லை. அண்மைக் கால பதிப்பு எப்போதும் மேலே உள்ளது என்று சில கருவிகள் கருதுவதால் இது தேவைப்படுகிறது. வரிசையாக்க வெளியீடுகள் மெட்டேன்ஃபோ கோப்பின் ஒட்டுமொத்த வாசிப்புத்திறனையும் அதிகரிக்கிறது."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
-#: src/as-validator-issue-tag.h:984
+#: src/as-validator-issue-tag.h:991
 msgid "The type of the releases block is invalid. It needs to either `embedded` (the default) or `external`."
 msgstr "வெளியீட்டு தொகுதியின் வகை தவறானது. இது `embedded` (இயல்புநிலை) அல்லது`external` வேண்டும்."
 
-#: src/as-validator-issue-tag.h:989
+#: src/as-validator-issue-tag.h:996
 msgid "The URL to an external release metadata file is insecure. This is not allowed, please use HTTPS URLs only."
 msgstr "வெளிப்புற வெளியீட்டு மேனிலை தரவு கோப்பிற்கான முகவரி பாதுகாப்பற்றது. இது அனுமதிக்கப்படவில்லை, தயவுசெய்து HTTPS முகவரி களை மட்டுமே பயன்படுத்தவும்."
 
-#: src/as-validator-issue-tag.h:994
+#: src/as-validator-issue-tag.h:1001
 msgid "Failed to download release metadata."
 msgstr "வெளியீட்டு மெட்டாடேட்டாவைப் பதிவிறக்குவதில் தோல்வி."
 
-#: src/as-validator-issue-tag.h:999
+#: src/as-validator-issue-tag.h:1006
 msgid "A local release metadata file was not found. It is strongly recommended to validate this metadata together with the main MetaInfo file."
 msgstr "உள்ளக வெளியீட்டு மேனிலை தரவு கோப்பு கிடைக்கவில்லை. இந்த மெட்டாடேட்டாவை முதன்மையான மெட்டேன்ஃபோ கோப்புடன் சரிபார்க்க கடுமையாக பரிந்துரைக்கப்படுகிறது."
 
-#: src/as-validator-issue-tag.h:1005
+#: src/as-validator-issue-tag.h:1012
 msgid "The value set as release urgency is not a known urgency value."
 msgstr "வெளியீட்டு அவசரமாக அமைக்கப்பட்ட மதிப்பு அறியப்பட்ட அவசர மதிப்பு அல்ல."
 
-#: src/as-validator-issue-tag.h:1010
+#: src/as-validator-issue-tag.h:1017
 msgid "The value set as release type is invalid."
 msgstr "வெளியீட்டு வகையாக அமைக்கப்பட்ட மதிப்பு தவறானது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1016
+#: src/as-validator-issue-tag.h:1023
 msgid "The release is missing the `version` property."
 msgstr "வெளியீடு `version` சொத்தைக் காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1022
+#: src/as-validator-issue-tag.h:1029
 msgid "The release entry is missing either the `date` (preferred) or the `timestamp` property."
 msgstr "வெளியீடு `date` (விருப்பமான) அல்லது`timestamp` சொத்தைக் காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1028
+#: src/as-validator-issue-tag.h:1035
 msgid "The release entry is missing the `date` property. Ensure to add it before publishing the snapshot release."
 msgstr "வெளியீட்டுப் பதிவில் `date` பண்பு இல்லை. ஸ்னாப்ஷாட் வெளியீட்டை வெளியிடுவதற்கு முன்பு அதைச் சேர்ப்பதை உறுதிசெய்யவும்."
 
-#: src/as-validator-issue-tag.h:1033
+#: src/as-validator-issue-tag.h:1040
 msgid "The release timestamp is invalid."
 msgstr "வெளியீட்டு நேர முத்திரை தவறானது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1039
+#: src/as-validator-issue-tag.h:1046
 msgid "The release description must be put inside a `description` tag"
 msgstr "வெளியீட்டு விளக்கம் ஒரு `description` குறிச்சொல்லுக்குள் வைக்கப்பட வேண்டும்"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1045
+#: src/as-validator-issue-tag.h:1052
 msgid "The value set as artifact type is invalid. Must be either `source` or `binary`."
 msgstr "கலைப்பொருள் வகையாக அமைக்கப்பட்ட மதிப்பு தவறானது. `source` அல்லது`binary` ஆக இருக்க வேண்டும்."
 
-#: src/as-validator-issue-tag.h:1050
+#: src/as-validator-issue-tag.h:1057
 msgid "The value set as artifact bundle type is invalid."
 msgstr "கலைப்பொருள் மூட்டை வகையாக அமைக்கப்பட்ட மதிப்பு தவறானது."
 
-#: src/as-validator-issue-tag.h:1055
+#: src/as-validator-issue-tag.h:1062
 msgid "The platform triplet for this release is invalid. It must be in the form of `architecture-oskernel-osenv` - refer to the AppStream documentation or information on normalized GNU triplets for more information and valid fields."
 msgstr "இந்த வெளியீட்டிற்கான மேடை மும்மடங்கு தவறானது. இது `architecture-oskernel-osenv` வடிவத்தில் இருக்க வேண்டும்-மேலும் செய்தி மற்றும் செல்லுபடியாகும் புலங்களுக்கு ஆப்ச்ட்ரீம் ஆவணங்கள் அல்லது இயல்பாக்கப்பட்ட குனு மும்மூர்த்திகளின் தகவல்களைப் பார்க்கவும்."
 
-#: src/as-validator-issue-tag.h:1062
+#: src/as-validator-issue-tag.h:1069
 msgid "The selected checksumming algorithm is unsupported or unknown."
 msgstr "தேர்ந்தெடுக்கப்பட்ட செக்சம்மிங் வழிமுறை ஆதரிக்கப்படாதது அல்லது தெரியவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1068
+#: src/as-validator-issue-tag.h:1075
 msgid "The size type is unknown. Must be `download` or `installed`."
 msgstr "அளவு வகை தெரியவில்லை. `download` அல்லது`installed` இருக்க வேண்டும்."
 
-#: src/as-validator-issue-tag.h:1073
+#: src/as-validator-issue-tag.h:1080
 msgid "The artifact filename must be a file basename, not a (relative or absolute) path."
 msgstr "கலைப்பொருள் கோப்பு பெயர் ஒரு (உறவினர் அல்லது முழுமையான) பாதை அல்ல, ஒரு கோப்பு அடிப்படை பெயராக இருக்க வேண்டும்."
 
-#: src/as-validator-issue-tag.h:1078
+#: src/as-validator-issue-tag.h:1085
 msgid "The value set as release issue type is invalid."
 msgstr "வெளியீட்டு பிழை வகையாக அமைக்கப்பட்ட மதிப்பு தவறானது."
 
-#: src/as-validator-issue-tag.h:1083
+#: src/as-validator-issue-tag.h:1090
 msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
 msgstr "சி.வி.இ எண்ணுடன் பாதுகாப்பு பாதிப்புக்கு இந்த சிக்கல் குறிக்கப்பட்டுள்ளது, ஆனால் அதன் மதிப்பு செல்லுபடியாகும் சி.வி.இ அடையாளங்காட்டியாகத் தெரியவில்லை."
 
-#: src/as-validator-issue-tag.h:1088
-#, fuzzy
-#| msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
-msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
-msgstr "சி.வி.இ எண்ணுடன் பாதுகாப்பு பாதிப்புக்கு இந்த சிக்கல் குறிக்கப்பட்டுள்ளது, ஆனால் அதன் மதிப்பு செல்லுபடியாகும் சி.வி.இ அடையாளங்காட்டியாகத் தெரியவில்லை."
+#: src/as-validator-issue-tag.h:1095
+msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
+msgstr ""
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1095
+#: src/as-validator-issue-tag.h:1104
 msgid "This component is missing information about releases. Consider adding a `releases` tag to describe releases and their changes."
 msgstr "இந்தக் கூறு வெளியீடுகள்பற்றிய தகவல்களைக் காணவில்லை. வெளியீடுகள் மற்றும் அவற்றின் மாற்றங்களை விவரிக்க `releases` குறிச்சொல்லைச் சேர்ப்பதைக் கவனியுங்கள்."
 
-#: src/as-validator-issue-tag.h:1100
+#: src/as-validator-issue-tag.h:1109
 msgid "The AppStream specification requires a complete, ISO 8601 date string with at least day-granularity to denote dates. Please ensure the date string is valid."
 msgstr "ஆப்ச்ட்ரீம் விவரக்குறிப்புக்கு தேதிகளைக் குறிக்க குறைந்தபட்சம் பகல்-கிரானுலரிட்டி கொண்ட முழுமையான, ஐஎச்ஓ 8601 தேதி சரம் தேவைப்படுகிறது. தேதி சரம் செல்லுபடியாகும் என்பதை உறுதிப்படுத்தவும்."
 
-#: src/as-validator-issue-tag.h:1106
+#: src/as-validator-issue-tag.h:1115
 msgid "This component extends, provides, requires or recommends itself, which is certainly not intended and may confuse users or machines dealing with this metadata."
 msgstr "இந்த கூறு தன்னை விரிவுபடுத்துகிறது, வழங்குகிறது, தேவைப்படுகிறது அல்லது பரிந்துரைக்கிறது, இது நிச்சயமாக நோக்கம் இல்லை மற்றும் இந்த மெட்டாடேட்டாவைக் கையாளும் பயனர்கள் அல்லது இயந்திரங்களை குழப்பக்கூடும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1113
+#: src/as-validator-issue-tag.h:1122
 msgid "Licenses for `runtime` components are usually too complex to reflect them in a simple SPDX expression. Consider using a `LicenseRef` and a web URL as value for this component's `project_license`. E.g. `LicenseRef-free=https://example.com/licenses.html`"
 msgstr "`runtime` கூறுகளுக்கான உரிமங்கள் பொதுவாக ஒரு எளிய SPDX வெளிப்பாட்டில் பிரதிபலிக்க மிகவும் சிக்கலானவை. இந்தக் கூறுகளின் `project_license` க்கான மதிப்பாக`LicenseRef` மற்றும் ஒரு வலை முகவரி ஐப் பயன்படுத்துவதைக் கவனியுங்கள். எ.கா. `LicenseRef-free=https://example.com/licenses.html`"
 
-#: src/as-validator-issue-tag.h:1119
+#: src/as-validator-issue-tag.h:1128
 msgid "Since a `runtime` component consists of multiple other software components, their component-IDs may be listed in a `<provides/>` section for this runtime."
 msgstr "ஒரு `runtime` கூறு பல பிற மென்பொருள் கூறுகளைக் கொண்டிருப்பதால், அவற்றின் கூறு-ஐடிகள் இந்த இயக்க நேரத்திற்கான`<provides/>`பிரிவில் பட்டியலிடப்படலாம்."
 
-#: src/as-validator-issue-tag.h:1124
+#: src/as-validator-issue-tag.h:1133
 msgid "The type of the item that the component provides is not known to AppStream."
 msgstr "கூறு வழங்கும் உருப்படியின் வகை ஆப்ச்ட்ரீமுக்குத் தெரியவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1130
+#: src/as-validator-issue-tag.h:1139
 msgid "The toplevel `mimetypes` tag is deprecated. Please use `mediatype` tags in a `provides` block instead to indicate that your software provides a media handler for the given types."
 msgstr "டோப்ல்வெல் `mimetypes` குறிச்சொல் நீக்கப்பட்டது. கொடுக்கப்பட்ட வகைகளுக்கு உங்கள் மென்பொருள் ஒரு ஊடக கையாளுபவரை `provides` என்பதைக் குறிக்க `mediatype` குறிச்சொற்களைப் பயன்படுத்தவும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1137
+#: src/as-validator-issue-tag.h:1146
 msgid "This component has no `content_rating` tag to provide age rating information. You can generate the tag data online by answering a few questions at https://hughsie.github.io/oars/"
 msgstr "இந்தக் கூறுக்கு அகவை மதிப்பீட்டு தகவல்களை வழங்க `content_rating` குறிச்சொல் இல்லை. Https://hughsie.github.io/oars/ இல் சில கேள்விகளுக்குப் பதிலளிப்பதன் மூலம் நீங்கள் டேக் தரவை ஆன்லைனில் உருவாக்கலாம்"
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1144
+#: src/as-validator-issue-tag.h:1153
 msgid "The `type` attribute of this `content_rating` element is missing or empty."
 msgstr "இந்த `content_rating` உறுப்பின்`type` பண்புக்கூறு இல்லை அல்லது காலியாக உள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1150
+#: src/as-validator-issue-tag.h:1159
 msgid "The `type` attribute of the `content_rating` element has an invalid value."
 msgstr "`content_rating` உறுப்பின்`type` பண்புக்கூறு தவறான மதிப்பைக் கொண்டுள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1156
+#: src/as-validator-issue-tag.h:1165
 msgid "The `content_rating` tag can only contain `content_attribute` children."
 msgstr "`content_rating` குறிச்சொல்லில்`content_attribute` குழந்தைகளை மட்டுமே கொண்டிருக்க முடியும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1162
+#: src/as-validator-issue-tag.h:1171
 msgid "The `id` attribute of the `content_attribute` element is missing or empty."
 msgstr "`content_attribute` உறுப்பின்`id` பண்புக்கூறு இல்லை அல்லது காலியாக உள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1168
+#: src/as-validator-issue-tag.h:1177
 msgid "The `id` attribute of the `content_attribute` element has an invalid value."
 msgstr "`content_attribute` உறுப்பின்`id` பண்புக்கூறு தவறான மதிப்பைக் கொண்டுள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1174
+#: src/as-validator-issue-tag.h:1183
 msgid "The `content_attribute` tag needs a value."
 msgstr "`content_attribute` குறிச்சொல்லுக்கு ஒரு மதிப்புத் தேவை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1180
+#: src/as-validator-issue-tag.h:1189
 msgid "The `content_attribute` tag value is unknown."
 msgstr "`content_attribute` குறிச்சொல் மதிப்பு தெரியவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1186
+#: src/as-validator-issue-tag.h:1195
 msgid "The `content_attribute` tag value is invalid for the given id."
 msgstr "கொடுக்கப்பட்ட ஐடியுக்கு `content_attribute` குறிச்சொல் மதிப்பு தவறானது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1192
+#: src/as-validator-issue-tag.h:1201
 msgid "A `content_attribute` tag with this ID has already been defined."
 msgstr "இந்த ஐடியுடன் ஒரு `content_attribute` குறிச்சொல் ஏற்கனவே வரையறுக்கப்பட்டுள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1198
+#: src/as-validator-issue-tag.h:1207
 msgid "This `tag` is missing a `namespace` attribute."
 msgstr "இந்த `tag` ஒரு`namespace` பண்புக்கூறு இல்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1204
+#: src/as-validator-issue-tag.h:1213
 msgid "This tag or its namespace contains invalid characters. Only lower-cased ASCII letters, numbers, dots, hyphens and underscores are permitted."
 msgstr "இந்த குறிச்சொல் அல்லது அதன் பெயர்வெளியில் தவறான எழுத்துக்கள் உள்ளன. குறைந்த-மறைக்கப்பட்ட ASCII கடிதங்கள், எண்கள், புள்ளிகள், ஐபன்கள் மற்றும் அடிக்கோடிட்டுக் காட்டுதல் மட்டுமே அனுமதிக்கப்படுகின்றன."
 
-#: src/as-validator-issue-tag.h:1209
+#: src/as-validator-issue-tag.h:1218
 msgid "The type of this color is not valid."
 msgstr "இந்த வண்ணத்தின் வகை செல்லுபடியாகாது."
 
-#: src/as-validator-issue-tag.h:1214
+#: src/as-validator-issue-tag.h:1223
 msgid "The value of this color scheme preference is not valid."
 msgstr "இந்த வண்ணத் திட்ட விருப்பத்தின் மதிப்பு செல்லுபடியாகாது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1220
+#: src/as-validator-issue-tag.h:1229
 msgid "The name of the color scheme property is wrong. It should be `scheme_preference`."
 msgstr "வண்ணத் திட்டச் சொத்தின் பெயர் தவறு. இது `scheme_preference` ஆக இருக்க வேண்டும்."
 
-#: src/as-validator-issue-tag.h:1225
+#: src/as-validator-issue-tag.h:1234
 msgid "This color is not a valid HTML color code."
 msgstr "இந்த நிறம் செல்லுபடியாகும் உஉகுமொ வண்ண குறியீடு அல்ல."
 
-#: src/as-validator-issue-tag.h:1230
+#: src/as-validator-issue-tag.h:1239
 msgid "A color for this type/scheme combination was already set. Colors must be unique per type/scheme."
 msgstr "இந்த வகை/திட்ட சேர்க்கைக்கான வண்ணம் ஏற்கனவே அமைக்கப்பட்டது. ஒரு வகை/திட்டத்திற்கு வண்ணங்கள் தனித்துவமாக இருக்க வேண்டும்."
 
-#: src/as-validator-issue-tag.h:1235
+#: src/as-validator-issue-tag.h:1244
 msgid "The given DOI (Digital Object Identifier) for this reference item is not valid."
 msgstr "இந்த குறிப்பு உருப்படிக்கு கொடுக்கப்பட்ட DOI (டிசிட்டல் பொருள் அடையாளங்காட்டி) செல்லுபடியாகாது."
 
-#: src/as-validator-issue-tag.h:1240
+#: src/as-validator-issue-tag.h:1249
 msgid "The value for this citation reference item must be an URL to a CFF (Citation File Format) file."
 msgstr "இந்த மேற்கோள் குறிப்பு உருப்படியுக்கான மதிப்பு ஒரு CFF (மேற்கோள் கோப்பு வடிவம்) கோப்புக்கு முகவரி ஆக இருக்க வேண்டும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1246
+#: src/as-validator-issue-tag.h:1255
 msgid "This registry reference item is missing the `name` property to denote the name of the registry it is about."
 msgstr "இந்தப் பதிவேட்டில் உள்ள பதிவேட்டின் பெயரைக் குறிக்க `name` சொத்தைக் காணவில்லை."
 
-#: src/as-validator-issue-tag.h:1251
+#: src/as-validator-issue-tag.h:1260
 msgid "The registry for this reference item is unknown. This may be due to a typing error, or the registry needs to be registered with AppStream."
 msgstr "இந்த குறிப்பு உருப்படியுக்கான பதிவு தெரியவில்லை. இது தட்டச்சு பிழை காரணமாக இருக்கலாம் அல்லது பதிவேட்டில் ஆப்ச்ட்ரீமில் பதிவு செய்யப்பட வேண்டும்."
 
-#: src/as-validator-issue-tag.h:1257
+#: src/as-validator-issue-tag.h:1266
 msgid "The reference item is missing a value."
 msgstr "குறிப்பு உருப்படி ஒரு மதிப்பைக் காணவில்லை."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1263
+#: src/as-validator-issue-tag.h:1272
 msgid "The `custom` tag can only contain `value` children."
 msgstr "`custom` குறிச்சொல்லில்`value` குழந்தைகளை மட்டுமே கொண்டிருக்க முடியும்."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1269
+#: src/as-validator-issue-tag.h:1278
 msgid "This `custom` tag value is missing a `key` attribute."
 msgstr "இந்த `custom` குறிச்சொல் மதிப்பு`key` பண்புக்கூறு இல்லை."
 
-#: src/as-validator-issue-tag.h:1274
+#: src/as-validator-issue-tag.h:1283
 msgid "A key can only be used once."
 msgstr "ஒரு விசையை ஒரு முறை மட்டுமே பயன்படுத்த முடியும்."
 
-#: src/as-validator-issue-tag.h:1279
+#: src/as-validator-issue-tag.h:1288
 msgid "This custom value is empty."
 msgstr "இந்த தனிப்பயன் மதிப்பு காலியாக உள்ளது."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
-#: src/as-validator-issue-tag.h:1285
+#: src/as-validator-issue-tag.h:1294
 msgid "A `keywords` tag must not be localized in metainfo files (upstream metadata). Localize the individual keyword entries instead."
 msgstr "ஒரு `keywords` குறிச்சொல் மெட்டேன்ஃபோ கோப்புகளில் (அப்ச்ட்ரீம் மெட்டாடேட்டா) மொழிபெயர்க்கப்படக் கூடாது. அதற்குப் பதிலாகத் தனிப்பட்ட முக்கிய உள்ளீடுகளை உள்ளூர்மயமாக்குங்கள்."
 
@@ -3032,9 +3035,9 @@ msgstr "'%s' என்ற குறிச்சொல்லின் தீவ�
 
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted name.
 #. TRANSLATORS: An invalid XML element was found, "Found" refers to the tag name found, "Allowed" to the permitted names.
-#: src/as-validator.c:897 src/as-validator.c:1673 src/as-validator.c:1849
-#: src/as-validator.c:2070 src/as-validator.c:2735 src/as-validator.c:2757
-#: src/as-validator.c:2882 src/as-validator.c:3206
+#: src/as-validator.c:897 src/as-validator.c:1684 src/as-validator.c:1860
+#: src/as-validator.c:2081 src/as-validator.c:2746 src/as-validator.c:2768
+#: src/as-validator.c:2893 src/as-validator.c:3217
 #, c-format
 msgid "Found: %s - Allowed: %s"
 msgstr "காணப்பட்டது: %s - அனுமதிக்கப்பட்டவை: %s"
@@ -4433,6 +4436,11 @@ msgstr ""
 #, c-format
 msgid "Please enter a number from 1 to %i: "
 msgstr "தயவுசெய்து 1 முதல் %i வரை ஒரு எண்ணை உள்ளிடவும்: "
+
+#, fuzzy
+#~| msgid "The issue is tagged at security vulnerability with a CVE number, but its value does not look like a valid CVE identifier."
+#~ msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value does not follow the `GCVE-<GNA-ID>-<YEAR>-<UNIQUE-ID>` scheme of the Global CVE Allocation System."
+#~ msgstr "சி.வி.இ எண்ணுடன் பாதுகாப்பு பாதிப்புக்கு இந்த சிக்கல் குறிக்கப்பட்டுள்ளது, ஆனால் அதன் மதிப்பு செல்லுபடியாகும் சி.வி.இ அடையாளங்காட்டியாகத் தெரியவில்லை."
 
 #~ msgid "Invalid number of parameters"
 #~ msgstr "தவறான அளவுருக்களின் எண்ணிக்கை"
