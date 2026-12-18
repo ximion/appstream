@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-12-18 12:27+0100\n"
-"PO-Revision-Date: 2026-12-18 11:29+0000\n"
+"PO-Revision-Date: 2026-12-18 18:04+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/appstream/translations/ro/>\n"
 "Language: ro\n"
@@ -1395,7 +1395,7 @@ msgstr "Microsoft Windows"
 #. the search.
 #: src/as-pool.c:113
 msgid "app;application;package;program;programme;suite;tool"
-msgstr "app;aplicație;pachet;program;program-emisiune;suită;instrument"
+msgstr "app;application;package;program;programme;suite;tool;app;aplicație;pachet;program;program-emisiune;suită;instrument"
 
 #: src/as-pool.c:1374
 msgid "Metadata files have errors:"
@@ -1990,12 +1990,12 @@ msgstr "Enumerarea nu trebuie să fie tradusă ca un întreg. În fișierele de 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:99
 msgid "Section headings (`description/heading`) are plain text and must not contain any markup, not even <em/> or <code/>. The markup will be removed when the metadata is read."
-msgstr "Titlurile secțiunilor („description/heading”) sunt text simplu și nu trebuie să conțină niciun element de marcare, nici măcar <em/> sau <code/>. Elementele de marcare vor fi eliminate la citirea metadatelor."
+msgstr "Titlurile secțiunilor (`description/heading`) sunt text simplu și nu trebuie să conțină niciun element de marcare, nici măcar <em/> sau <code/>. Elementele de marcare vor fi eliminate la citirea metadatelor."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:106
 msgid "This section heading (`description/heading`) is very long and will likely not be displayed properly everywhere. A heading should be a short label for the section that follows it, and be <= 80 characters long. Use a paragraph (<p/>) for longer text."
-msgstr "Titlul acestei secțiuni („description/heading”) este foarte lung și, probabil, nu va fi afișat corect peste tot. Un titlu ar trebui să fie o denumire scurtă pentru secțiunea care urmează și să aibă o lungime de cel mult 80 de caractere. Pentru textul mai lung, folosiți un paragraf (<p/>)."
+msgstr "Titlul acestei secțiuni (`description/heading`) este foarte lung și, probabil, nu va fi afișat corect peste tot. Un titlu ar trebui să fie o denumire scurtă pentru secțiunea care urmează și să aibă o lungime de cel mult 80 de caractere. Pentru textul mai lung, folosiți un paragraf (<p/>)."
 
 #: src/as-validator-issue-tag.h:113
 msgid "The first `description/p` paragraph of this component might be too short (< 80 characters). Please consider starting with a longer paragraph to improve how the description looks like in software centers and to provide more detailed information on this component immediately in the first paragraph."
@@ -2108,52 +2108,52 @@ msgstr "Contactul de actualizare nu pare să fie o adresă de poștă electronic
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:255
 msgid "The `environment` property is set to an unrecognized graphical environment/style combination."
-msgstr "Proprietatea „environment” este definită la o combinație nerecunoscută de mediu/stil grafic."
+msgstr "Proprietatea `environment` este definită la o combinație nerecunoscută de mediu/stil grafic."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:261
 msgid "The `width` property must be a positive integer."
-msgstr "Proprietatea „width” trebuie să fie un număr întreg pozitiv."
+msgstr "Proprietatea `width` trebuie să fie un număr întreg pozitiv."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:267
 msgid "The `height` property must be a positive integer."
-msgstr "Proprietatea „height” trebuie să fie un număr întreg pozitiv."
+msgstr "Proprietatea `height` trebuie să fie un număr întreg pozitiv."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:273
 msgid "The `scale` property must be a positive integer."
-msgstr "Proprietatea „scale” trebuie să fie un număr întreg pozitiv."
+msgstr "Proprietatea `scale` trebuie să fie un număr întreg pozitiv."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:279
 msgid "The image type must be either `source` or `thumbnail`."
-msgstr "Tipul imaginii trebuie să fie „source” sau „thumbnail”."
+msgstr "Tipul imaginii trebuie să fie `source` sau `thumbnail`."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:285
 msgid "The `width` property must be present if the image type is `thumbnail`."
-msgstr "Proprietatea „width” trebuie să fie prezentă dacă tipul imaginii este „thumbnail”."
+msgstr "Proprietatea `width` trebuie să fie prezentă dacă tipul imaginii este `thumbnail`."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:291
 msgid "The `height` property must be present if the image type is `thumbnail`."
-msgstr "Proprietatea „height” trebuie să fie prezentă dacă tipul imaginii este „thumbnail”."
+msgstr "Proprietatea `height` trebuie să fie prezentă dacă tipul imaginii este `thumbnail`."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:297
 msgid "There can only be one `source` image per screenshot and language."
-msgstr "Nu poate exista decât o singură imagine „source” pentru fiecare captură de ecran și limbă."
+msgstr "Nu poate exista decât o singură imagine `source` pentru fiecare captură de ecran și limbă."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:303
 msgid "A screenshot must have at least one untranslated image of type `source`."
-msgstr "O captură de ecran trebuie să aibă cel puțin o imagine netradusă de tip „source”."
+msgstr "O captură de ecran trebuie să aibă cel puțin o imagine netradusă de tip `source`."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:309
 msgid "A screenshot must have at least one untranslated image of type `source`, which could not be found. Instead, a tag with an `en` locale (`xml:lang=en`) was found, which is likely intended to be the translatable image. Please remove the XML localization attribute in this case."
-msgstr "O captură de ecran trebuie să aibă cel puțin o imagine netradusă de tip „source”, care nu a putut fi găsită. În schimb, a fost găsit o etichetă cu un cod de limbă „en” („xml:lang=en”), care este probabil destinată să fie imaginea traductibilă. Vă rugăm să eliminați atributul de limbă XML în acest caz."
+msgstr "O captură de ecran trebuie să aibă cel puțin o imagine netradusă de tip `source`, care nu a putut fi găsită. În schimb, a fost găsit o etichetă cu un cod de limbă `en` (`xml:lang=en`), care este probabil destinată să fie imaginea traductibilă. Vă rugăm să eliminați atributul de limbă XML în acest caz."
 
 #: src/as-validator-issue-tag.h:316
 msgid "Unable to reach the screenshot image on its remote location - does the image exist?"
@@ -2187,22 +2187,22 @@ msgstr "Captura de ecran nu are un text de legendă. Luați în considerare adă
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:354
 msgid "The screenshot video does not specify which video codec was used in a `codec` property."
-msgstr "Captura de ecran video nu specifică ce codec video a fost utilizat într-o proprietate „codec”."
+msgstr "Captura de ecran video nu specifică ce codec video a fost utilizat într-o proprietate `codec`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:360
 msgid "The screenshot video does not specify which container format was used in a `container` property."
-msgstr "Captura de ecran video nu specifică ce format de container a fost utilizat într-o proprietate „container”."
+msgstr "Captura de ecran video nu specifică ce format de container a fost utilizat într-o proprietate `container`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:366
 msgid "The selected video codec is not supported by AppStream and software centers may not be able to play the video. Only the AV1 and VP9 codecs are currently supported, using `av1` and `vp9` as values for the `codec` property."
-msgstr "Codec-ul video selectat nu este acceptat de AppStream și este posibil ca centrele software să nu poată reda videoclipul. În prezent, sunt acceptate numai codec-urile AV1 și VP9, utilizând „av1” și „vp9” ca valori pentru proprietatea „codec”."
+msgstr "Codec-ul video selectat nu este acceptat de AppStream și este posibil ca centrele software să nu poată reda videoclipul. În prezent, sunt acceptate numai codec-urile AV1 și VP9, utilizând `av1` și `vp9` ca valori pentru proprietatea `codec`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:373
 msgid "The selected video container format is not supported by AppStream and software centers may not be able to play the video. Only the WebM and Matroska video containers are currently supported, using `webm` and `mkv` as values for the `container` property."
-msgstr "Formatul containerului video selectat nu este acceptat de AppStream și este posibil ca centrele software să nu poată reda videoclipul. Numai containerele video WebM și Matroska sunt acceptate în prezent, utilizând „webm” și „mkv” ca valori pentru proprietatea „container”."
+msgstr "Formatul containerului video selectat nu este acceptat de AppStream și este posibil ca centrele software să nu poată reda videoclipul. Numai containerele video WebM și Matroska sunt acceptate în prezent, utilizând `webm` și `mkv` ca valori pentru proprietatea `container`."
 
 #: src/as-validator-issue-tag.h:379
 msgid "For videos, only the WebM and Matroska (.mkv) container formats are currently supported. The file extension of the referenced video does not belong to either of these formats."
@@ -2223,22 +2223,22 @@ msgstr "S-a găsit o etichetă necunoscută într-un grup de necesită/recomand�
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:401
 msgid "A `requires` or `recommends` item requires a value to denote a valid relation."
-msgstr "Un element „requires” (necesită) sau „recommends” (recomandă) necesită o valoare pentru a denota o relație validă."
+msgstr "Un element `requires` (necesită) sau `recommends` (recomandă) necesită o valoare pentru a denota o relație validă."
 
 #. TRANSLATORS: `version` is an AppStream XML property. Please do not translate it.
 #: src/as-validator-issue-tag.h:407
 msgid "Found `version` property on required/recommended item of a type that should not have or require a version."
-msgstr "S-a găsit proprietatea „version” pe un element necesar/recomandat al unui tip care nu ar trebui să aibă sau să necesite o versiune."
+msgstr "S-a găsit proprietatea `version` pe un element necesar/recomandat al unui tip care nu ar trebui să aibă sau să necesite o versiune."
 
 #. TRANSLATORS: `version` and `compare` are AppStream XML properties. Please do not translate them.
 #: src/as-validator-issue-tag.h:413
 msgid "Found `version` property on this required/recommended item, but not `compare` property. It is recommended to explicitly define a comparison operation."
-msgstr "S-a găsit proprietatea „version” la acest element necesar/recomandat, dar nu și proprietatea „compare”. Se recomandă definirea explicită a unei operații de comparare."
+msgstr "S-a găsit proprietatea `version` la acest element necesar/recomandat, dar nu și proprietatea `compare`. Se recomandă definirea explicită a unei operații de comparare."
 
 #. TRANSLATORS: `eq/ne/lt/gt/le/ge` are AppStream XML values. Please do not translate them.
 #: src/as-validator-issue-tag.h:419
 msgid "Invalid comparison operation on relation item. Only one of `eq/ne/lt/gt/le/ge` is permitted."
-msgstr "Operație de comparare nevalidă asupra elementului aferent relației. Numai una dintre operațiile „eq/ne/lt/gt/le/ge” este permisă."
+msgstr "Operație de comparare nevalidă asupra elementului aferent relației. Numai una dintre operațiile `eq/ne/lt/gt/le/ge` este permisă."
 
 #: src/as-validator-issue-tag.h:424
 msgid "The relation item has a comparison operation set, but does not support any comparisons."
@@ -2251,7 +2251,7 @@ msgstr "Acest element de relație a fost deja definit o dată pentru acest tip d
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:435
 msgid "Found a memory size relation in a `requires` tag. This means users will not be able to even install the component without having enough RAM. This is usually not intended and you want to use `memory` in the `recommends` tag instead."
-msgstr "S-a găsit o relație privind dimensiunea memoriei într-o etichetă „requires”. Aceasta înseamnă că utilizatorii nu vor putea nici măcar să instaleze componenta fără a avea suficientă memorie RAM. Acest lucru nu este de obicei intenționat și ar trebui să utilizați „memory” în eticheta „recommends” în schimb."
+msgstr "S-a găsit o relație privind dimensiunea memoriei într-o etichetă `requires`. Aceasta înseamnă că utilizatorii nu vor putea nici măcar să instaleze componenta fără a avea suficientă memorie RAM. Acest lucru nu este de obicei intenționat și ar trebui să utilizați `memory` în eticheta `recommends` în schimb."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:442
