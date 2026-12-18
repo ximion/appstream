@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-12-18 10:44+0100\n"
-"PO-Revision-Date: 2026-11-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-18 11:29+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remus-gabriel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/appstream/translations/ro/>\n"
 "Language: ro\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/org.freedesktop.appstream.cli.metainfo.xml:8
 msgid "AppStream CLI"
@@ -2464,7 +2464,7 @@ msgstr "Această etichetă „launchable” are un tip necunoscut și nu poate f
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
 msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
-msgstr ""
+msgstr "Această intrare „launchable” a fost deja definită pentru această componentă. Intrările duplicate nu sunt permise și sunt de obicei adăugate din greșeală."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:714
@@ -2763,7 +2763,7 @@ msgstr "Problema este etichetată ca vulnerabilitate de securitate cu un număr 
 
 #: src/as-validator-issue-tag.h:1095
 msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
-msgstr ""
+msgstr "Problema este etichetată ca vulnerabilitate de securitate cu un identificator GCVE, dar valoarea acestuia nu este un identificator valid de tipul „GCVE-<ID-GNA>-<VALOARE-GNA>”. ID-ul GNA trebuie să fie un număr fără zerouri inițiale. Valoarea GNA poate conține doar litere, cifre și oricare dintre caracterele „-._+”, și trebuie să înceapă și să se termine cu o literă sau o cifră. Identificatorul complet nu trebuie să depășească 100 de caractere. Identificatorii pentru CVE-urile existente trebuie să aibă forma „GCVE-0-<ANUL>-<ID-UNIC>”."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:1104
