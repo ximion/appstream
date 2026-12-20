@@ -1,3 +1,31 @@
+Version 1.2.4
+~~~~~~~~~~~~~
+Released: 2026-12-20
+
+Features:
+ * spdx: Handle boolean operators in free-license expressions
+ * pool: Build a new cache on refresh and swap it in when it is complete
+
+Bugfixes:
+ * qt: Fix a bunch of typos
+ * qt: Fix crash if pool is deleted before an async operation completes
+ * qt: Disconnect from the C pool's ::changed signal on destruction
+ * Add a bunch of missing GIR annotations for nullable return values or parameters
+ * pool: Emit ::changed in the main context, after releasing the lock
+ * pool: Emit ::changed on load, clear and add_components too
+ * pool: Query a reference to the cache instead of holding the pool lock
+ * pool: Own file monitors in the pool, and set them up in the caller's context
+ * cache: Fix crash and deadlock when adding components multiple times
+ * cache: Don't write a file for components that only exist in memory
+ * launchable: Ignore duplicate entries, and have the validator warn about them
+ * compose: Load SVGs at their correct native size with libvips >= 8.19
+ * spdx: Convert license IDs individually and treat LicenseRef-free as free again
+ * spdx: Strictly check the syntax of license expressions
+ * gcve: Accept all GCVE IDs that numbering authorities may reasonably use
+
+Contributors:
+ Eike Hein, Matthias Klumpp
+
 Version 1.2.3
 ~~~~~~~~~~~~~
 Released: 2026-11-10
