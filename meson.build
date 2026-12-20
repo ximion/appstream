@@ -71,6 +71,7 @@ conf.set('HAVE_LINUX_OPENAT2_H', cc.has_header('linux/openat2.h'))
 conf.set('HAVE_OPENAT2', cc.has_header_symbol('fcntl.h', 'openat2', args: '-D_GNU_SOURCE'))
 conf.set('HAVE_DLADDR', cc.has_header_symbol('dlfcn.h', 'dladdr', args: '-D_GNU_SOURCE'))
 conf.set('HAVE_MEMFD_CREATE', cc.has_header_symbol('sys/mman.h', 'memfd_create', args: '-D_GNU_SOURCE'))
+conf.set('HAVE_MALLOC_TRIM', cc.has_header_symbol('malloc.h', 'malloc_trim'))
 conf.set('HAVE_LANDLOCK', cc.has_header('linux/landlock.h') and cc.has_header_symbol('sys/syscall.h', 'SYS_landlock_create_ruleset'))
 
 root_inc_dir = include_directories ('.')

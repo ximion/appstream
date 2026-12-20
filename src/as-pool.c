@@ -50,6 +50,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <errno.h>
+#ifdef HAVE_MALLOC_TRIM
+#include <malloc.h>
+#endif
 
 #include "as-utils.h"
 #include "as-utils-private.h"
@@ -1986,6 +1989,10 @@ as_pool_refresh_execute (AsPool *pool,
 				   caches_updated,
 				   cancellable,
 				   error);
+
+#ifdef HAVE_MALLOC_TRIM
+	malloc_trim (0);
+#endif
 
 	g_mutex_lock (&priv->refresh_lock);
 	if (!ret) {
