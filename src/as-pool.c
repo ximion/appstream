@@ -1814,11 +1814,12 @@ as_pool_loader_process_group (AsPoolLoader *ld,
 
 	/* save cache section */
 	final_results = as_component_registry_get_contents (registry);
+	g_clear_pointer (&registry, as_component_registry_free);
 	ret = as_cache_set_contents_for_section (ld->cache,
 						 lgroup->scope,
 						 lgroup->format_style,
 						 lgroup->is_os_data,
-						 final_results,
+						 g_steal_pointer (&final_results),
 						 lgroup->cache_key,
 						 lgroup,
 						 error);

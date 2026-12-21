@@ -755,9 +755,11 @@ as_cache_builder_add_manifold_tokens (XbBuilderNode *root, AsComponent *cpt)
 
 /**
  * as_cache_components_to_internal_xml:
+ * @cpts: (transfer full): components to store.
  *
  * Convert a list of components into internal binary XML that we will store
  * on disk for fast querying.
+ * Each component is released once converted.
  *
  * Returns: Valid catalog XML metadata for internal cache use.
  */
@@ -785,10 +787,11 @@ as_cache_components_to_internal_xb (AsCache *cache,
 	bnode_root = xb_builder_node_new ("components");
 	/* record which cache layout this file has, so we can tell when we can not read it anymore */
 	xb_builder_node_set_attr (bnode_root, "_asi_abi", AS_CACHE_ABI_VERSION);
+	g_ptr_array_set_free_func (cpts, NULL);
 	for (guint i = 0; i < cpts->len; i++) {
 		xmlNode *cnode;
 		g_autoptr(XbBuilderNode) xbnode = NULL;
-		AsComponent *cpt = AS_COMPONENT (g_ptr_array_index (cpts, i));
+		g_autoptr(AsComponent) cpt = AS_COMPONENT (g_ptr_array_index (cpts, i));
 
 		/* refine component data */
 		if (refine && priv->cpt_refine_func != NULL)
@@ -822,6 +825,7 @@ as_cache_components_to_internal_xb (AsCache *cache,
 		/* add component to tree */
 		xb_builder_node_add_child (bnode_root, xbnode);
 	}
+	g_ptr_array_unref (cpts);
 
 	/* we are done with tokenizing, free the stems again */
 	as_stemmer_cache_release (stemmer);
@@ -1042,6 +1046,7 @@ as_cache_get_section_fname_for (AsCache *cache,
 
 /**
  * as_cache_set_contents_internal:
+ * @cpts: (transfer full): components to store.
  */
 static gboolean
 as_cache_set_contents_internal (AsCache *cache,
@@ -1053,6 +1058,7 @@ as_cache_set_contents_internal (AsCache *cache,
 				gpointer refine_user_data,
 				GError **error)
 {
+	g_autoptr(GPtrArray) cpts_owned = cpts;
 	AsCachePrivate *priv = GET_PRIVATE (cache);
 	g_autofree gchar *internal_section_key = NULL;
 	g_autofree gchar *section_key = NULL;
@@ -1107,7 +1113,7 @@ as_cache_set_contents_internal (AsCache *cache,
 	as_cache_section_set_refine_udata (cache, csec, refine_user_data);
 
 	csec->silo = as_cache_components_to_internal_xb (cache,
-							 cpts,
+							 g_steal_pointer (&cpts_owned),
 							 TRUE, /* refine */
 							 csec->refine_func_udata,
 							 error);
@@ -1142,6 +1148,7 @@ as_cache_set_contents_internal (AsCache *cache,
 /**
  * as_cache_set_contents_for_section:
  * @cache: an #AsCache instance.
+ * @cpts: (transfer full): components to store.
  *
  * Set cache contents for components belonging to the operating system,
  * or other well-defined modules that AppStream can add automatically
@@ -1183,6 +1190,8 @@ as_cache_set_contents_for_path (AsCache *cache,
 				gpointer refinefn_user_data,
 				GError **error)
 {
+	g_autoptr(GPtrArray) cpts_copy = NULL;
+
 	if (g_strcmp0 (filename, "os-catalog") == 0 || g_strcmp0 (filename, "flatpak") == 0 ||
 	    g_strcmp0 (filename, "metainfo") == 0) {
 		g_set_error (error,
@@ -1193,11 +1202,15 @@ as_cache_set_contents_for_path (AsCache *cache,
 		return FALSE;
 	}
 
+	cpts_copy = g_ptr_array_new_full (cpts->len, g_object_unref);
+	for (guint i = 0; i < cpts->len; i++)
+		g_ptr_array_add (cpts_copy, g_object_ref (g_ptr_array_index (cpts, i)));
+
 	return as_cache_set_contents_internal (cache,
 					       as_utils_guess_scope_from_path (filename),
 					       AS_FORMAT_STYLE_CATALOG,
 					       FALSE, /* no OS data */
-					       cpts,
+					       g_steal_pointer (&cpts_copy),
 					       filename,
 					       refinefn_user_data,
 					       error);
@@ -1546,7 +1559,7 @@ as_cache_add_masking_components (AsCache *cache, GPtrArray *cpts, GError **error
 	}
 
 	mcsec->silo = as_cache_components_to_internal_xb (cache,
-							  cpts_final,
+							  g_steal_pointer (&cpts_final),
 							  FALSE, /* do not refine */
 							  NULL,
 							  &tmp_error);
