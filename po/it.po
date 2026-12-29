@@ -29,7 +29,7 @@ msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-12-18 12:27+0100\n"
-"PO-Revision-Date: 2026-12-29 06:51+0000\n"
+"PO-Revision-Date: 2026-12-29 19:51+0000\n"
 "Last-Translator: Alessandro Scarozza <xan.scale@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/appstream/translations/it/>\n"
 "Language: it\n"
@@ -802,10 +802,8 @@ msgstr "Pubblicità"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1028
-#, fuzzy
-#| msgid "No advertising of any kind"
 msgid "No information regarding advertising of any kind"
-msgstr "Nessuna pubblicità di qualsiasi tipo"
+msgstr "Nessuna informazione relativa a pubblicità di alcun tipo"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1030
@@ -834,10 +832,8 @@ msgstr "Gioco d'azzardo"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1043
-#, fuzzy
-#| msgid "No gambling of any kind"
 msgid "No information regarding gambling of any kind"
-msgstr "Nessun gioco d'azzardo di qualsiasi tipo"
+msgstr "Nessuna informazione relativa al gioco d'azzardo di alcun tipo"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1045
@@ -866,10 +862,8 @@ msgstr "Acquisti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1058
-#, fuzzy
-#| msgid "No ability to spend money"
 msgid "No information regarding the ability to spend money"
-msgstr "Nessuna possibilità di spendere soldi"
+msgstr "Nessuna informazione riguardo alla possibilità di spendere denaro"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1060
@@ -893,10 +887,8 @@ msgstr "Chat tra utenti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1072
-#, fuzzy
-#| msgid "No way to chat with other users"
 msgid "No information regarding ways to chat with other users"
-msgstr "Nessuna possibilità di conversare con altri utenti"
+msgstr "Nessuna informazione su come chattare con altri utenti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1074
@@ -925,10 +917,8 @@ msgstr "Chat audio tra utenti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1087
-#, fuzzy
-#| msgid "No way to talk with other users"
 msgid "No information regarding ways to talk with other users"
-msgstr "Nessuna possibilità di parlare con altri utenti"
+msgstr "Nessuna informazione su come comunicare con altri utenti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1089
@@ -952,10 +942,8 @@ msgstr "Dati di contatto"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1101
-#, fuzzy
-#| msgid "No sharing of social network usernames or email addresses"
 msgid "No information regarding sharing of social network usernames or email addresses"
-msgstr "Nessuna condivisione di nomi utente di social network o di indirizzi email"
+msgstr "Nessuna informazione riguardo alla condivisione di nomi utente dei social network o indirizzi e-mail"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1103
@@ -974,10 +962,8 @@ msgstr "Dati identificativi"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1114
-#, fuzzy
-#| msgid "No sharing of user information with third parties"
 msgid "No information regarding sharing of user information with third parties"
-msgstr "Nessuna condivisione di informazioni dell'utente con terze parti"
+msgstr "Nessuna informazione riguardo alla condivisione dei dati degli utenti con terze parti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1116
@@ -1006,10 +992,8 @@ msgstr "Condivisione della posizione"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1129
-#, fuzzy
-#| msgid "No sharing of physical location with other users"
 msgid "No information regarding sharing of physical location with other users"
-msgstr "Nessuna condivisione della posizione fisica con altri utenti"
+msgstr "Nessuna informazione riguardo alla condivisione della posizione fisica con altri utenti"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1131
@@ -1028,10 +1012,8 @@ msgstr "Omosessualità"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1158
-#, fuzzy
-#| msgid "No references to homosexuality"
 msgid "No information regarding references to homosexuality"
-msgstr "Neessun riferimento all'omosessualità"
+msgstr "Nessuna informazione relativa a riferimenti all'omosessualità"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1160
@@ -1060,10 +1042,8 @@ msgstr "Prostituzione"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1173
-#, fuzzy
-#| msgid "No references to prostitution"
 msgid "No information regarding references to prostitution"
-msgstr "Nessun riferimento alla prostituzione"
+msgstr "Nessuna informazione relativa a riferimenti alla prostituzione"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1175
@@ -1087,17 +1067,13 @@ msgstr "Rappresentazioni grafiche dell'atto di prostituzione"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1186
-#, fuzzy
-#| msgid "Adults Only"
 msgid "Adultery"
-msgstr "Solo per adulti"
+msgstr "Adulterio"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1188
-#, fuzzy
-#| msgid "No references to adultery"
 msgid "No information regarding references to adultery"
-msgstr "Nessun riferimento all'adulterio"
+msgstr "Nessuna informazione relativa a riferimenti all'adulterio"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1190
@@ -1121,17 +1097,13 @@ msgstr "Rappresentazioni grafiche dell'atto dell'adulterio"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1201
-#, fuzzy
-#| msgid "No sexualized characters"
 msgid "Sexualized Characters"
-msgstr "Nessuna personaggio sessualizzato"
+msgstr "Personaggi sessualizzati"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1203
-#, fuzzy
-#| msgid "No sexualized characters"
 msgid "No information regarding sexualized characters"
-msgstr "Nessuna personaggio sessualizzato"
+msgstr "Nessuna informazione riguardante personaggi sessualizzati"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1205
@@ -1150,17 +1122,13 @@ msgstr "Personaggi umani sessualizzati in modo anomalo"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1215
-#, fuzzy
-#| msgid "Description"
 msgid "Desecration"
-msgstr "Descrizione"
+msgstr "Profanazione"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1217
-#, fuzzy
-#| msgid "No references to desecration"
 msgid "No information regarding references to desecration"
-msgstr "Nessun riferimento alla profanazione"
+msgstr "Nessuna informazione relativa a riferimenti a profanazioni"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1219
@@ -1189,10 +1157,8 @@ msgstr "Resti umani"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1232
-#, fuzzy
-#| msgid "No visible dead human remains"
 msgid "No information regarding visible dead human remains"
-msgstr "Nessun resto visibile di umano morto"
+msgstr "Nessuna informazione riguardante resti umani visibili"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1234
@@ -1221,10 +1187,8 @@ msgstr "Schiavitù"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1247
-#, fuzzy
-#| msgid "No references to slavery"
 msgid "No information regarding references to slavery"
-msgstr "Nessun riferimento alla schiavitù"
+msgstr "Nessuna informazione relativa a riferimenti alla schiavitù"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1249
@@ -1248,10 +1212,8 @@ msgstr "Rappresentazioni grafiche della schiavitù moderna"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1379
-#, fuzzy
-#| msgid "Science"
 msgid "Violence"
-msgstr "Scienze"
+msgstr "Violenza"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1382
@@ -1265,11 +1227,8 @@ msgstr "Sesso e nudità"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1388
-#, fuzzy
-#| msgctxt "Category of Education"
-#| msgid "Languages"
 msgid "Strong Language"
-msgstr "Lingue"
+msgstr "Linguaggio forte"
 
 #. TRANSLATORS: content rating group title, see https://hughsie.github.io/oars/
 #: src/as-content-rating.c:1391
@@ -1320,7 +1279,7 @@ msgstr "Cannella"
 #. TRANSLATORS: Name of the "dde" visual environment style.
 #: src/as-desktop-env-data.h:45 src/as-desktop-env-data.h:81
 msgid "Deepin"
-msgstr "Approfondimento"
+msgstr "Deepin"
 
 #. TRANSLATORS: Name of the "EDE" desktop environment.
 #. TRANSLATORS: Name of the "ede" visual environment style.
@@ -1537,7 +1496,7 @@ msgstr "pulsantiera"
 
 #: src/as-relation.c:1360
 msgid "tv remote"
-msgstr "telecomando della TV"
+msgstr "telecomando della tv"
 
 #: src/as-relation.c:1362
 msgid "graphics tablet"
@@ -1555,7 +1514,7 @@ msgstr "Questo software richiede un dispositivo di input tattile."
 
 #: src/as-relation.c:1374
 msgid "This software requires a microphone to be controlled via voice input."
-msgstr "Questo software richiede il controllo di un microfono tramite input vocale."
+msgstr "Questo software richiede un microfono per essere controllato tramite input vocale."
 
 #: src/as-relation.c:1376
 msgid "This software requires a camera for input control."
@@ -1790,21 +1749,21 @@ msgstr "Questo software richiede un display il cui bordo più lungo abbia una di
 #: src/as-relation.c:1873
 #, c-format
 msgid "This software requires a display with its shortest edge being %s %lu px in size, but the display of this device has %lu px."
-msgstr "Questo software richiede un display con il lato più corto di dimensioni %s %lu px, ma il display di questo dispositivo ha %lu px."
+msgstr "Questo software richiede uno schermo il cui lato più corto misuri %s %lu px, ma lo schermo di questo dispositivo è di %lu px."
 
 #. TRANSLATORS: We checked a display size dependency, the first placeholder is the comparison operator (e.g. >=),
 #. second is the expected size and third is the size the current device has.
 #: src/as-relation.c:1883
 #, c-format
 msgid "This software recommends a display with its longest edge being %s %lu px in size, but the display of this device has %lu px."
-msgstr "Questo software consiglia un display con il lato più lungo di dimensioni %s %lu px, ma il display di questo dispositivo ha %lu px."
+msgstr "Questo software consiglia uno schermo il cui lato più lungo misuri %s %lu px, ma lo schermo di questo dispositivo è di %lu px."
 
 #. TRANSLATORS: We checked a display size dependency, the first placeholder is the comparison operator (e.g. >=),
 #. second is the expected size and third is the size the current device has.
 #: src/as-relation.c:1892
 #, c-format
 msgid "This software recommends a display with its shortest edge being %s %lu px in size, but the display of this device has %lu px."
-msgstr "Questo software consiglia un display con il lato più corto di dimensioni %s %lu px, ma il display di questo dispositivo ha %lu px."
+msgstr "Questo software consiglia uno schermo il cui lato più corto misuri %s %lu px, ma lo schermo di questo dispositivo è di %lu px."
 
 #: src/as-relation.c:1904
 msgid "Display size is sufficient for this software."
@@ -1828,17 +1787,14 @@ msgid "Unable to communicate with the reviews server: %s"
 msgstr "Impossibile comunicare con il server delle recensioni: %s"
 
 #: src/as-reviews-client.c:1071
-#, fuzzy
-#| msgid "Unknown"
 msgid "Unknown reason"
-msgstr "Sconosciuto"
+msgstr "Motivo sconosciuto"
 
 #. TRANSLATORS: We failed to fetch a software rating from the ODRS review server
 #: src/as-reviews-client.c:1248
-#, fuzzy, c-format
-#| msgid "Unable to find component matching %s!"
+#, c-format
 msgid "Unable to fetch software rating: %s"
-msgstr "Impossibile trovare un componente che corrisponda a %s."
+msgstr "Impossibile recuperare la valutazione del software: %s"
 
 #. TRANSLATORS: Please do not translate the license name itself.
 #: src/as-spdx-data.h:39
@@ -2023,15 +1979,12 @@ msgid "A <description/> tag must not be localized in metainfo files (upstream me
 msgstr "Un tag <description/> non deve essere tradotto nei file metainfo (metadati upstream). Tradurre i singoli paragrafi."
 
 #: src/as-validator-issue-tag.h:58
-#, fuzzy
 msgid "This element (paragraph, list, etc.) of a <description/> tag must not be localized individually in catalog metadata. Localize the whole <description/> tag instead. The AppStream metadata catalog generator (e.g. `appstream-generator`) will already do the right thing when compiling the data."
-msgstr "Questo elemento (paragrafo, elenco, ecc.) di un tag <description /> non deve essere tradotto individualmente nei metadati della raccolta. Traduce invece l'intero tag <description />. Il generatore di metadati della raccolta AppStream (ad esempio `appstream-generator`) farà già la cosa giusta durante la compilazione dei dati."
+msgstr "Questo elemento (paragrafo, elenco, ecc.) all'interno di un tag <description/> non deve essere localizzato singolarmente nei metadati del catalogo. È necessario localizzare l'intero tag <description/>. Il generatore di cataloghi di metadati AppStream (ad esempio `appstream-generator`) gestirà automaticamente l'operazione in modo corretto durante la compilazione dei dati."
 
 #: src/as-validator-issue-tag.h:64
-#, fuzzy
-#| msgid "AppStream descriptions support only a limited set of tags to format text: Paragraphs (<p/>) and lists (<ul/>, <ol/>). This description markup contains an invalid XML tag that would not be rendered correctly in applications supporting the metainfo specification."
 msgid "AppStream descriptions support only a limited set of tags to format text: Paragraphs (<p/>), section headings (<heading/>) and lists (<ul/>, <ol/>). This description markup contains an invalid XML tag that would not be rendered correctly in applications supporting the metainfo specification."
-msgstr "Le descrizioni AppStream supportano un insieme limitato di tag per la formattazione del testo: paragrafi (<p/>) ed elenchi (<ul/>, <ol/>). Il testo di questa descrizione contiene un tag XML non valido che non verrà visualizzato correttamente dalle applicazioni che supportano la specifica metainfo."
+msgstr "Le descrizioni in AppStream supportano solo un insieme limitato di tag per la formattazione del testo: paragrafi (<p/>), intestazioni di sezione (<heading/>) ed elenchi (<ul/>, <ol/>). Questo markup di descrizione contiene un tag XML non valido che non verrebbe visualizzato correttamente nelle applicazioni che supportano la specifica metainfo."
 
 #: src/as-validator-issue-tag.h:70
 msgid "This description paragraph contains invalid markup. Currently, only <em/> and <code/> are permitted."
@@ -2051,7 +2004,7 @@ msgstr "Gli elenchi devono avare solamente elementi consentiti (<li/>) come figl
 
 #: src/as-validator-issue-tag.h:92
 msgid "The enumeration must not be translated as a whole. In MetaInfo files, translate individual items (<li/> elements) instead."
-msgstr "L'elenco non deve essere tradotto nella sua interezza. Nei file MetaInfo, tradurre invece i singoli elementi (elementi <li/>)."
+msgstr "L'elenco non deve essere tradotto nella sua interezza. Nei file MetaInfo, occorre invece tradurre i singoli elementi (tag <li/>)."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:99
@@ -2088,18 +2041,16 @@ msgid "This tag is not translatable."
 msgstr "Questo tag non è traducibile."
 
 #: src/as-validator-issue-tag.h:146
-#, fuzzy
 msgid "This tag must only appear once in this context. Having multiple tags of this kind is not valid."
-msgstr "Come da specifica AppStream, il tag indicato deve comparire una sola volta in questo contesti. Più tag di questo tipo non sono consentiti."
+msgstr "Questo tag deve comparire una sola volta in questo contesto. La presenza di più tag di questo tipo non è valida."
 
 #: src/as-validator-issue-tag.h:151
 msgid "The mentioned tag is empty, which is highly likely not intended as it should have content."
 msgstr "Il tag menzionato è vuoto, poiché probabilmente non inteso in maniera adeguata."
 
 #: src/as-validator-issue-tag.h:156
-#, fuzzy
 msgid "The mentioned tag has text content, even though it must not contain text."
-msgstr "Il componente ha un valore di priorità impostato. Ciò non è permesso in un file metainfo."
+msgstr "Il tag in questione contiene del testo, sebbene non debba contenerne."
 
 #: src/as-validator-issue-tag.h:161
 msgid "The component ID is required to follow a reverse domain-name scheme for its name. See the AppStream specification for details."
@@ -2110,8 +2061,8 @@ msgid ""
 "The component ID is not a reverse domain-name. Please update the ID to avoid future issues and be compatible with all AppStream implementations.\n"
 "You may also consider to update the name of the accompanying .desktop file to follow the latest version of the Desktop-Entry specification and use a rDNS name for it as well. In any case, do not forget to mention the new desktop-entry in a <launchable/> tag for this component to keep the application launchable from software centers and the .desktop file data associated with the metainfo data."
 msgstr ""
-"L'ID componente non è un nome di dominio inverso. Aggiornare l'ID per evitare problemi futuri ed essere compatibili con tutte le implementazioni di AppStream.\n"
-"Si può anche prendere in considerazione di aggiornare il nome del file .desktop di accompagnamento per seguire l'ultima versione della specifica Desktop-Entry e utilizzare un nome rDNS anche per esso. In ogni caso, non dimenticare di menzionare la nuova voce desktop in un <launchable/>tag per questo componente per mantenere l'applicazione avviabile dai centri software e dai dati dei file .desktop associati ai dati metainfo."
+"L'ID del componente non è nel formato \"reverse domain-name\" (nome di dominio invertito). Si prega di aggiornare l'ID per evitare problemi futuri e garantire la compatibilità con tutte le implementazioni di AppStream.\n"
+"È inoltre opportuno valutare l'aggiornamento del nome del relativo file .desktop, in modo da conformarsi all'ultima versione della specifica \"Desktop-Entry\" e utilizzare anch'esso un formato \"reverse domain-name\". In ogni caso, non dimenticare di indicare la nuova voce desktop all'interno di un tag <launchable/> per questo componente; ciò consentirà di avviare l'applicazione dai centri software e di mantenere associati i dati del file .desktop alle informazioni contenute nel file di metadati (metainfo)."
 
 #: src/as-validator-issue-tag.h:174
 msgid "The component ID might not follow the reverse domain-name schema (the TLD used by it is not known to the validator)."
@@ -2122,42 +2073,36 @@ msgid "The component ID contains an invalid character. Only ASCII characters, do
 msgstr "L'ID del componente contiene un carattere non valido. Sono consentiti solo caratteri ASCII, punti e numeri."
 
 #: src/as-validator-issue-tag.h:184
-#, fuzzy
 msgid "The component ID starts with punctuation. This is not allowed."
-msgstr "Il componente ha un valore di priorità impostato. Ciò non è permesso in un file metainfo."
+msgstr "L'ID del componente inizia con un segno di punteggiatura. Ciò non è consentito."
 
 #: src/as-validator-issue-tag.h:189
-#, fuzzy
 msgid "The component ID contains a hyphen/minus in its domain part. Using a hyphen is strongly discouraged to improve interoperability with other tools such as D-Bus. A good option is to replace any hyphens with underscores (`_`). Hyphens are only allowed in the last segment of a component ID."
-msgstr "L'ID del componente contiene un trattino/meno. L'utilizzo di un trattino è fortemente sconsigliato, per migliorare l'interoperabilità con altri strumenti come D-Bus. Una buona opzione è quella di sostituire eventuali trattini con caratteri di sottolineatura ('_')."
+msgstr "L'ID del componente contiene un trattino (segno meno) nella parte relativa al dominio. L'uso del trattino è fortemente sconsigliato, al fine di migliorare l'interoperabilità con altri strumenti, come ad esempio D-Bus. Una buona soluzione consiste nel sostituire i trattini con dei trattini bassi (`_`). I trattini sono ammessi esclusivamente nell'ultimo segmento dell'ID di un componente."
 
 #: src/as-validator-issue-tag.h:195
 msgid "The component ID contains a segment starting with a number. Starting a segment of the reverse-DNS ID with a number is strongly discouraged, to keep interoperability with other tools such as D-Bus. Ideally, prefix these segments with an underscore."
 msgstr "L'ID componente contiene un segmento che inizia con un numero. L'avvio di un segmento dell'ID DNS inverso con un numero è fortemente sconsigliato, per mantenere l'interoperabilità con altri strumenti come D-Bus. Idealmente, anteporre a questi segmenti un segno di sottolineatura."
 
 #: src/as-validator-issue-tag.h:201
-#, fuzzy
 msgid "The component ID should only contain lowercase characters."
-msgstr "Il componente ID dovrebbe contenere solo lettere minuscole."
+msgstr "L'ID del componente deve contenere esclusivamente caratteri minuscoli."
 
 #: src/as-validator-issue-tag.h:206
-#, fuzzy
 msgid "The domain part of the rDNS component ID (first two parts) must only contain lowercase characters."
-msgstr "Il componente ID dovrebbe contenere solo lettere minuscole."
+msgstr "La parte relativa al dominio nell'ID del componente rDNS (i primi due segmenti) deve contenere esclusivamente caratteri minuscoli."
 
 #: src/as-validator-issue-tag.h:211
 msgid "The component is part of the Freedesktop project, but its ID does not start with fd.o's reverse-DNS name (\"org.freedesktop\")."
 msgstr "Il componente è parte del progetto Freedesktop, ma il suo ID non parte con fd.o's reverse-DNS name (\"org.freedesktop\")."
 
 #: src/as-validator-issue-tag.h:216
-#, fuzzy
 msgid "The component is part of the KDE project, but its ID does not start with KDE's reverse-DNS name (\"org.kde\")."
-msgstr "Il componente è parte del progetto KDE ma il suo ID non inizia con il nome KDEs reverse-DNS (\"org.kde\")."
+msgstr "Il componente fa parte del progetto KDE, ma il suo ID non inizia con il nome in formato DNS inverso di KDE (\"org.kde\")."
 
 #: src/as-validator-issue-tag.h:221
-#, fuzzy
 msgid "The component is part of the GNOME project, but its ID does not start with GNOME's reverse-DNS name (\"org.gnome\")."
-msgstr "Il componente è parte del progetto GNOME, ma il suo ID non inizia con il nome GNOMEs reverse-DNS (\"org.gnome\")."
+msgstr "Il componente fa parte del progetto GNOME, ma il suo ID non inizia con il nome in formato reverse-DNS di GNOME (\"org.gnome\")."
 
 #: src/as-validator-issue-tag.h:226
 msgid "The SPDX license expression is invalid and could not be parsed."
@@ -2177,7 +2122,7 @@ msgstr "I metadata stessi non sembrano essere concessi sotto una licenza permiss
 
 #: src/as-validator-issue-tag.h:249
 msgid "The update-contact does not appear to be a valid email address (escaping of `@` is only allowed as `_at_` or `_AT_`)."
-msgstr "Il contatto di aggiornamento non sembra essere un indirizzo email valido (l'escape di \"@\" è consentito solo come \"_at_\" o \"_AT_\")."
+msgstr "L'indirizzo indicato in \"update-contact\" non sembra essere un indirizzo e-mail valido (il carattere `@` può essere rappresentato solo come `_at_` oppure `_AT_`)."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:255
@@ -2221,9 +2166,8 @@ msgstr "Può esserci una sola immagine `source` per ogni screenshot e lingua."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:303
-#, fuzzy
 msgid "A screenshot must have at least one untranslated image of type `source`."
-msgstr "Una schermata deve contenere almeno un'immagine affinché sia utile. Aggiungere un tag <image/>."
+msgstr "Uno screenshot deve contenere almeno un'immagine non tradotta di tipo `source`."
 
 #. TRANSLATORS: Please do not translate AppStream tag/property names (in backticks).
 #: src/as-validator-issue-tag.h:309
@@ -2243,9 +2187,8 @@ msgid "Consider using a secure (HTTPS) URL to reference this screenshot image or
 msgstr "Considerare l'uso di un URL sicuro (HTTPS) per fare riferimento a questa immagine o video."
 
 #: src/as-validator-issue-tag.h:331
-#, fuzzy
 msgid "A screenshot must have at least one image that has a scaling factor of 1."
-msgstr "Una schermata deve contenere almeno un'immagine affinché sia utile. Aggiungere un tag <image/>."
+msgstr "Uno screenshot deve contenere almeno un'immagine con un fattore di scala pari a 1."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:337
@@ -2273,12 +2216,12 @@ msgstr "Il video dello screenshot non specifica quale formato contenitore è sta
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:366
 msgid "The selected video codec is not supported by AppStream and software centers may not be able to play the video. Only the AV1 and VP9 codecs are currently supported, using `av1` and `vp9` as values for the `codec` property."
-msgstr "Il codec video selezionato non è supportato da AppStream e i centri software potrebbero non essere in grado di riprodurre il video. Attualmente sono supportati solo i codec AV1 e VP9, utilizzando \"av1\" e \"vp9\" come valori per la proprietà \"codec\"."
+msgstr "Il codec video selezionato non è supportato da AppStream e i software center potrebbero non essere in grado di riprodurre il video. Attualmente sono supportati solo i codec AV1 e VP9, utilizzando `av1` e `vp9` come valori per la proprietà `codec`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:373
 msgid "The selected video container format is not supported by AppStream and software centers may not be able to play the video. Only the WebM and Matroska video containers are currently supported, using `webm` and `mkv` as values for the `container` property."
-msgstr "Il formato del contenitore video selezionato non è supportato da AppStream e i centri software potrebbero non essere in grado di riprodurre il video. Attualmente sono supportati solo i contenitori video WebM e Matroska, utilizzando `webm` e` mkv` come valori per la proprietà `container`."
+msgstr "Il formato contenitore video selezionato non è supportato da AppStream; di conseguenza, i software center potrebbero non essere in grado di riprodurre il video. Attualmente sono supportati esclusivamente i contenitori video WebM e Matroska, specificando `webm` o `mkv` come valori per la proprietà `container`."
 
 #: src/as-validator-issue-tag.h:379
 msgid "For videos, only the WebM and Matroska (.mkv) container formats are currently supported. The file extension of the referenced video does not belong to either of these formats."
@@ -2313,9 +2256,8 @@ msgstr "È stata trovata la proprietà `version`su questo elemento richiesto / r
 
 #. TRANSLATORS: `eq/ne/lt/gt/le/ge` are AppStream XML values. Please do not translate them.
 #: src/as-validator-issue-tag.h:419
-#, fuzzy
 msgid "Invalid comparison operation on relation item. Only one of `eq/ne/lt/gt/le/ge` is permitted."
-msgstr "Operazione di comparazione della versione non valida sull'elemento di relazione. Sono consentiti solo eq/ne/lt/gt/le/ge."
+msgstr "Operazione di confronto non valida su un elemento di relazione. È consentito solo uno tra `eq/ne/lt/gt/le/ge`."
 
 #: src/as-validator-issue-tag.h:424
 msgid "The relation item has a comparison operation set, but does not support any comparisons."
@@ -2328,18 +2270,17 @@ msgstr "Questo elemento di relazione è già stato definito una volta per questo
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:435
 msgid "Found a memory size relation in a `requires` tag. This means users will not be able to even install the component without having enough RAM. This is usually not intended and you want to use `memory` in the `recommends` tag instead."
-msgstr "È stata rilevata una relazione di dimensione di memoria in un tag 'requires'. Ciò significa che gli utenti non saranno nemmeno in grado di installare il componente senza avere abbastanza RAM. Questo di solito non è previsto e si desidera utilizzare invece `memory` nel tag `recommends`."
+msgstr "È stata rilevata una condizione relativa alla dimensione della memoria all'interno di un tag `requires`. Ciò significa che gli utenti non saranno in grado nemmeno di installare il componente se non dispongono di una quantità sufficiente di RAM. Solitamente questa non è l'intenzione desiderata; è preferibile utilizzare `memory` all'interno del tag `recommends`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:442
 msgid "Found a user input control relation in a `requires` tag. This means users will not be able to even install the component without having the defined input control available on the system. This is usually not intended and you want to use `control` in the `recommends` tag instead."
-msgstr "È stata rilevata una dipendenza dalla dimensione della memoria in un tag 'requires'. Ciò significa che gli utenti non saranno nemmeno in grado di installare il componente senza avere il controllo d'ingresso definito dispobile sul sistema. Questo di solito non è previsto e si desidera utilizzare invece 'control' nel tag 'recommends'."
+msgstr "È stata rilevata una relazione con un controllo di input dell'utente all'interno di un tag `requires`. Ciò significa che gli utenti non saranno in grado nemmeno di installare il componente se il controllo di input specificato non è disponibile nel sistema. Solitamente questa non è l'intenzione desiderata; è preferibile utilizzare `control` all'interno del tag `recommends`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:449
-#, fuzzy
 msgid "This `control` item defines an unknown input method and is invalid. Check the specification for a list of permitted values."
-msgstr "La categoria definita nel file .desktop non è valida. Fare riferimento alla specifica XDG Menu per l'elenco delle categoria valide."
+msgstr "Questo elemento `control` definisce un metodo di input sconosciuto e non è valido. Consulta la specifica per un elenco dei valori consentiti."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:455
@@ -2385,7 +2326,7 @@ msgstr "Il componente ha un valore di priorità impostato. Ciò non è permesso 
 
 #: src/as-validator-issue-tag.h:507
 msgid "The component has a `merge` method defined. This is not allowed in metainfo files."
-msgstr "Il componente ha un definito metodo 'merge'. Ciò non è permesso nei file metainfo."
+msgstr "Il componente presenta un metodo `merge` definito. Ciò non è consentito nei file metainfo."
 
 #: src/as-validator-issue-tag.h:512
 msgid "The component is missing an ID (<id/> tag)."
@@ -2408,9 +2349,8 @@ msgid "The <id/> tag still contains a `type` property, probably from an old conv
 msgstr "Il tag <id/> contiene ancora una proprietà `type`, probabilmente da una vecchia conversione al nuovo formato metainfo."
 
 #: src/as-validator-issue-tag.h:537
-#, fuzzy
 msgid "The `pkgname` tag appears multiple times. You should evaluate creating a metapackage containing the metainfo and .desktop files in order to avoid defining multiple package names per component."
-msgstr "Il tag «pkgname» compare più volte. Potrebbe essere utile creare un meta-pacchetto contenente i file metainfo e .desktop per evitare la definizione di più nomi di pacchetto per componente."
+msgstr "Il tag `pkgname` viene confrontato più volte. Sarebbe opportuno valutare la creazione di un metapacchetto contenente i file metainfo e i file .desktop, in modo da evitare di definire molteplici nomi di pacchetto per ciascun componente."
 
 #: src/as-validator-issue-tag.h:542
 msgid "The package name contains characters that are not permitted here. A package name must start with an alphanumeric character and may only contain alphanumeric characters as well as `+`, `-`, `.`, `_` and `:`."
@@ -2433,9 +2373,8 @@ msgid "The component summary must not contain tabs or linebreaks."
 msgstr "Il sommario del componente non deve contenere tab o a capo."
 
 #: src/as-validator-issue-tag.h:569
-#, fuzzy
 msgid "The summary must not contain any URL. Use the `<url/>` tags for links."
-msgstr "Il sommario del componente non deve contenere tab o a capo."
+msgstr "Il riassunto non deve contenere alcun URL. Per i link, utilizzare i tag `<url/>`."
 
 #: src/as-validator-issue-tag.h:574
 msgid "The summary text does not start with a capitalized word, project name or number."
@@ -2452,9 +2391,8 @@ msgstr "Icone di tipo `stock` o `cached` non devono contenere un URL, un percors
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:592
-#, fuzzy
 msgid "Icons of type `remote` must contain an URL to the referenced icon."
-msgstr "Icone di tipo «remote» devono contenere un URL all'icona di riferimento."
+msgstr "Le icone di tipo `remote` devono contenere un URL che rimandi all'icona in questione."
 
 #: src/as-validator-issue-tag.h:597
 msgid "Unable to reach remote icon at the given web location - does it exist?"
@@ -2466,9 +2404,8 @@ msgstr "Considerare l'uso di URL sicuri (HTTPS) per i collegamenti remoti all'ic
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:608
-#, fuzzy
 msgid "Metainfo files may only contain icons of type `stock` or `remote`, the set type is not allowed."
-msgstr "I file metainfo possono contenere solamente icone di tipo «stock» o «remote», il tipo impostato non è valido."
+msgstr "I file metainfo possono contenere solo icone di tipo `stock` o `remote`; il tipo set non è consentito."
 
 #. TRANSLATORS: Please do not translate names in backticks.
 #: src/as-validator-issue-tag.h:614
@@ -2477,9 +2414,8 @@ msgstr "Questa icona utilizza un formato file non supportato. Le icone devono es
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:621
-#, fuzzy
 msgid "Invalid `type` property for this `url` tag. URLs of this type are not known in the AppStream specification."
-msgstr "Proprietà «type» non valida per questo tag «url». Questo tipo di URL non è compreso nella specifica AppStream."
+msgstr "Proprietà `type` non valida per questo tag `url`. Gli URL di questo tipo non sono previsti dalla specifica AppStream."
 
 #: src/as-validator-issue-tag.h:626
 msgid "Unable to reach remote location that this URL references - does it exist?"
@@ -2532,9 +2468,8 @@ msgstr "Il blocco `developer` non contiene un elemento `name` con un nome dell'a
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:690
-#, fuzzy
 msgid "The `name` child of a `developer` block must not contain a hyperlink."
-msgstr "<developer_name/> non può contenere un collegamento."
+msgstr "L'elemento figlio `name` di un blocco `developer` non deve contenere un collegamento ipertestuale."
 
 #: src/as-validator-issue-tag.h:695
 msgid "The set value is not an identifier for a desktop environment as registered with Freedesktop.org."
@@ -2557,9 +2492,8 @@ msgstr "Questo tag `bundle` ha un tipo sconosciuto e non può essere utilizzato.
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:720
-#, fuzzy
 msgid "The `update_contact` tag should not be included in catalog AppStream XML."
-msgstr "Il tag «update_contact» non dovrebbe essere incluso nelle collezione AppStream XML."
+msgstr "Il tag `update_contact` non dovrebbe essere incluso nell'XML di AppStream del catalogo."
 
 #: src/as-validator-issue-tag.h:725
 msgid "This tag is a GNOME-specific extension to AppStream and not part of the official specification. Do not expect it to work in all implementations and in all software centers."
@@ -2636,9 +2570,8 @@ msgstr "Componente di tipo `driver`, ma non sono state fornite informazioni sull
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:826
-#, fuzzy
 msgid "An `extends` tag is specified, but the component is not of type `addon`, `localization` or `repository`."
-msgstr "È stato specificato un tag «extends», ma il componente non è di tipo «addon», «localization» o «repository»."
+msgstr "È specificato un tag `extends`, ma il componente non è di tipo `addon`, `localization` o `repository`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:832
@@ -2663,7 +2596,7 @@ msgstr "A questo componente `service` manca un tag `launchable` di tipo `service
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:856
 msgid "Suggestions of any type other than `upstream` are not allowed in metainfo files."
-msgstr "Suggerimenti diversi da 'upstream' non sono permessi in file metainfo."
+msgstr "Nei file metainfo non sono ammessi suggerimenti di alcun tipo, a eccezione di `upstream`."
 
 #: src/as-validator-issue-tag.h:861
 msgid "The category name is not valid. Refer to the XDG Menu Specification for a list of valid category names."
@@ -2678,14 +2611,12 @@ msgid "This component is in no valid categories, even though it should be. Pleas
 msgstr "Questo componente non è in nessuna categoria valida, sebbene dovrebbe. Si prega di controllare il file metainfo e il file desktop-entry."
 
 #: src/as-validator-issue-tag.h:877
-#, fuzzy
 msgid "The screenshot caption is too long (should be <= 100 characters)"
-msgstr "La didascalia dello screenshot è troppo lunga (dovrebbe avere fino a 80 caratteri)"
+msgstr "La didascalia dello screenshot è troppo lunga (dovrebbe essere di massimo 100 caratteri)"
 
 #: src/as-validator-issue-tag.h:882
-#, fuzzy
 msgid "Unable to read file."
-msgstr "Impossibile rimuovere la vecchia cache."
+msgstr "Impossibile leggere il file."
 
 #: src/as-validator-issue-tag.h:887
 msgid "The XML of this file is malformed."
@@ -2693,9 +2624,8 @@ msgstr "L'XML di questo file non è corretto."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:893
-#, fuzzy
 msgid "Invalid tag found in catalog metadata. Only `component` tags are permitted."
-msgstr "Tag non valido nei metadati, sono consentiti solamente tag «component»."
+msgstr "È stato rilevato un tag non valido nei metadati del catalogo. Sono consentiti solo i tag `component`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:899
@@ -2711,18 +2641,16 @@ msgid "The metainfo filename does not match the component ID."
 msgstr "Il nome file metainfo non corrisponde all'ID componente."
 
 #: src/as-validator-issue-tag.h:915
-#, fuzzy
 msgid "Unable to load the desktop-entry file associated with this component."
-msgstr "Impossibile leggere il file .desktop associato a questo componente."
+msgstr "Impossibile caricare il file desktop-entry associato a questo componente."
 
 #: src/as-validator-issue-tag.h:920
 msgid "This component metadata refers to a non-existing .desktop file."
 msgstr "I metadati di questo componente fanno riferimento a un file .desktop inesistente."
 
 #: src/as-validator-issue-tag.h:925
-#, fuzzy
 msgid "A category defined in the desktop-entry file is not valid. Refer to the XDG Menu Specification for a list of valid categories."
-msgstr "La categoria definita nel file .desktop non è valida. Fare riferimento alla specifica XDG Menu per l'elenco delle categoria valide."
+msgstr "Una categoria definita nel file desktop-entry non è valida. Consultare la specifica XDG Menu (XDG Menu Specification) per un elenco delle categorie valide."
 
 #: src/as-validator-issue-tag.h:930
 msgid "Error while reading some data from the desktop-entry file."
@@ -2779,9 +2707,8 @@ msgid "The URL to an external release metadata file is insecure. This is not all
 msgstr "L'URL di un file di metadati di rilascio esterno non è sicuro. Ciò non è consentito; si prega di utilizzare esclusivamente URL HTTPS."
 
 #: src/as-validator-issue-tag.h:1001
-#, fuzzy
 msgid "Failed to download release metadata."
-msgstr "Impossibile scaricare il file: %s"
+msgstr "Impossibile scaricare i metadati della release."
 
 #: src/as-validator-issue-tag.h:1006
 msgid "A local release metadata file was not found. It is strongly recommended to validate this metadata together with the main MetaInfo file."
@@ -2873,12 +2800,11 @@ msgstr "Questo componente estende, fornisce, richiede o raccomanda se stesso, co
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:1122
 msgid "Licenses for `runtime` components are usually too complex to reflect them in a simple SPDX expression. Consider using a `LicenseRef` and a web URL as value for this component's `project_license`. E.g. `LicenseRef-free=https://example.com/licenses.html`"
-msgstr "Licenze per componenti `runtime` sono solitamente troppo complesse per essere replicate con una semplice espressione SPDX. Prova ad utilizzare una 'LicenseRef' e un URL web per questo componente `project_license`. Ad esempio `LicenseRef-free=https://example.com/licenses.html`"
+msgstr "Le licenze per i componenti di `runtime` sono solitamente troppo complesse per poter essere rappresentate tramite una semplice espressione SPDX. Si consiglia di utilizzare un `LicenseRef` e un URL web come valore per il campo `project_license` di tale componente. Ad esempio: `LicenseRef-free=https://example.com/licenses.html`"
 
 #: src/as-validator-issue-tag.h:1128
-#, fuzzy
 msgid "Since a `runtime` component consists of multiple other software components, their component-IDs may be listed in a `<provides/>` section for this runtime."
-msgstr "Poiché un componente 'runtime' è composto da altri multipli componenti software, i suoi componenti ID potrebbero essere listati in una sezione <provides/> per questa esecuzione."
+msgstr "Poiché un componente `runtime` è costituito da diversi altri componenti software, i relativi ID componente possono essere elencati in una sezione `<provides/>` per tale runtime."
 
 #: src/as-validator-issue-tag.h:1133
 msgid "The type of the item that the component provides is not known to AppStream."
@@ -2946,14 +2872,12 @@ msgstr "A questo `tag` manca l'attributo `namespace`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:1213
-#, fuzzy
 msgid "This tag or its namespace contains invalid characters. Only lower-cased ASCII letters, numbers, dots, hyphens and underscores are permitted."
-msgstr "L'ID del componente contiene un carattere non valido. Sono consentiti solo caratteri ASCII, punti e numeri."
+msgstr "Questo tag o il relativo namespace contiene caratteri non validi. Sono consentiti solo lettere ASCII minuscole, numeri, punti, trattini e trattini bassi."
 
 #: src/as-validator-issue-tag.h:1218
-#, fuzzy
 msgid "The type of this color is not valid."
-msgstr "L'XML di questo file non è corretto."
+msgstr "Il tipo di questo colore non è valido."
 
 #: src/as-validator-issue-tag.h:1223
 msgid "The value of this color scheme preference is not valid."
@@ -3013,9 +2937,8 @@ msgstr "Questo valore personalizzato è vuoto."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:1294
-#, fuzzy
 msgid "A `keywords` tag must not be localized in metainfo files (upstream metadata). Localize the individual keyword entries instead."
-msgstr "Un tag <description/> non deve essere tradotto nei file metainfo (metadati upstream). Tradurre i singoli paragrafi."
+msgstr "Nei file di metainformazioni (metadati upstream), il tag `keywords` non deve essere localizzato. È invece opportuno localizzare le singole voci contenute al suo interno."
 
 #: src/as-validator.c:200
 msgid "The emitted issue tag is unknown in the tag registry of AppStream. This is a bug in the validator itself, please report this issue in our bugtracker."
@@ -3062,19 +2985,19 @@ msgstr "Trovato: %s - Consentito: %s"
 #. TRANSLATORS: ascompose flag description for: --verbose
 #: tools/appstream-compose.c:187 tools/appstreamcli.c:88
 msgid "Show extra debugging information."
-msgstr "Mostra informazioni aggiuntive di debug"
+msgstr "Mostra informazioni di debug aggiuntive."
 
 #. TRANSLATORS: ascli flag description for: --no-color
 #. TRANSLATORS: ascompose flag description for: --no-color
 #: tools/appstream-compose.c:194 tools/appstreamcli.c:94
 msgid "Don't show colored output."
-msgstr "Non mostra output colorato"
+msgstr "Non mostrare output a colori."
 
 #. TRANSLATORS: ascli flag description for: --version
 #. TRANSLATORS: ascompose flag description for: --version
 #: tools/appstream-compose.c:201 tools/appstreamcli.c:82
 msgid "Show the program version."
-msgstr "Mostra la versione del programma"
+msgstr "Mostra la versione del programma."
 
 #. TRANSLATORS: ascompose flag description for: --no-net
 #: tools/appstream-compose.c:208
@@ -3209,9 +3132,8 @@ msgid "WARNING"
 msgstr "WARNING"
 
 #: tools/appstream-compose.c:443
-#, fuzzy
 msgid "Unable to set icon policy"
-msgstr "Impossibile rimuovere la vecchia cache."
+msgstr "Impossibile impostare i criteri delle icone"
 
 #. TRANSLATORS: The user selected an invalid image format for generated media, %s is the format name they used
 #: tools/appstream-compose.c:453
@@ -3253,9 +3175,8 @@ msgstr "Composizione dei metadati..."
 
 #. TRANSLATORS: Error message
 #: tools/appstream-compose.c:520
-#, fuzzy
 msgid "Failed to compose AppStream metadata"
-msgstr "Uno strumento per lavorare con metadati AppStream"
+msgstr "Impossibile creare i metadati AppStream"
 
 #. TRANSLATORS: appstream-compose failed to include all data
 #: tools/appstream-compose.c:526
@@ -3288,12 +3209,12 @@ msgstr "Abilita la profilazione"
 #. TRANSLATORS: ascli flag description for: --cachepath
 #: tools/appstreamcli.c:121
 msgid "Manually selected location of AppStream cache."
-msgstr "Imposta manualmente la posizione della cache AppStream"
+msgstr "Posizione della cache di AppStream selezionata manualmente."
 
 #. TRANSLATORS: ascli flag description for: --datapath
 #: tools/appstreamcli.c:127
 msgid "Manually selected location of AppStream metadata to scan."
-msgstr "Imposta manualmente la posizione dei metadati AppStream da analizzare"
+msgstr "Posizione dei metadati AppStream selezionata manualmente per la scansione."
 
 #. TRANSLATORS: ascli flag description for: --no-cache
 #: tools/appstreamcli.c:140
@@ -3303,12 +3224,12 @@ msgstr "Ignora la data di scadenza della cache e crea una nuova cache prima di e
 #. TRANSLATORS: ascli flag description for: --format
 #: tools/appstreamcli.c:156
 msgid "Default metadata format (valid values are 'xml' and 'yaml')."
-msgstr "Valore predefinito del formato dei metadati (valori validi sono «xml» e «yaml»)"
+msgstr "Formato predefinito dei metadati (i valori validi sono 'xml' e 'yaml')."
 
 #. TRANSLATORS: ascli flag description for: --details
 #: tools/appstreamcli.c:172
 msgid "Print detailed output about found components."
-msgstr "Stampa informazioni dettagliate riguardo ai componenti trovati"
+msgstr "Stampa un output dettagliato sui componenti trovati."
 
 #. TRANSLATORS: ascli flag description for: --server (used by the "list-reviews" command)
 #: tools/appstreamcli.c:191
@@ -3333,17 +3254,17 @@ msgstr "Localizzazione da preferire per le revisioni, anziché la localizzazione
 #. TRANSLATORS: ascli flag description for: --pedantic (used by the "validate" command)
 #: tools/appstreamcli.c:230
 msgid "Also show pedantic hints."
-msgstr "Stampa suggerimenti prolissi"
+msgstr "Mostra anche suggerimenti pedanti."
 
 #. TRANSLATORS: ascli flag description for: --explain (used by the "validate" command)
 #: tools/appstreamcli.c:237
 msgid "Print detailed explanation for found issues."
-msgstr "Stampa informazioni dettagliate riguardo ai problemi trovati"
+msgstr "Stampa una spiegazione dettagliata dei problemi riscontrati."
 
 #. TRANSLATORS: ascli flag description for: --no-net (used by the "validate" command)
 #: tools/appstreamcli.c:244
 msgid "Do not use network access."
-msgstr "Non usa l'accesso alla rete"
+msgstr "Non utilizzare l'accesso alla rete."
 
 #. TRANSLATORS: ascli flag description for: --strict (used by the "validate" command)
 #: tools/appstreamcli.c:251
@@ -3353,7 +3274,7 @@ msgstr "La convalida fallisce se viene segnalato un problema che non sia di grav
 #. TRANSLATORS: ascli flag description for: --format  when validating XML files
 #: tools/appstreamcli.c:257
 msgid "Format of the generated report (valid values are 'text' and 'yaml')."
-msgstr "Formato del rapporto (valori validi sono «text» e «yaml»)"
+msgstr "Formato del report generato (i valori validi sono 'text' e 'yaml')."
 
 #. TRANSLATORS: ascli flag description for: --override  when validating XML files
 #: tools/appstreamcli.c:263
@@ -3396,7 +3317,7 @@ msgstr "Eseguire \"%s --help\" per l'elenco completo delle opzioni a riga di com
 #. TRANSLATORS: ascli flag description for: --force
 #: tools/appstreamcli.c:469
 msgid "Enforce a cache refresh."
-msgstr "Forza l'aggiornamento della cache"
+msgstr "Forza un aggiornamento della cache."
 
 #. TRANSLATORS: ascli flag description for: --source in a refresh action. Don't translate strings in backticks: `name`
 #: tools/appstreamcli.c:475
@@ -3410,9 +3331,8 @@ msgstr "Non è stata fornita alcuna licenza, indicazione di licenza o stringa di
 
 #. TRANSLATORS: ascli flag description for: --details (part of the "check-syscompat" subcommand)
 #: tools/appstreamcli.c:805
-#, fuzzy
 msgid "Print more detailed output on why incompatibilities exist."
-msgstr "Stampa informazioni dettagliate riguardo ai componenti trovati"
+msgstr "Stampa un output più dettagliato sul perché esistono incompatibilità."
 
 #. TRANSLATORS: ascli flag description for: --origin (part of the "put" subcommand)
 #: tools/appstreamcli.c:847
@@ -3456,12 +3376,12 @@ msgstr "Troppi parametri: necessari due numeri di versione o un numero di versio
 #. TRANSLATORS: ascli flag description for: --from-desktop (part of the new-template subcommand)
 #: tools/appstreamcli.c:1214
 msgid "Use the given .desktop file to fill in the basic values of the metainfo file."
-msgstr "Usa il file .desktop dato per completare valori di base nel file metainfo"
+msgstr "Utilizza il file .desktop fornito per compilare i valori di base del file metainfo."
 
 #. TRANSLATORS: Additional help text for the 'new-template' ascli subcommand
 #: tools/appstreamcli.c:1222
 msgid "This command takes optional TYPE and FILE positional arguments, FILE being a file to write to (or \"-\" for standard output)."
-msgstr "Questo comando accetta gli argomenti opzionali TIPO e FILE, con FILE il file su cui scrivere (oppure \"-\" per lo standard output)"
+msgstr "Questo comando accetta gli argomenti posizionali opzionali TYPE e FILE, dove FILE indica un file su cui scrivere (oppure \"-\" per lo standard output)."
 
 #. TRANSLATORS: Additional help text for the 'new-template' ascli subcommand, a bullet-pointed list of types follows
 #: tools/appstreamcli.c:1227
@@ -3476,15 +3396,13 @@ msgstr "Utilizzare la riga specificata per la chiave \"Exec =\" del file sul des
 
 #. TRANSLATORS: ascli flag description for: --format as part of the news-to-metainfo command
 #: tools/appstreamcli.c:1305
-#, fuzzy
 msgid "Assume the input file is in the selected format ('yaml', 'text' or 'markdown')."
-msgstr "Considera il file di input nel formato selezionato («yaml» o «text»)"
+msgstr "Si supponga che il file di input sia nel formato selezionato ('yaml', 'text' o 'markdown')."
 
 #. TRANSLATORS: ascli flag description for: --limit as part of the news-to-metainfo command
 #: tools/appstreamcli.c:1312
-#, fuzzy
 msgid "Limit the number of release entries that end up in the metainfo file (<= 0 for unlimited)."
-msgstr "Limita il numero di voci di rilascio incluse nel file metainfo (0 per nessun limite)"
+msgstr "Limita il numero di voci di rilascio che finiscono nel file metainfo (<= 0 per un numero illimitato)."
 
 #. TRANSLATORS: ascli flag description for: --translatable-count as part of the news-to-metainfo command
 #: tools/appstreamcli.c:1319
@@ -3493,9 +3411,8 @@ msgstr "Imposta il numero di release per le quali devono essere contrassegnate l
 
 #. TRANSLATORS: ascli flag description for: --format as part of the metainfo-to-news command
 #: tools/appstreamcli.c:1364
-#, fuzzy
 msgid "Generate the output in the selected format ('yaml', 'text' or 'markdown')."
-msgstr "Genera l'output nei formati selezionati («yaml» o «text»)"
+msgstr "Genera l'output nel formato selezionato ('yaml', 'text' o 'markdown')."
 
 #. TRANSLATORS: appstreamcli-compose was not found
 #: tools/appstreamcli.c:1409
@@ -3511,14 +3428,14 @@ msgstr "Potresti essere in grado di installare il componente aggiuntivo AppStrea
 
 #. TRANSLATORS: "Compose" is a command of appstreamcli to build metadata catalogs.
 #: tools/appstreamcli.c:1435
-#, fuzzy, c-format
+#, c-format
 msgid "Compose operation failed to execute: %s"
-msgstr "Validazione non riuscita: %s"
+msgstr "L'esecuzione dell'operazione di composizione non è riuscita: %s"
 
 #: tools/appstreamcli.c:1445
-#, fuzzy, c-format
+#, c-format
 msgid "Compose failed: %s"
-msgstr "Validazione non riuscita: %s"
+msgstr "Composizione non riuscita: %s"
 
 #. these are commands we can use with appstreamcli
 #: tools/appstreamcli.c:1470
@@ -3538,12 +3455,12 @@ msgstr "Comando '%s' sconosciuto. Eseguire \"%s --help\" per l'elenco completo d
 #. TRANSLATORS: `appstreamcli search` command description.
 #: tools/appstreamcli.c:1566
 msgid "Search the component database."
-msgstr "Cerca nel database dei componenti"
+msgstr "Cerca nel database dei componenti."
 
 #. TRANSLATORS: `appstreamcli get` command description.
 #: tools/appstreamcli.c:1573
 msgid "Get information about a component by its ID."
-msgstr "Ottiene informazioni su un componente tramite il suo ID"
+msgstr "Ottieni informazioni su un componente tramite il suo ID."
 
 #. TRANSLATORS: `appstreamcli what-provides` command description.
 #: tools/appstreamcli.c:1580
@@ -3558,7 +3475,7 @@ msgstr "Elenca i componenti che fanno parte delle categorie specificate."
 #. TRANSLATORS: `appstreamcli dump` command description.
 #: tools/appstreamcli.c:1597
 msgid "Dump raw XML metadata for a component matching the ID."
-msgstr "Esegue il dump dei metadati XML per un componente che corrisponde all'ID"
+msgstr "Estrai i metadati XML grezzi per un componente che corrisponde all'ID."
 
 #. TRANSLATORS: `appstreamcli refresh-cache` command description.
 #: tools/appstreamcli.c:1605
@@ -3568,12 +3485,12 @@ msgstr "Rigenera la cache dei metadati del componente."
 #. TRANSLATORS: `appstreamcli validate` command description.
 #: tools/appstreamcli.c:1613
 msgid "Validate AppStream XML files for issues."
-msgstr "Esegue la validazione dei file XML AppStream"
+msgstr "Verifica la presenza di problemi nei file XML di AppStream."
 
 #. TRANSLATORS: `appstreamcli validate-tree` command description.
 #: tools/appstreamcli.c:1620
 msgid "Validate an installed file-tree of an application for valid metadata."
-msgstr "Esegue la validazione di un file di un'applicazione installata per metadati validi"
+msgstr "Verificare che i metadati di un albero di file installato relativo a un'applicazione siano validi."
 
 #. TRANSLATORS: `appstreamcli `check-license` command description.
 #: tools/appstreamcli.c:1628
@@ -3593,12 +3510,12 @@ msgstr "Verifica la compatibilità di un componente (tramite il suo ID o il file
 #. TRANSLATORS: `appstreamcli install` command description.
 #: tools/appstreamcli.c:1653
 msgid "Install software matching the component-ID."
-msgstr "Installa software che corrisponde all'ID del componente"
+msgstr "Installa il software corrispondente all'ID componente."
 
 #. TRANSLATORS: `appstreamcli remove` command description.
 #: tools/appstreamcli.c:1660
 msgid "Remove software matching the component-ID."
-msgstr "Rimuove software tramite l'ID del componente"
+msgstr "Rimuovere il software corrispondente all'ID componente."
 
 #. TRANSLATORS: `appstreamcli status` command description.
 #: tools/appstreamcli.c:1668
@@ -3613,13 +3530,12 @@ msgstr "Mostra informazioni sul dispositivo corrente e sul sistema operativo in 
 #. TRANSLATORS: `appstreamcli put` command description.
 #: tools/appstreamcli.c:1684
 msgid "Install a metadata file into the right location."
-msgstr "Installa un file metadati nella corretta posizione"
+msgstr "Installa un file di metadati nella posizione corretta."
 
 #. TRANSLATORS: `appstreamcli convert` command description. "Catalog XML" is a term describing a specific type of AppStream XML data.
 #: tools/appstreamcli.c:1692
-#, fuzzy
 msgid "Convert metadata catalog XML to YAML or vice versa."
-msgstr "Converte la collezione XML in YAML o vice versa"
+msgstr "Converti il catalogo di metadati da XML a YAML o viceversa."
 
 #. TRANSLATORS: `appstreamcli vercmp` command description.
 #: tools/appstreamcli.c:1699
@@ -3629,18 +3545,17 @@ msgstr "Confronta due numeri di versione."
 #. TRANSLATORS: `appstreamcli new-template` command description.
 #: tools/appstreamcli.c:1708
 msgid "Create a template for a metainfo file (to be filled out by the upstream project)."
-msgstr "Crea un modello per un file metainfo (deve essere completato dal progetto originario)"
+msgstr "Crea un modello per un file di metainformazioni (che dovrà essere compilato dal progetto a monte)."
 
 #. TRANSLATORS: `appstreamcli make-desktop-file` command description.
 #: tools/appstreamcli.c:1716
-#, fuzzy
 msgid "Create a desktop-entry file from a metainfo file."
-msgstr "Crea un file XDG da un file metainfo."
+msgstr "Crea un file desktop-entry a partire da un file metainfo."
 
 #. TRANSLATORS: `appstreamcli news-to-metainfo` command description.
 #: tools/appstreamcli.c:1724
 msgid "Convert a YAML or text NEWS file into metainfo releases."
-msgstr "Converte un file YAML o NEWS in rilasci metainfo"
+msgstr "Converti un file NEWS in formato YAML o testuale in release di tipo metainfo."
 
 #. TRANSLATORS: `appstreamcli metainfo-to-news` command description.
 #: tools/appstreamcli.c:1732
@@ -3649,16 +3564,13 @@ msgstr "Scrive file di testo NEWS o YAML con informazioni da un file metainfo."
 
 #. TRANSLATORS: `appstreamcli compose` command description.
 #: tools/appstreamcli.c:1740
-#, fuzzy
 msgid "Compose AppStream metadata catalog from directory trees."
-msgstr "Metadati AppStream non trovati in questa directory o sotto-directory."
+msgstr "Genera un catalogo di metadati AppStream a partire da strutture di directory."
 
 #. TRANSLATORS: `appstreamcli list-reviews` command description.
 #: tools/appstreamcli.c:1749
-#, fuzzy
-#| msgid "We have information on %i software components."
 msgid "List online user reviews for a software component."
-msgstr "Trovate informazioni su %i componenti software."
+msgstr "Elenca le recensioni online degli utenti per un componente software."
 
 #. TRANSLATORS: `appstreamcli submit-review` command description.
 #: tools/appstreamcli.c:1762
@@ -3684,9 +3596,9 @@ msgid "Updating software metadata cache for Flatpak."
 msgstr "Aggiornamento della cache dei metadati del software per Flatpak."
 
 #: tools/ascli-actions-mdata.c:69
-#, fuzzy, c-format
+#, c-format
 msgid "A metadata source group with the name '%s' does not exist!"
-msgstr "Il file dei metadati «%s» non esiste."
+msgstr "Un gruppo di sorgenti di metadati denominato '%s' non esiste!"
 
 #. TRANSLATORS: In ascli: The requested action needs higher permissions.
 #: tools/ascli-actions-mdata.c:98
@@ -3695,15 +3607,13 @@ msgstr "Potrebbero essere necessari i permessi di amministrazione per eseguire q
 
 #. TRANSLATORS: Updating the metadata cache succeeded
 #: tools/ascli-actions-mdata.c:106
-#, fuzzy
 msgid "Metadata cache was updated successfully."
-msgstr "Aggiornamento cache AppStream completato con successo."
+msgstr "La cache dei metadati è stata aggiornata correttamente."
 
 #. TRANSLATORS: Metadata cache was not updated, likely because it was recent enough
 #: tools/ascli-actions-mdata.c:109
-#, fuzzy
 msgid "Metadata cache update is not necessary."
-msgstr "Aggiornamento cache AppStream non necessario."
+msgstr "L'aggiornamento della cache dei metadati non è necessario."
 
 #. TRANSLATORS: An AppStream component-id is missing in the command-line arguments
 #. TRANSLATORS: ascli was told to find a software component by its ID, but no component-id was specified.
@@ -3718,7 +3628,7 @@ msgstr "È necessario specificare l'ID di un componente."
 #: tools/ascli-actions-pkgmgr.c:195
 #, c-format
 msgid "Unable to find component with ID '%s'!"
-msgstr "Impossibile trovare un componente con ID \"%s\"."
+msgstr "Impossibile trovare il componente con ID '%s'!"
 
 #: tools/ascli-actions-mdata.c:169
 msgid "You need to specify a term to search for."
@@ -3745,9 +3655,8 @@ msgid "Could not find component providing '%s::%s'."
 msgstr "Impossibile trovare un componente che fornisca «%s::%s»."
 
 #: tools/ascli-actions-mdata.c:261
-#, fuzzy
 msgid "You need to specify categories to list."
-msgstr "È necessario specificare un termine da cercare."
+msgstr "È necessario specificare le categorie da elencare."
 
 #. TRANSLATORS: We got no category list results
 #: tools/ascli-actions-mdata.c:275
@@ -3760,9 +3669,9 @@ msgid "You need to specify a metadata file."
 msgstr "È necessario specificare un file di metadati."
 
 #: tools/ascli-actions-mdata.c:373
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to install metadata file: %s"
-msgstr "Impossibile leggere il file .desktop: %s"
+msgstr "Impossibile installare il file di metadati: %s"
 
 #: tools/ascli-actions-mdata.c:393
 msgid "You need to specify an input and output file."
@@ -3818,9 +3727,8 @@ msgid "ERROR"
 msgstr "ERRORE"
 
 #: tools/ascli-actions-mdata.c:704 tools/ascli-actions-mdata.c:836
-#, fuzzy
 msgid "You need to specify a MetaInfo filename or component ID."
-msgstr "È necessario specificare un file di metadati."
+msgstr "È necessario specificare un nome file MetaInfo o un ID componente."
 
 #: tools/ascli-actions-mdata.c:723 tools/ascli-actions-mdata.c:848
 #: tools/ascli-actions-misc.c:133 tools/ascli-actions-misc.c:468
@@ -3852,9 +3760,8 @@ msgid "No recommended items are set for this software."
 msgstr "Per questo software non sono stati impostati elementi consigliati."
 
 #: tools/ascli-actions-mdata.c:777
-#, fuzzy
 msgid "Supported:"
-msgstr "Sport"
+msgstr "Supportato:"
 
 #: tools/ascli-actions-mdata.c:779
 msgid "No supported items are set for this software."
@@ -3949,14 +3856,12 @@ msgid "Error while loading the metadata pool: %s"
 msgstr "Errore nel caricare l'insieme dei metadati: %s"
 
 #: tools/ascli-actions-misc.c:118 tools/ascli-actions-misc.c:542
-#, fuzzy
 msgid "You need to specify a metainfo file as input."
-msgstr "È necessario specificare un file di metadati."
+msgstr "È necessario specificare un file metainfo come input."
 
 #: tools/ascli-actions-misc.c:123
-#, fuzzy
 msgid "You need to specify a desktop-entry file to create or augment as output."
-msgstr "È necessario specificare un file da validare."
+msgstr "È necessario specificare un file desktop-entry da creare o integrare come output."
 
 #: tools/ascli-actions-misc.c:152
 #, c-format
@@ -3964,9 +3869,9 @@ msgid "Augmenting existing desktop-entry file '%s' with data from '%s'."
 msgstr "Vengono aggiunti dati al file desktop «%s» da «%s»."
 
 #: tools/ascli-actions-misc.c:161
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to load existing desktop-entry file template: %s"
-msgstr "Impossibile leggere il file .desktop: %s"
+msgstr "Impossibile caricare il modello di file desktop-entry esistente: %s"
 
 #: tools/ascli-actions-misc.c:166
 #, c-format
@@ -3982,14 +3887,13 @@ msgid "No provided binary specified in metainfo file, and no exec command specif
 msgstr "Nessun eseguibile specificato nel file metainfo e nessun comando specificato tramite «--exec». Impossibile creare la chiave «Exec=»."
 
 #: tools/ascli-actions-misc.c:330
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to save desktop entry file: %s"
-msgstr "Impossibile leggere il file .desktop: %s"
+msgstr "Impossibile salvare il file di voce del desktop: %s"
 
 #: tools/ascli-actions-misc.c:423
-#, fuzzy
 msgid "You need to specify a NEWS file as input."
-msgstr "È necessario specificare un file di metadati."
+msgstr "È necessario specificare un file NEWS come input."
 
 #: tools/ascli-actions-misc.c:427
 msgid "You need to specify a metainfo file to augment, or '-' to print to stdout."
@@ -4000,21 +3904,18 @@ msgid "No output filename specified, modifying metainfo file directly."
 msgstr "Nessun nome file di output specificato, il file metainfo viene modificato direttamente."
 
 #: tools/ascli-actions-misc.c:547
-#, fuzzy
 msgid "You need to specify a NEWS file as output, or '-' to print to stdout."
-msgstr "È necessario specificare un file di metadati."
+msgstr "È necessario specificare un file NEWS come output, oppure '-' per stampare sullo standard output (stdout)."
 
 #: tools/ascli-actions-misc.c:575
-#, fuzzy, c-format
-#| msgid "The release metadata file '%s' is named incorrectly."
+#, c-format
 msgid "Release metadata file '%s' contains no data."
-msgstr "Il file dei metadati della release '%s' ha un nome errato."
+msgstr "Il file di metadati della release '%s' non contiene dati."
 
 #: tools/ascli-actions-misc.c:590
-#, fuzzy, c-format
-#| msgid "Metainfo file '%s' does not exist."
+#, c-format
 msgid "Metainfo file '%s' contains no component."
-msgstr "Il file metainfo «%s» non esiste."
+msgstr "Il file di metainfo «%s» non contiene alcun componente."
 
 #: tools/ascli-actions-misc.c:599
 #, c-format
@@ -4026,9 +3927,8 @@ msgstr ""
 "Esegui invece questo comando sul file di metadati del rilascio."
 
 #: tools/ascli-actions-misc.c:612
-#, fuzzy
 msgid "You need to specify a NEWS format to write the output in."
-msgstr "È necessario specificare un file di ingresso e di uscita."
+msgstr "È necessario specificare un formato NEWS in cui scrivere l'output."
 
 #: tools/ascli-actions-misc.c:670
 msgid "Operating System Details"
@@ -4037,12 +3937,11 @@ msgstr "Dettagli del sistema operativo"
 #: tools/ascli-actions-misc.c:674
 #, c-format
 msgid "Unable to find operating system component '%s'!"
-msgstr "Impossibile trovare un componente con ID \"%s\"!"
+msgstr "Impossibile trovare il componente del sistema operativo '%s'!"
 
 #: tools/ascli-actions-misc.c:681
-#, fuzzy
 msgid "ID"
-msgstr "IDE"
+msgstr "ID"
 
 #: tools/ascli-actions-misc.c:682 tools/ascli-actions-misc.c:768
 #: tools/ascli-utils.c:304
@@ -4065,9 +3964,8 @@ msgstr "Rilasciato"
 
 #. TRANSLATORS: End-of-life date of the running OS release
 #: tools/ascli-actions-misc.c:728
-#, fuzzy
 msgid "Supported Until"
-msgstr "Sport"
+msgstr "Supportato fino al"
 
 #. TRANSLATORS: OS releases newer than the running one, with their kind
 #: tools/ascli-actions-misc.c:743
@@ -4111,14 +4009,12 @@ msgid "logical px"
 msgstr "px logico"
 
 #: tools/ascli-actions-misc.c:788
-#, fuzzy
 msgid "unable to determine"
-msgstr "Impossibile rimuovere la vecchia cache."
+msgstr "impossibile determinare"
 
 #: tools/ascli-actions-misc.c:792
-#, fuzzy
 msgid "Devices with Modaliases"
-msgstr "Modalias"
+msgstr "Dispositivi con Modaliasi"
 
 #: tools/ascli-actions-misc.c:821
 msgid "User Input Controls"
@@ -4143,10 +4039,9 @@ msgid "Overall rating"
 msgstr "Valutazione complessiva"
 
 #: tools/ascli-actions-misc.c:904
-#, fuzzy, c-format
-#| msgid "Found supported software component '%s'."
+#, c-format
 msgid "No reviews found for component '%s'."
-msgstr "Trovati %s componenti."
+msgstr "Nessuna recensione trovata per il componente '%s'."
 
 #: tools/ascli-actions-misc.c:919 tools/ascli-actions-misc.c:1020
 msgid "Author"
@@ -4227,9 +4122,8 @@ msgid "Refusing to run the package manager: The component metadata contains an i
 msgstr "Impossibile eseguire il gestore pacchetti: i metadati del componente contengono un nome di pacchetto non valido: %s"
 
 #: tools/ascli-actions-pkgmgr.c:107
-#, fuzzy
 msgid "No suitable package manager tool found. Please make sure that e.g. \"pkgcli\" (part of PackageKit) is available."
-msgstr "Nessun gestore di pacchetti CLI trovato. Assicurarsi che «pkcon» (parte di PackageKit) sia disponibile."
+msgstr "Non è stato trovato alcuno strumento di gestione dei pacchetti idoneo. Assicurarsi che sia disponibile, ad esempio, \"pkgcli\" (parte di PackageKit)."
 
 #: tools/ascli-actions-pkgmgr.c:124
 #, c-format
@@ -4247,14 +4141,14 @@ msgid "Flatpak was not found! Please install it to continue."
 msgstr "Flatpak non è stato trovato! Installalo per continuare."
 
 #: tools/ascli-actions-pkgmgr.c:164
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to spawn Flatpak process: %s"
-msgstr "Impossibile lanciare il gestore di pacchetti: %s"
+msgstr "Impossibile avviare il processo Flatpak: %s"
 
 #: tools/ascli-actions-pkgmgr.c:222
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to find component with ID '%s' and the selected filter criteria!"
-msgstr "Impossibile trovare un componente con ID \"%s\"."
+msgstr "Impossibile trovare un componente con ID '%s' e i criteri di filtro selezionati!"
 
 #. TRANSLATORS: We found multiple components to remove, a list of them is printed below this text.
 #: tools/ascli-actions-pkgmgr.c:233
@@ -4279,10 +4173,8 @@ msgstr "Inserisci il numero del componente da installare:"
 #. we reached the end of the input stream without ever getting an
 #. * answer, e.g. because stdin was closed or is not a terminal
 #: tools/ascli-actions-pkgmgr.c:267
-#, fuzzy
-#| msgid "No component matching '%s' found."
 msgid "No component was selected."
-msgstr "Non è stato trovato alcun componente che corrisponde a «%s»."
+msgstr "Nessun componente è stato selezionato."
 
 #: tools/ascli-actions-pkgmgr.c:278
 #, c-format
@@ -4332,12 +4224,12 @@ msgstr "pignolerie: %lu"
 
 #: tools/ascli-actions-validate.c:395 tools/ascli-actions-validate.c:499
 msgid "You need to specify at least one file to validate!"
-msgstr "È necessario specificare almeno un file da validare."
+msgstr "È necessario specificare almeno un file da convalidare!"
 
 #: tools/ascli-actions-validate.c:406
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to add release metadata file: %s"
-msgstr "Impossibile leggere il file .desktop: %s"
+msgstr "Impossibile aggiungere il file di metadati della release: %s"
 
 #: tools/ascli-actions-validate.c:416
 msgid ""
@@ -4368,13 +4260,12 @@ msgstr "Il validatore non può creare report nel formato '%s'. È possibile sele
 
 #: tools/ascli-actions-validate.c:551 tools/ascli-actions-validate.c:633
 msgid "You need to specify a root directory to start validation!"
-msgstr "È necessario specificare una directory principale per iniziare la validazione."
+msgstr "È necessario specificare una directory radice per avviare la convalida!"
 
 #. TRANSLATORS: A plain license ID (used as value in a key-value pair, like "Type: license")
 #: tools/ascli-actions-validate.c:675
-#, fuzzy
 msgid "license"
-msgstr "Licenza"
+msgstr "licenza"
 
 #. TRANSLATORS: A license exception (used as value in a key-value pair, like "Type: exception")
 #: tools/ascli-actions-validate.c:678
@@ -4393,9 +4284,8 @@ msgstr "non valido"
 
 #. TRANSLATORS: The license string type (single license, expression, exception, invalid)
 #: tools/ascli-actions-validate.c:690
-#, fuzzy
 msgid "License Type"
-msgstr "Licenza"
+msgstr "Tipo di Licenza"
 
 #. TRANSLATORS: Canonical identifier of a software license
 #: tools/ascli-actions-validate.c:694
@@ -4404,9 +4294,8 @@ msgstr "ID canonico"
 
 #. TRANSLATORS: Whether a license is suitable for AppStream metadata
 #: tools/ascli-actions-validate.c:698
-#, fuzzy
 msgid "Suitable for AppStream metadata"
-msgstr "Uno strumento per lavorare con metadati AppStream"
+msgstr "Adatto per metadati AppStream"
 
 #. TRANSLATORS: Whether a license considered suitable for Free and Open Source software
 #: tools/ascli-actions-validate.c:704
