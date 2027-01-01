@@ -8,13 +8,13 @@
 # Brage Fuglseth <brage.fuglseth@gmail.com>, 2024.
 # Kjartan Maraas <kjartan.maraas@proton.me>, 2026.
 # Kjartan Maraas <kmaraas@users.noreply.hosted.weblate.org>, 2026.
-# Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>, 2026.
+# Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: appstream\n"
 "Report-Msgid-Bugs-To: appstream@lists.freedesktop.org\n"
 "POT-Creation-Date: 2026-12-18 12:27+0100\n"
-"PO-Revision-Date: 2026-11-02 00:51+0000\n"
+"PO-Revision-Date: 2027-01-01 16:00+0000\n"
 "Last-Translator: Roy-Magne Mo <gaupe@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/appstream/translations/nb/>\n"
 "Language: nb\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/org.freedesktop.appstream.cli.metainfo.xml:8
 msgid "AppStream CLI"
@@ -2468,7 +2468,7 @@ msgstr "Denne `launchable`-taggen har en ukjent type og kan ikke brukes."
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:707
 msgid "This `launchable` entry was already defined for this component. Duplicate entries are not allowed and usually added by mistake."
-msgstr ""
+msgstr "Denne `launchable`-oppføringen er allerede definert for denne komponenten. Dupliserte oppføringer er ikke tillatt og er vanligvis lagt til ved en feil."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:714
@@ -2647,7 +2647,7 @@ msgstr "Verdien i dette desktop-entry-feltet inneholder ugyldige eller ikke-utsk
 
 #: src/as-validator-issue-tag.h:940
 msgid "The locale of this localized desktop-entry key is not a valid POSIX locale name, so the key was ignored. Locales should look like `de`, `pt_BR` or `sr@latin`, as described in the Desktop Entry Specification."
-msgstr ""
+msgstr "Lokaliteten for denne oversatte desktop-entry-nøkkelen er ikke et gyldig POSIX-lokalitetsnavn, så nøkkelen ble ignorert. Lokaliteter bør se ut som `de`, `pt_BR` eller `sr@latin`, slik det er beskrevet i Desktop Entry-spesifikasjonen."
 
 #: src/as-validator-issue-tag.h:946
 msgid "This desktop-entry field value is quoted, which is likely unintentional."
@@ -2767,7 +2767,7 @@ msgstr "Problemet er merket som sikkerhetssårbarhet med et CVE-nummer, men verd
 
 #: src/as-validator-issue-tag.h:1095
 msgid "The issue is tagged as security vulnerability with a GCVE identifier, but its value is not a valid `GCVE-<GNA-ID>-<GNA-VALUE>` identifier. The GNA-ID must be a number without leading zeros. The GNA-VALUE may only contain letters, digits and any of `-._+`, and must start and end with a letter or digit. The whole identifier must not be longer than 100 characters. Identifiers for existing CVEs must have the form `GCVE-0-<YEAR>-<UNIQUE-ID>`."
-msgstr ""
+msgstr "Problemet er merket som sikkerhetssårbarhet med en GCVE-identifikator, men verdien er ikke en gyldig `GCVE-<GNA-ID>-<GNA-VALUE>`-identifikator. GNA-ID må være et tall uten ledende nuller. GNA-VALUE kan bare inneholde bokstaver, sifre og tegnene `-._+`, og må begynne og slutte med en bokstav eller et siffer. Hele identifikatoren kan ikke være lengre enn 100 tegn. Identifikatorer for eksisterende CVE-er må ha formen `GCVE-0-<YEAR>-<UNIQUE-ID>`."
 
 #. TRANSLATORS: Please do not translate AppStream tag and property names (in backticks).
 #: src/as-validator-issue-tag.h:1104
@@ -4345,7 +4345,7 @@ msgstr "Tilbudte elementer"
 #: tools/ascli-utils.c:485
 #, c-format
 msgid "Data path '%s' does not exist or is not a directory."
-msgstr ""
+msgstr "Datastien «%s» finnes ikke eller er ikke en mappe."
 
 #: tools/ascli-utils.c:561
 #, c-format
